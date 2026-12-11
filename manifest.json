@@ -1,0 +1,9 @@
+{
+  "id": "galaxy-vault",
+  "name": "Galaxy Vault",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Render your Obsidian vault as a 3D galaxy around a ray-marched Schwarzschild black hole.",
+  "author": "NEO16S",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,219 @@
+.vg-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  font-family: var(--font-interface);
+  color: rgba(244, 242, 238, 0.92);
+  user-select: none;
+  outline: none;
+}
+
+.workspace-leaf-content .view-content.vg-root {
+  padding: 0;
+}
+
+.vg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.vg-canvas:active {
+  cursor: grabbing;
+}
+
+.vg-canvas.vg-pointing {
+  cursor: pointer;
+}
+
+.vg-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.2s ease;
+}
+
+.vg-overlay.vg-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vg-brand {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  pointer-events: none;
+}
+
+.vg-brand-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(248, 246, 242, 0.94);
+}
+
+.vg-brand-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(200, 198, 194, 0.58);
+}
+
+.vg-pill {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(244, 242, 238, 0.92);
+  font-family: var(--font-interface);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.vg-pill:hover {
+  background: rgba(38, 38, 44, 0.78);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.vg-pill:active {
+  transform: scale(0.97);
+}
+
+.vg-top-center {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vg-top-center:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.vg-top-right {
+  top: 18px;
+  right: 22px;
+}
+
+.vg-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vg-ctrl-btn {
+  width: 30px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(236, 234, 228, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.vg-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.vg-ctrl-btn.vg-active {
+  color: #9fd8ff;
+}
+
+.vg-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.vg-group-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+
+.vg-group-label:hover {
+  background: rgba(20, 20, 22, 0.55);
+}
+
+.vg-group-label.vg-focused .vg-group-name {
+  color: #9fd8ff;
+}
+
+.vg-group-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(244, 242, 238, 0.9);
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.vg-group-count {
+  font-size: 10px;
+  color: rgba(190, 188, 184, 0.6);
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.vg-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(20, 20, 22, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 242, 238, 0.95);
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.vg-tooltip.vg-show {
+  opacity: 1;
+}
+
+.vg-tooltip-sub {
+  font-size: 10px;
+  color: rgba(190, 188, 184, 0.68);
+}
