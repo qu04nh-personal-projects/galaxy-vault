@@ -21,9 +21,9 @@ const DEFAULTS = {
   flyToNotes: false, ambient: 0, rim: 0, orbitBright: 60, hints: true,
   twoNotes: false,
   blackHoleEnabled: true, blackHolePreset: 'nebula', blackHoleColor: 'auto', blackHoleColorCustom: '#f0b868', blackHoleScale: 100, blackHoleSpeed: 100, lensStrength: 100, lensRim: 35, lensRadius: 100, lensColor: 'auto', lensColorCustom: '#9fd8ff', bhJets: false, bhJetShape: 'helix', bhJetColor: 'violet', bhJetColorCustom: '#a855f7', bhJetIntensity: 100, bhJetLength: 100, bhJetWidth: 100, bhJetSpeed: 100, bhJetSpread: 100, nebulaIntensity: 100, hubPulse: true,
-  beaming: 100, exposure: 105, bgTint: 'auto', bgTintCustom: '#0c1220', skyStyle: 'milkyway', shootingStars: true, starTwinkle: 100,
+  beaming: 100, exposure: 105, showBgColor: true, showBgStars: true, bgTint: 'auto', bgTintCustom: '#0c1220', skyStyle: 'starfield', skyOpacity: 100, shootingStars: true, starTwinkle: 100,
   orbitColor: 'white', orbitColorCustom: '#ffffff', orbitSpin: 100, beltColor: 'theme', beltColorCustom: '#d9b56c', beltSpin: 100,
-  linkColor: 'theme', linkColorCustom: '#9fd8ff', ringPreset: 'default', ringRandomColor: false, ringColorSeed: 1, diskPreset: 'default', diskRandomColor: false, diskColorSeed: 1, extraDisks: 2, diskGap: 100, diskSpacing: 100, diskOpacity: 100, diskThickness: 100, diskTilt: 100, diskRandomTilt: false, diskTiltSeed: 1, showVaultName: true, tourMode: 'auto', camSpin: 100, galaxyPreset: 'manual',
+  linkColor: 'theme', linkColorCustom: '#9fd8ff', linkPulses: true, linkPulseSpeed: 100, curvedLinks: true, linkCurve: 35, dofBokeh: true, dofStrength: 55, lensFlare: true, lensFlareIntensity: 70, fgDust: true, fgDustOpacity: 65, constellationMode: false, celestialGrid: true, constellationLabels: true, highlightMode: 'off', gravityWell: false, gravityDepth: 100, gravityOpacity: 55, magnetosphere: false, magnetosphereOpacity: 70, keplerEcc: 0, apsidalPrecession: true, gravWaves: false, rocheTidal: false, darkMatterHalo: false, hawkingRays: false, hrDiagram: false, pinnedNotes: [], saturnRings: true, saturnMinLinks: 6, clusterNebula: true, clusterNebulaOpacity: 60, cometTails: true, cometDays: 3, pulsarBeams: true, clickRipples: true, hoverFocus: true, planetFolders: [], ringPreset: 'default', ringRandomColor: false, ringColorSeed: 1, diskPreset: 'default', diskRandomColor: false, diskColorSeed: 1, extraDisks: 2, diskGap: 100, diskSpacing: 100, diskOpacity: 100, diskThickness: 100, diskTilt: 100, diskRandomTilt: false, diskTiltSeed: 1, showVaultName: true, multiStar: false, multiStarMin: 15, multiStarScale: 100, multiStarStyle: 'blackhole', tourMode: 'auto', camSpin: 100, galaxyPreset: 'manual',
   welcomed: false,
   guideSeen: 0,
 };
@@ -35,9 +35,12 @@ const SETTINGS = [
   { key: 'blackHoleColor', name: 'Black hole colour', desc: 'Colour tint for the accretion disk, crescent, and photon ring.', choice: [['auto', 'Auto'], ['gold', 'Interstellar Gold'], ['ice', 'Glacier Blue'], ['violet', 'Nebula Violet'], ['crimson', 'Crimson'], ['emerald', 'Emerald'], ['cyan', 'Electric Cyan'], ['white', 'Pure White'], ['sakura', 'Sakura Rose'], ['solar', 'Solar Flare'], ['azure', 'Deep Azure'], ['magenta', 'Neon Magenta'], ['aurora', 'Aurora Teal'], ['champagne', 'Champagne Gold'], ['indigo', 'Indigo'], ['coral', 'Coral Sunset'], ['custom', 'Custom']] },
   { key: 'blackHoleColorCustom', name: 'Custom black hole colour', desc: 'Custom hex colour for the central black hole.', color: true, when: ['blackHoleColor', 'custom'] },
   { key: 'darkness', name: 'Darkness', desc: 'How dark the space is: the soft light round the system and the shadow at the edges.', range: [0, 100, 5] },
+  { key: 'showBgColor', name: 'Show background colour', desc: 'Show or hide the space background tint colour (off = pure deep-black space).', toggle: true },
   { key: 'bgTint', name: 'Background colour', desc: 'Tint of the space background behind the black hole and stars.', choice: [['auto', 'Match theme / BH'], ['void', 'Pure void'], ['navy', 'Night navy'], ['nebula', 'Deep purple'], ['ember', 'Warm dust'], ['ocean', 'Deep ocean'], ['jade', 'Dark jade'], ['blood', 'Blood dusk'], ['indigo', 'Midnight indigo'], ['plum', 'Royal plum'], ['slate', 'Cold slate'], ['charcoal', 'Warm charcoal'], ['custom', 'Custom']] },
   { key: 'bgTintCustom', name: 'Custom background colour', desc: 'Custom hex colour for the space background.', color: true, when: ['bgTint', 'custom'] },
-  { key: 'skyStyle', name: 'Space background', desc: '360° galaxy & nebula skybox with drifting stars (intensity controlled by Background nebula).', choice: [['milkyway', 'Milky Way'], ['nebula', 'Cosmic Nebula'], ['aurora', 'Aurora Cosmos'], ['deepfield', 'Deep Field'], ['supernova', 'Supernova'], ['pillars', 'Golden Pillars'], ['minimal', 'Minimal Stars']] },
+  { key: 'skyStyle', name: 'Space background', desc: '360° real space starfield & nebula skybox.', choice: [['starfield', 'Real Space'], ['milkyway', 'Milky Way'], ['nebula', 'Cosmic Nebula'], ['aurora', 'Aurora Cosmos'], ['deepfield', 'Deep Field'], ['supernova', 'Supernova'], ['pillars', 'Golden Pillars'], ['minimal', 'Minimal Stars']] },
+  { key: 'skyOpacity', name: 'Space background opacity', desc: 'Opacity / brightness of the 360° galaxy & nebula background (0% hides it).', range: [0, 200, 5], unit: '%' },
+  { key: 'showBgStars', name: 'Show background stars', desc: 'Show or hide the background starfield behind the galaxy.', toggle: true },
   { key: 'shootingStars', name: 'Shooting stars', desc: 'Occasional shooting stars & meteors streaking across the space background.', toggle: true },
   { key: 'ringPreset', name: 'Ring preset', desc: 'Coordinated multi-ring colour preset for all orbit rings.', choice: [['default', 'Default'], ['interstellar', 'Interstellar'], ['nebula', 'Nebula'], ['cyberpunk', 'Cyberpunk'], ['aurora', 'Aurora'], ['crimson', 'Crimson'], ['ocean', 'Ocean'], ['sakura', 'Sakura'], ['emerald', 'Emerald'], ['sunset', 'Sunset'], ['frost', 'Frost'], ['amethyst', 'Amethyst'], ['midnight', 'Midnight Gold'], ['pastel', 'Pastel'], ['mono', 'Monochrome'], ['halloween', 'Halloween']] },
   { key: 'ringRandomColor', name: 'Random ring colours', desc: 'Give each orbit ring a vibrant randomized colour.', toggle: true },
@@ -51,10 +54,45 @@ const SETTINGS = [
   { key: 'beltColorCustom', name: 'Custom asteroid belt colour', desc: 'Custom hex colour for asteroid belts.', color: true, when: ['beltColor', 'custom'] },
   { key: 'linkColor', name: 'Link line colour', desc: 'Colour of the network link lines.', choice: [['theme', 'Theme'], ['white', 'White'], ['sand', 'Warm sand'], ['cyan', 'Ice blue'], ['rose', 'Rose'], ['gold', 'Gold'], ['violet', 'Violet'], ['emerald', 'Emerald'], ['crimson', 'Crimson'], ['amber', 'Amber'], ['magenta', 'Magenta'], ['teal', 'Teal'], ['lavender', 'Lavender'], ['sakura', 'Sakura'], ['silver', 'Silver'], ['copper', 'Copper'], ['neoncyan', 'Neon cyan'], ['custom', 'Custom']] },
   { key: 'linkColorCustom', name: 'Custom link line colour', desc: 'Custom hex colour for link lines.', color: true, when: ['linkColor', 'custom'] },
+  { key: 'links', name: 'Link line opacity', desc: 'Opacity of the connection lines between linked notes (0% hides ambient links; hovered and open notes still show theirs).', range: [0, 100, 1], unit: '%' },
+  { key: 'linkPulses', name: 'Synaptic link pulses', desc: 'Glowing energy pulses travelling along link lines between connected notes.', toggle: true },
+  { key: 'linkPulseSpeed', name: 'Pulse speed', desc: 'How fast synaptic light pulses travel along link lines.', range: [20, 300, 10], unit: '%', when: ['linkPulses', true] },
+  { key: 'curvedLinks', name: 'Curved gravity links', desc: 'Bend link lines softly toward the central black hole like magnetic field lines or plasma bridges.', toggle: true },
+  { key: 'linkCurve', name: 'Link curve strength', desc: 'How strongly link lines curve toward the galactic center.', range: [0, 100, 5], unit: '%', when: ['curvedLinks', true] },
   { key: 'ambient', name: 'Ambient glow', desc: 'A soft light that fills the space round the whole system, so it stands out from the dark behind it. (Not on Paper.)', range: [0, 100, 1], unit: '%' },
   { act: 'resetColors', name: 'Reset colours', btn: 'Reset', desc: 'Restore all colour presets and custom colours back to defaults.' },
   { sec: 'Size and spacing' },
   { key: 'planetSize', name: 'Planet size', desc: 'How big the planets are. In a big vault the notes drawn as specks of dust on their orbit grow a little with them.', range: [30, 150, 5], unit: '%' },
+  { key: 'saturnRings', name: 'Saturn rings (pillar notes)', desc: 'Give highly-linked pillar notes tilted luminous Saturn rings.', toggle: true },
+  { key: 'saturnMinLinks', name: 'Min links for Saturn ring', desc: 'Minimum links a note needs to earn a Saturn ring.', range: [3, 25, 1], when: ['saturnRings', true] },
+  { key: 'clusterNebula', name: 'Volumetric nebula clouds', desc: 'Soft luminous nebula gas clouds embracing spiral arms, star systems, and dense orbit clusters.', toggle: true },
+  { key: 'clusterNebulaOpacity', name: 'Nebula cloud intensity', desc: 'Brightness of the volumetric cluster nebula clouds.', range: [10, 150, 5], unit: '%', when: ['clusterNebula', true] },
+  { key: 'cometTails', name: 'Comet tails (recent notes)', desc: 'Recently edited notes trail glowing comet tails along their orbits.', toggle: true },
+  { key: 'cometDays', name: 'Comet recency window', desc: 'Notes edited within this many days display a glowing comet tail.', range: [1, 30, 1], unit: 'd', when: ['cometTails', true] },
+  { key: 'pulsarBeams', name: 'Pulsar / neutron beams', desc: 'Sweeping twin pulsar light beams rotating from star systems and top hub planets.', toggle: true },
+  { key: 'clickRipples', name: 'Gravitational click ripples', desc: 'Expanding spacetime ripple rings radiate outward when clicking a note or diving into a star system.', toggle: true },
+  { key: 'dofBokeh', name: 'Depth of field (bokeh)', desc: 'Softly blur near-foreground and far-background planets like a cinematic telescope lens.', toggle: true },
+  { key: 'dofStrength', name: 'Bokeh strength', desc: 'Intensity of the depth-of-field bokeh blur.', range: [10, 100, 5], unit: '%', when: ['dofBokeh', true] },
+  { key: 'lensFlare', name: 'Anamorphic lens flare', desc: 'Cinematic soft bloom, horizontal anamorphic streak, and subtle lens ghosts from the central black hole.', toggle: true },
+  { key: 'lensFlareIntensity', name: 'Lens flare intensity', desc: 'Brightness of the anamorphic lens flare and bloom.', range: [10, 150, 5], unit: '%', when: ['lensFlare', true] },
+  { key: 'fgDust', name: 'Foreground cosmic dust', desc: 'Fine 3D cosmic dust drifting near the camera with parallax depth when rotating or zooming.', toggle: true },
+  { key: 'fgDustOpacity', name: 'Cosmic dust opacity', desc: 'Visibility of the foreground 3D cosmic dust layer.', range: [10, 150, 5], unit: '%', when: ['fgDust', true] },
+  { key: 'constellationMode', name: 'Constellation map mode', desc: 'Turn the entire sky into an astronomical star-chart with constellations for every folder/cluster, Greek star designations, and celestial grid.', toggle: true },
+  { key: 'celestialGrid', name: 'Celestial coordinate grid', desc: 'Draw a 3D astronomical RA / Dec celestial sphere grid around the galaxy.', toggle: true, when: ['constellationMode', true] },
+  { key: 'constellationLabels', name: 'Greek star & constellation names', desc: 'Label the brightest stars (α, β, γ…) and display constellation names for each cluster.', toggle: true, when: ['constellationMode', true] },
+  { key: 'highlightMode', name: 'Galaxy highlight mode', desc: 'Scientific & utility colour overlays: Activity heatmap, Orphan notes, O-B-A-F-G-K-M stellar spectral classes, or Relativistic Doppler Blueshift/Redshift.', choice: [['off', 'Off'], ['heatmap', 'Activity heatmap'], ['orphans', 'Orphan notes'], ['spectral', 'Spectral O-B-A-F-G-K-M'], ['doppler', 'Doppler Blue/Redshift']] },
+  { key: 'gravityWell', name: 'Spacetime gravity well', desc: 'Einstein General Relativity 3D spacetime curvature grid dipping down into the central black hole (and star systems) via V(r) ∝ -1/r.', toggle: true },
+  { key: 'gravityDepth', name: 'Gravity well depth', desc: 'How deeply the spacetime grid curves downward at the black hole.', range: [20, 250, 10], unit: '%', when: ['gravityWell', true] },
+  { key: 'gravityOpacity', name: 'Gravity grid opacity', desc: 'Visibility of the spacetime curvature grid lines.', range: [10, 150, 5], unit: '%', when: ['gravityWell', true] },
+  { key: 'magnetosphere', name: 'Dipole magnetosphere', desc: '3D magnetic dipole field lines arching from north to south pole around the black hole with spiralling plasma particles.', toggle: true },
+  { key: 'magnetosphereOpacity', name: 'Magnetosphere opacity', desc: 'Brightness of the 3D magnetic field lines and plasma streams.', range: [10, 150, 5], unit: '%', when: ['magnetosphere', true] },
+  { key: 'keplerEcc', name: 'Kepler eccentricity (e)', desc: 'Turn circular orbits into true Keplerian ellipses (0% = circular). Planets accelerate at perihelion near the black hole and slow at aphelion (Kepler\'s 2nd Law).', range: [0, 65, 5], unit: '%' },
+  { key: 'apsidalPrecession', name: 'Relativistic precession', desc: 'Rotate elliptical orbit axes over time like Mercury\'s rosette orbit (stronger closer to the black hole via Δφ ∝ 1 / a(1−e²)). Works when Kepler eccentricity > 0%.', toggle: true },
+  { key: 'gravWaves', name: 'Gravitational waves (LIGO)', desc: 'Quadrupole spacetime ripples (h+, h× polarizations) radiating outward from the central black hole.', toggle: true },
+  { key: 'rocheTidal', name: 'Roche limit & tidal stream', desc: 'Show the Roche tidal disruption boundary around the black hole with spaghettified plasma streams spiralling inward.', toggle: true },
+  { key: 'darkMatterHalo', name: 'Dark matter NFW halo', desc: 'Outer NFW dark matter density shells and weak gravitational lensing shear ticks surrounding the galaxy.', toggle: true },
+  { key: 'hawkingRays', name: 'Hawking radiation & cosmic rays', desc: 'Virtual particle pairs popping at the event horizon alongside Lorentz-curved high-energy cosmic ray tracks.', toggle: true },
+  { key: 'hrDiagram', name: 'Hertzsprung–Russell HUD', desc: 'Live scientific H-R diagram of your vault (Spectral Class O–M vs Luminosity) that highlights the hovered or open note in real time.', toggle: true },
   { key: 'globeSize', name: 'Globe size', desc: 'How big the globe at the middle is. Past 100% the orbits move out to make room for it, so it never sits on your notes.', range: [50, 500, 10], unit: '%' },
   { key: 'ringSpacing', name: 'Ring spacing', desc: 'How far apart the orbits sit: 0 is tight, 10 the usual, 100 as wide as it goes.', range: [0, 100, 1] },
   { key: 'ringTilt', name: 'Ring tilt', desc: 'How steeply the orbit rings tilt. 100% is normal, 0% lays them flat.', range: [0, 400, 5], unit: '%' },
@@ -83,7 +121,13 @@ const SETTINGS = [
   { sec: 'Map and folders' },
   { key: 'groupBy', name: 'Group by', desc: 'What each orbit holds: a folder, a tag, or a group of notes that link to each other (Links). Auto picks what suits your vault. G on the map goes to the next.', choice: [['auto', 'Auto'], ['folders', 'Folders'], ['tags', 'Tags'], ['clusters', 'Links']] },
   { key: 'exclude', name: 'Excluded folders', desc: 'Their notes stay off the map and out of the widgets. + folder picks one, its ✕ lets it back.', list: true },
+  { key: 'planetFolders', name: 'Custom planet folders', desc: 'Pick any folder to turn it into a dedicated 3D planet with its child notes orbiting around it like a mini solar system. Click the planet to dive in.', list: true },
   { key: 'showVaultName', name: 'Show vault name', desc: 'Show the vault name and note/orbit count under the central black hole.', toggle: true },
+  { key: 'hoverFocus', name: 'Focus note on hover', desc: 'Spotlight the hovered note and its linked neighbours while softly dimming unrelated notes so you never lose track.', toggle: true },
+  { key: 'multiStar', name: 'Multi-star systems', desc: 'Turn large folders into their own orbiting star systems with subfolders on sub-orbits. Click any star to dive into that folder.', toggle: true },
+  { key: 'multiStarMin', name: 'Min notes per system', desc: 'Minimum number of notes in a folder required to form a separate star system.', range: [5, 60, 1], when: ['multiStar', true] },
+  { key: 'multiStarScale', name: 'Star system scale', desc: 'Overall scale of each star system and its central star.', range: [50, 200, 5], unit: '%', when: ['multiStar', true] },
+  { key: 'multiStarStyle', name: 'Folder center style', desc: 'Visual style for large folder centers (Mini Black Hole with swirling 3D accretion disk, 3D Planet, or Glowing Star).', choice: [['blackhole', 'Mini Black Hole'], ['planet', '3D Planet'], ['star', 'Glowing Star'], ['mixed', 'Planet (custom) / Star (auto)']] },
   { key: 'hints', name: 'Key hints', desc: 'The line of keys and the motto along the bottom of the map. Off, the bottom is left clear; ? still lists every key.', toggle: true },
   { sec: 'Top bar' },
   { key: 'ringNames', name: 'Ring names', desc: 'Each orbit\'s name along its ring. Off, only a ring in focus shows its name. (RINGS in the top bar.)', toggle: true },
@@ -94,7 +138,6 @@ const SETTINGS = [
   { act: 'screenshot', name: 'Screenshot (PNG)', btn: 'Export PNG', desc: 'Save a clean high-res PNG of the galaxy with all UI hidden. (SHOT in the top bar.)' },
   { act: 'help', name: 'Keys and what you see', btn: 'Show', desc: 'Every key, and what the things on the map are. ? does it too. (? in the top bar.)' },
   { key: 'glow', name: 'Glow', desc: 'How much the planets shine.', range: [0, 200, 10], unit: '%', adv: 'Brightness' },
-  { key: 'links', name: 'Link lines', desc: 'How bright the lines between linked notes are. 0 hides them; the note under the mouse and the open one still show theirs.', range: [0, 100, 1], unit: '%', adv: 'Brightness' },
   { key: 'orbitBright', name: 'Orbit brightness', desc: 'How bright the orbit lines are. 100% is how they\'ve always been, 0 hides them; a focused orbit still shows in full.', range: [0, 100, 1], unit: '%', adv: 'Brightness' },
   { key: 'rim', name: 'Dark rim', desc: 'A faint shadow round the outside of the network, where the glow ends. (Not on Paper.)', range: [0, 200, 10], unit: '%', adv: 'Brightness' },
   { key: 'belt2', name: 'Second belt', desc: 'A wider, fainter asteroid belt far out, past the outer orbits.', toggle: true, adv: 'Orbit shape' },
@@ -2029,6 +2072,8 @@ class NetworkView extends ItemView {
     }
     this.pauseBtn = div('rn-tog', qt); this.pauseBtn.textContent = 'PAUSE'; this.pauseBtn.title = 'Pause or resume galaxy motion (camera drag still works)';
     this.pauseBtn.onclick = () => this.togglePause();
+    this.vmBtn = div('rn-tog', qt); this.vmBtn.textContent = 'VAULT'; this.vmBtn.title = 'Vault Manager: Quick Filter, Pinned Stars & Vault Health';
+    this.vmBtn.onclick = () => (this.vmEl ? this.closeVaultMgr() : this.openVaultMgr());
     this.syncToggles();
     this.helpBtn = div('rn-tog rn-helpbtn', topR); this.helpBtn.textContent = '?'; this.helpBtn.title = 'How to use: the keys, and what you see (?)';
     this.helpBtn.onclick = () => this.toggleHelp();
@@ -2074,6 +2119,7 @@ class NetworkView extends ItemView {
     this.boxTitle = div('rn-box-title', bar);
     this.boxPath = div('rn-box-path', bar);
     const btn = (label, tip, fn) => { const b = bar.appendChild(document.createElement('button')); b.className = 'rn-btn'; b.textContent = label; b.title = tip; b.onclick = fn; return b; };
+    this.pinStarBtn = btn('☆ PIN', 'Pin or unpin this note as a favourite star', () => this.shown && this.shown !== GRAVE && this.togglePinNote(this.shown));
     this.editBtn = btn('✎ EDIT', 'Click to write in this note here', () => this.setEditing(!this.editing));
     this.openBtn = btn('OPEN ↗', 'Open in a tab', () => this.shown && this.shown !== GRAVE && this.openNote(this.shown));
     btn('✕', 'Close (Esc)', () => this.closeNote());
@@ -2758,12 +2804,164 @@ class NetworkView extends ItemView {
     const grp = groupNotes(members, { mode: (this.plugin.settings && this.plugin.settings.groupBy) || 'auto', prefix: S.prefix || '', tagp: S.tagp || '', hub, tagsOf, keep: outer,
       nbrs: (p) => nbr[idx.get(p)].map((j) => all[j]) });
     this.grouping = grp.mode;
+    const msOn = root && !!settingOf(this.plugin.settings, 'multiStar');
+    const msMin = Math.max(5, Math.min(60, Math.round(+settingOf(this.plugin.settings, 'multiStarMin') || 15)));
+    const msScale = Math.max(0.5, Math.min(2.0, (+settingOf(this.plugin.settings, 'multiStarScale') || 100) / 100));
+    const customPlanetList = root ? (settingOf(this.plugin.settings, 'planetFolders') || []).map((s) => String(s).trim().replace(/^\/+|\/+$/g, '')).filter(Boolean) : [];
+    const customPlanetSet = new Set(customPlanetList);
+    let coreMembers = members;
+    const msFolderMap = new Map();
+    const claimed = new Set();
+    if (customPlanetList.length) {
+      const sortedCustom = [...customPlanetSet].sort((a, b) => b.split('/').length - a.split('/').length || b.length - a.length);
+      for (const fp of sortedCustom) {
+        const pref = `${fp}/`, arr = [];
+        for (const p of members) {
+          if (p === hub || claimed.has(p)) continue;
+          if (p.startsWith(pref)) { arr.push(p); claimed.add(p); }
+        }
+        if (arr.length) msFolderMap.set(fp, { notes: arr, kind: 'planet' });
+      }
+    }
+    if (msOn) {
+      const autoMap = new Map();
+      for (const p of members) {
+        if (p === hub || claimed.has(p)) continue;
+        const sl = p.indexOf('/');
+        if (sl <= 0) continue;
+        const top = p.slice(0, sl);
+        if (msFolderMap.has(top)) continue;
+        let arr = autoMap.get(top);
+        if (!arr) { arr = []; autoMap.set(top, arr); }
+        arr.push(p);
+      }
+      for (const [k, arr] of autoMap) {
+        if (arr.length >= msMin) {
+          msFolderMap.set(k, { notes: arr, kind: 'star' });
+          for (const p of arr) claimed.add(p);
+        }
+      }
+    }
+    if (claimed.size) coreMembers = members.filter((p) => p === hub || !claimed.has(p));
     const lm = this.lmemo || (this.lmemo = new Map()), lc = this.lcache || (this.lcache = new Map());
     const sp0 = pctOf(settingOf(this.plugin.settings, 'ringSpacing')) / 100, spc = RING_GAIN * sp0, lo ={ groupOf: grp.groupOf, outer, fresh, belt2, memo: lm, globe: 1 };
-    const csp = (this.coreSp || (this.coreSp = spc)) / LAND_GAIN, CL = layout(members, hub, { ...lo, spacing: csp, fitOnly: true, oldLanes: true, globe: 1 });
+    const csp = (this.coreSp || (this.coreSp = spc)) / LAND_GAIN, CL = layout(coreMembers, hub, { ...lo, spacing: csp, fitOnly: true, oldLanes: true, globe: 1 });
     const globeR = GLOBE_R * Math.max(1, Math.min(2.6, (0.075 * CL.rmax) / GLOBE_R));
-    const { nodes, rings, rmax, outerMax, outerIn, belt2: b2, grow, spr, capped } = layout(members, hub, { ...lo, cache: lc, spacing: spc, tilt: settingOf(this.plugin.settings, 'ringTilt') / 100, randomTilt: !!settingOf(this.plugin.settings, 'ringRandomTilt'), tiltSeed: this.plugin.settings.ringTiltSeed || 1, globe: this.globeScale(), globeR });
-    const fsp = this.fitSp || (this.fitSp = Math.min(sp0, 1.6)), F =fsp === spc ? null : layout(members, hub, { ...lo, spacing: fsp, fitOnly: true });
+    const rTiltVal = settingOf(this.plugin.settings, 'ringTilt') / 100, rRandTilt = !!settingOf(this.plugin.settings, 'ringRandomTilt'), rTiltSeed = this.plugin.settings.ringTiltSeed || 1;
+    let { nodes, rings, rmax, outerMax, outerIn, belt2: b2, grow, spr, capped } = layout(coreMembers, hub, { ...lo, cache: lc, spacing: spc, tilt: rTiltVal, randomTilt: rRandTilt, tiltSeed: rTiltSeed, globe: this.globeScale(), globeR });
+    const fsp = this.fitSp || (this.fitSp = Math.min(sp0, 1.6)), F =fsp === spc ? null : layout(coreMembers, hub, { ...lo, spacing: fsp, fitOnly: true });
+    this.starSystems = []; this.starShells = [];
+    if (msFolderMap.size) {
+      const msEntries = [...msFolderMap.entries()].sort((a, b) => b[1].notes.length - a[1].notes.length || (a[0] < b[0] ? -1 : 1));
+      const systems = [];
+      for (let si = 0; si < msEntries.length; si++) {
+        const [fPath, entry] = msEntries[si], fNotes = entry.notes, kind = entry.kind || 'star';
+        const fName = fPath.includes('/') ? fPath.slice(fPath.lastIndexOf('/') + 1) : fPath;
+        const prefix = `${fPath}/`, count = fNotes.length;
+        const sqrtK = Math.sqrt(count);
+        const starR = Math.max(12, Math.min(46, (kind === 'planet' ? 10.5 + 2.8 * sqrtK : 8.5 + 3.0 * sqrtK) * msScale));
+        const subMap = new Map();
+        for (const p of fNotes) {
+          const rel = p.slice(prefix.length), sl = rel.indexOf('/'), sub = sl > 0 ? rel.slice(0, sl) : '';
+          let a = subMap.get(sub); if (!a) { a = []; subMap.set(sub, a); } a.push(p);
+        }
+        let subEntries = [...subMap.entries()].sort((a, b) => {
+          if (a[0] === '') return -1; if (b[0] === '') return 1;
+          return b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1);
+        });
+        let virtualOrbits = false;
+        // For a custom planet folder with mostly flat notes, split into 2-3 concentric solar-system orbits
+        if (kind === 'planet' && subEntries.length === 1 && subEntries[0][0] === '' && fNotes.length > 7) {
+          virtualOrbits = true;
+          const ringsN = fNotes.length > 20 ? 3 : 2, chunks = Array.from({ length: ringsN }, () => []);
+          fNotes.forEach((p, idx) => chunks[idx % ringsN].push(p));
+          subEntries = chunks.map((arr, idx) => [`orbit ${idx + 1}`, arr]);
+        }
+        const sys = {
+          name: fName, path: fPath, prefix, count, kind, starR, sysR: starR * 2, subCount: subEntries.length,
+          orbitR: 0, a0: 0, w: 0, incl: 0, asc: 0, ci: 1, si: 0, ca: 1, sa: 0,
+          cx: 0, cy: 0, cz: 0, px: -1e4, py: -1e4, ps: 0, pn: 0, sr: 10, color: CLASSIC[si % CLASSIC.length],
+        };
+        let curR = starR * 1.95 + 14 * msScale;
+        const subGap = (14 + 2.2 * sqrtK) * msScale;
+        for (let sj = 0; sj < subEntries.length; sj++) {
+          const [subName, subNotes] = subEntries[sj];
+          const spread = Math.min(subGap * 0.35, (2.5 + Math.sqrt(subNotes.length) * 0.75) * msScale);
+          const rad = curR + spread;
+          curR = rad + spread + subGap * 0.68;
+          const baseIncl = rRandTilt ? (hash(`ms:${rTiltSeed}:${fName}:${subName}:i`) - 0.5) * 1.1 * Math.min(2, rTiltVal) : ((sj % 2 === 0 ? 1 : -1) * (0.08 + 0.05 * (sj % 3))) * Math.min(2.2, rTiltVal);
+          const baseAsc = rRandTilt ? hash(`ms:${rTiltSeed}:${fName}:${subName}:a`) * TAU : (si * 1.7 + sj * 1.15) % TAU;
+          const ci = Math.cos(baseIncl), si_ = Math.sin(baseIncl), ca = Math.cos(baseAsc), sa = Math.sin(baseAsc);
+          const w = 0.00022 / Math.pow(Math.max(0.35, rad / 55), 1.15);
+          const ringIdx = rings.length;
+          rings.push({
+            name: subName ? `${fName}/${subName}` : fName,
+            subName: subName || fName,
+            radius: rad, spread, count: subNotes.length,
+            incl: baseIncl, asc: baseAsc, ci, si: si_, ca, sa, w, ph: 0,
+            sys, sub: true,
+            child: { kind: 'folder', name: virtualOrbits ? fName : (subName || fName), prefix: (!virtualOrbits && subName) ? `${prefix}${subName}/` : prefix, tagp: '' },
+          });
+          const nCount = subNotes.length;
+          for (let ni = 0; ni < nCount; ni++) {
+            const p = subNotes[ni];
+            const th = (ni / Math.max(1, nCount)) * TAU + hash(p + '~ms') * (TAU / Math.max(4, nCount * 1.8));
+            const dr = (hash(p + '~mr') - 0.5) * 2 * spread;
+            const dy = (hash(p + '~my') - 0.5) * Math.min(spread * 0.85, 8 * msScale);
+            const rr = Math.max(starR * 1.35, rad + dr);
+            nodes.push({ path: p, ring: ringIdx, th, l: { x: Math.cos(th) * rr, y: dy, z: Math.sin(th) * rr }, x: 0, y: 0, z: 0 });
+          }
+        }
+        sys.sysR = curR;
+        systems.push(sys);
+      }
+      const sysPad = 46 * msScale;
+      let shellEdge = Math.max(rmax || 150, outerMax || 0, 150) * 1.22 + sysPad;
+      const perShell = 7;
+      for (let sh = 0, off = 0; off < systems.length; sh++, off += perShell) {
+        const chunk = systems.slice(off, off + perShell);
+        const maxSysR = Math.max(...chunk.map((s) => s.sysR));
+        let chordSum = 0;
+        for (let j = 0; j < chunk.length; j++) {
+          const a = chunk[j], b = chunk[(j + 1) % chunk.length];
+          chordSum += a.sysR + b.sysR + sysPad;
+        }
+        let shellR = Math.max(shellEdge + maxSysR, chunk.length === 1 ? 0 : (chordSum / TAU) * 1.12);
+        if (chunk.length >= 2) {
+          for (let it = 0; it < 6; it++) {
+            let angSum = 0;
+            for (let j = 0; j < chunk.length; j++) {
+              const a = chunk[j], b = chunk[(j + 1) % chunk.length];
+              angSum += 2 * Math.asin(Math.min(0.98, (a.sysR + b.sysR + sysPad) / (2 * shellR)));
+            }
+            if (angSum <= TAU * 0.95) break;
+            shellR *= angSum / (TAU * 0.92);
+          }
+        }
+        const shellW = 0.000018 / Math.pow(Math.max(1, shellR / 400), 1.2);
+        const shellIncl = (sh % 2 === 0 ? 1 : -1) * 0.055 * Math.min(2, rTiltVal);
+        const shellAsc = sh * 1.35;
+        const weights = chunk.map((a, j) => a.sysR + chunk[(j + 1) % chunk.length].sysR + sysPad);
+        const wTotal = weights.reduce((acc, v) => acc + v, 0) || 1;
+        let curAng = sh * 0.95 + 0.35;
+        for (let j = 0; j < chunk.length; j++) {
+          const sys = chunk[j];
+          sys.orbitR = shellR; sys.a0 = curAng; sys.w = shellW;
+          sys.incl = shellIncl + (hash(sys.name + '~si') - 0.5) * 0.05 * Math.min(2, rTiltVal);
+          sys.asc = shellAsc;
+          sys.ci = Math.cos(sys.incl); sys.si = Math.sin(sys.incl); sys.ca = Math.cos(sys.asc); sys.sa = Math.sin(sys.asc);
+          const x0 = Math.cos(sys.a0) * shellR, z0 = Math.sin(sys.a0) * shellR, y1 = -z0 * sys.si, z1 = z0 * sys.ci;
+          sys.cx = x0 * sys.ca + z1 * sys.sa; sys.cy = y1; sys.cz = -x0 * sys.sa + z1 * sys.ca;
+          curAng += (weights[j] / wTotal) * TAU;
+        }
+        this.starShells.push({ r: shellR, incl: shellIncl, asc: shellAsc, ci: Math.cos(shellIncl), si: Math.sin(shellIncl), ca: Math.cos(shellAsc), sa: Math.sin(shellAsc) });
+        shellEdge = shellR + maxSysR + sysPad;
+      }
+      this.starSystems = systems;
+      const msReach = Math.max(...systems.map((s) => s.orbitR + s.sysR));
+      rmax = Math.max(rmax || 150, msReach);
+      outerMax = Math.max(outerMax || 0, msReach);
+    }
     this.fit1 = F ? { rings: F.rings, rmax: F.rmax, outerIn: F.outerIn || F.outerMax } : null;
     this.outerMax = outerMax; this.outerIn = outerIn || outerMax; this.grow = (F ? F.grow : grow) || 1; this.spr = (F ? F.spr : spr) || 1; this.orbits = rings.filter((r, i) => i && !r.fresh).length;
     this.sparse = Math.max(1, Math.min(2, Math.pow(4000 / Math.max(1, nodes.length), 0.35)));
@@ -2788,7 +2986,7 @@ class NetworkView extends ItemView {
     }
     rings.forEach((r, i) => {
       r.ci = Math.cos(r.incl); r.si = Math.sin(r.incl); r.ca = Math.cos(r.asc); r.sa = Math.sin(r.asc);
-      r.child = grp.child.get(r.name) || null;
+      if (!r.child) r.child = grp.child.get(r.name) || null;
       if (i) {
         const L = (r.line = new Float32Array(363));
         for (let a = 0; a <= 120; a++) { const th = (a / 120) * TAU, x = Math.cos(th) * r.radius, z = Math.sin(th) * r.radius, z1 = z * r.ci; L[3 * a] = x * r.ca + z1 * r.sa; L[3 * a + 1] = -z * r.si; L[3 * a + 2] = -x * r.sa + z1 * r.ca; }
@@ -2805,6 +3003,11 @@ class NetworkView extends ItemView {
       r.planetCol = PRE ? PRE[i % PRE.length] : CLASSIC[i % CLASSIC.length];
       r.ringCol = RP ? RP[i % RP.length] : null;
     });
+    if (this.starSystems && this.starSystems.length) {
+      this.starSystems.forEach((sys, i) => {
+        sys.color = PRE ? PRE[(i + 1) % PRE.length] : (RP ? RP[(i + 1) % RP.length] : CLASSIC[i % CLASSIC.length]);
+      });
+    }
     const colorIx = (c) => { let i = palIx.get(c); if (i === undefined) { i = pal.length; pal.push(c); palIx.set(c, i); } return i; };
     const now = Date.now(), views = this.views || {}, at = new Int32Array(N).fill(-1);
     const prev = this.byPath;
@@ -2877,7 +3080,14 @@ class NetworkView extends ItemView {
     const DB = (m) => Math.max(3400, 1.7 * Math.max(1.8 * CL.rmax, m));
     this.extCore = viewExtent(CL.rings.filter((r) => (!r.outer || (r.giant && !capped)) && !r.far), CL.rmax, 1.75 * CL.rmax, DB(CL.outerMax || 0) / DB(1.75 * CL.rmax));
     this.extOpen = viewExtent(CL.rings, CL.rmax, Math.max(CL.outerMax || 0, 1.75 * CL.rmax), 6);
-    { const E = this.ext, O = this.extOpen; if (E && O) { E.x = Math.min(E.x, 2.1 * O.x); E.up = Math.min(E.up, 2.1 * O.up); } }
+    { const E = this.ext, O = this.extOpen; if (E && O && !(this.starSystems && this.starSystems.length)) { E.x = Math.min(E.x, 2.1 * O.x); E.up = Math.min(E.up, 2.1 * O.up); } }
+    if (this.starSystems && this.starSystems.length) {
+      const mE = { x: rmax * 1.08, up: rmax * 0.45, down: rmax * 0.45 };
+      if (!this.ext || this.ext.x < mE.x) this.ext = mE;
+      if (!this.extAll || this.extAll.x < mE.x) this.extAll = { x: rmax * 1.15, up: rmax * 0.5, down: rmax * 0.5 };
+      if (!this.extLand || this.extLand.x < mE.x) this.extLand = { x: rmax * 1.12, up: rmax * 0.48, down: rmax * 0.48 };
+      if (!this.extOpen || this.extOpen.x < mE.x) this.extOpen = { x: rmax * 1.12, up: rmax * 0.48, down: rmax * 0.48 };
+    }
     if (spc === this.coreSp) {
       this.inRings = rings.filter((r) => (!r.outer || (r.giant && !capped)) && !r.far && !r.fresh && r.radius > 0)
         .map((r) => ({ radius: r.radius, rout: r.rout, spread: r.spread, incl: r.incl, inclFit: r.inclFit, asc: r.asc }));
@@ -2934,6 +3144,7 @@ class NetworkView extends ItemView {
   }
   afterScope(z) {
     this.endIntro(); this.cgDrop(); this.lapse = null; this.focus = null; this.hover = null; this.fly = null; this.zoomBack = null; this.keepIn = null;
+    this.tracedPath = null; this.tracedSet = null; this.pathAnchor = null;
     this.build();
     this.zoom = z; this.zoomTo = 1;
   }
@@ -3037,6 +3248,7 @@ class NetworkView extends ItemView {
     else if (key === 'groupBy') { this.xfStart(null); this.regroup(); }
     else if (key === 'ringSpacing' || key === 'ringTilt' || key === 'ringRandomTilt' || key === 'ringTiltSeed') later(120, () => this.reflow());
     else if (key === 'belt2' || key === 'extraDisks' || key === 'diskGap' || key === 'diskSpacing') later(120, () => this.reflow(true));
+    else if (key === 'multiStar' || key === 'multiStarMin' || key === 'multiStarScale' || key === 'planetFolders') later(120, () => { this.morph = null; this.build(); this.zoomTo = this.zoomLand || this.zoomMin || 0.5; });
     else if (key === 'globeSize') { this.gsFrom = this.gsv === undefined ? 1 : this.gsv; this.gsTo = this.globeScale(); this.gsAt = performance.now(); later(180, () => this.reflow()); }
     else if (key === 'planetColors') { this.paintTheme(); this.hideAgeKey(); clearTimeout(this.pcT); this.pcT = setTimeout(() => { try { this.pcWant = true; this.build(); this.pcWant = false; if (settingOf(this.plugin.settings, 'planetColors') === 'age') this.showAgeKey(); } catch (e) { this.fail('a setting', e); } }, 80); }
     else if (key === 'ringPreset' || key === 'orbitColor') { const rp = RING_PRESETS[settingOf(this.plugin.settings, 'ringPreset')] || null; if (this.rings) this.rings.forEach((r, i) => { r.ringCol = rp ? rp[i % rp.length] : null; }); }
@@ -3071,7 +3283,7 @@ class NetworkView extends ItemView {
     const N = this.nodes, L = new Float32Array(3 * N.length).fill(NaN);
     for (let k = 0; k < N.length; k++) {
       const n = N[k], p = n.l && was.get(n), r = p && this.rings[n.ring];
-      if (!p || !r || !r.w) continue;
+      if (!p || !r || !r.w || r.sys) continue;
       const inc = r.m0 ? r.m0.incl : r.incl, ci = Math.cos(inc), si = Math.sin(inc), a = -r.w * tm + (r.ph || 0), c = Math.cos(a), s = Math.sin(a);
       const x0 = p[0] * r.ca - p[2] * r.sa, z1 = p[0] * r.sa + p[2] * r.ca, y1 = p[1], z0 = -y1 * si + z1 * ci;
       L[3 * k] = x0 * c + z0 * s; L[3 * k + 1] = y1 * ci + z1 * si; L[3 * k + 2] = -x0 * s + z0 * c;
@@ -3113,6 +3325,7 @@ class NetworkView extends ItemView {
   }
   openGear() {
     if (this.gear) return;
+    if (this.vmEl) this.closeVaultMgr();
     const mk = (tag, cls, parent) => { const d = parent.appendChild(document.createElement(tag)); if (cls) d.className = cls; return d; };
     const g = (this.gear = mk('div', 'rn-gear', this.contentEl)), P = this.plugin;
     const head = mk('div', 'rn-gear-head', g);
@@ -3208,6 +3421,202 @@ class NetworkView extends ItemView {
     this.gear.remove(); this.gear = null; this.gearRows = null; this.gearBody = null; this.gearAnchors = null; this.gearTabEls = null; this.gearFind = null;
     this.gearBtn.classList.remove('on'); this.contentEl.toggleClass('rn-gear-on', false);
     try { this.contentEl.focus({ preventScroll: true }); } catch {   }
+  }
+  isPinned(path) {
+    const arr = this.plugin && this.plugin.settings && this.plugin.settings.pinnedNotes;
+    return Array.isArray(arr) && arr.includes(path);
+  }
+  togglePinNote(path) {
+    if (!path || !this.plugin || !this.plugin.settings) return;
+    const S = this.plugin.settings;
+    if (!Array.isArray(S.pinnedNotes)) S.pinnedNotes = [];
+    const idx = S.pinnedNotes.indexOf(path);
+    if (idx >= 0) { S.pinnedNotes.splice(idx, 1); this.toast(`unpinned ${baseName(path)}`); }
+    else { S.pinnedNotes.unshift(path); this.toast(`pinned ★ ${baseName(path)}`); }
+    this.plugin.saveSettings();
+    this.syncPinBtn();
+    if (this.vmEl) this.renderVaultMgr();
+  }
+  syncPinBtn() {
+    if (!this.pinStarBtn) return;
+    const p = this.shown && this.shown !== GRAVE && this.isPinned(this.shown);
+    this.pinStarBtn.textContent = p ? '★ PINNED' : '☆ PIN';
+    this.pinStarBtn.classList.toggle('on', !!p);
+  }
+  async createLinkedNote(targetPath, targetName) {
+    const dir = targetPath.includes('/') ? targetPath.slice(0, targetPath.lastIndexOf('/')) : '';
+    const base = `${dir ? dir + '/' : ''}${targetName} - Note`;
+    let path = `${base}.md`, n = 2;
+    while (this.app.vault.getAbstractFileByPath(path)) path = `${base} ${n++}.md`;
+    try {
+      await this.app.vault.create(path, `# ${baseName(path)}\n\nLinked to [[${targetName}]]\n\n`);
+      this.toast(`created ${baseName(path)}`);
+      setTimeout(() => { this.showNote(path, true, 'click').then(() => this.setEditing(true)).catch(() => {}); }, 250);
+    } catch { this.toast('could not create linked note'); }
+  }
+  hasActiveFilter() {
+    const f = this.vFilter;
+    return !!(f && ((f.kind && f.kind !== 'all') || f.tag || f.folder));
+  }
+  matchesFilter(n, now) {
+    const f = this.vFilter;
+    if (!f) return true;
+    if (f.kind === 'recent' && !(n.file && n.file.stat && now - n.file.stat.mtime <= 7 * 86400000)) return false;
+    if (f.kind === 'orphans' && (n.gdeg || 0) !== 0) return false;
+    if (f.kind === 'tasks' && !n.loop) return false;
+    if (f.kind === 'pinned' && !this.isPinned(n.path)) return false;
+    if (f.tag) {
+      const t = f.tag.toLowerCase();
+      const tags = this.vix ? this.vix.tagsOf(n.path) : [];
+      if (!tags.some((x) => x === t || x.startsWith(`${t}/`))) return false;
+    }
+    if (f.folder && !n.path.startsWith(`${f.folder}/`)) return false;
+    return true;
+  }
+  setFilter(patch) {
+    this.vFilter = Object.assign({ kind: 'all', tag: '', folder: '' }, this.vFilter || {}, patch);
+    if (this.vmBtn) this.vmBtn.classList.toggle('on', !!(this.vmEl || this.hasActiveFilter()));
+    if (this.vmEl) this.renderVaultMgr();
+  }
+  clearFilter() {
+    this.vFilter = { kind: 'all', tag: '', folder: '' };
+    if (this.vmBtn) this.vmBtn.classList.toggle('on', !!this.vmEl);
+    if (this.vmEl) this.renderVaultMgr();
+    this.toast('filter cleared');
+  }
+  openVaultMgr(tab) {
+    if (this.gear) this.closeGear();
+    if (tab) this.vmTab = tab;
+    if (!this.vmTab) this.vmTab = 'Filter';
+    if (!this.vmEl) {
+      const mk = (tag, cls, parent) => { const d = parent.appendChild(document.createElement(tag)); if (cls) d.className = cls; return d; };
+      const g = (this.vmEl = mk('div', 'rn-gear rn-vm', this.contentEl));
+      const head = mk('div', 'rn-gear-head', g);
+      mk('span', '', head).textContent = 'VAULT MANAGER';
+      const x = mk('span', 'rn-gear-x', head); x.textContent = '✕'; x.title = 'Close (Esc)'; x.onclick = () => this.closeVaultMgr();
+      this.vmTabsEl = mk('div', 'rn-gtabs', g);
+      this.vmBody = mk('div', 'rn-gbody', g);
+      wheelScroll(this.vmBody);
+    }
+    if (this.vmBtn) this.vmBtn.classList.add('on');
+    this.renderVaultMgr();
+  }
+  closeVaultMgr() {
+    if (!this.vmEl) return;
+    this.vmEl.remove(); this.vmEl = null; this.vmTabsEl = null; this.vmBody = null;
+    if (this.vmBtn) this.vmBtn.classList.toggle('on', this.hasActiveFilter());
+    try { this.contentEl.focus({ preventScroll: true }); } catch {   }
+  }
+  renderVaultMgr() {
+    if (!this.vmEl || !this.vmBody || !this.vmTabsEl) return;
+    const mk = (tag, cls, parent, txt) => { const d = parent.appendChild(document.createElement(tag)); if (cls) d.className = cls; if (txt !== undefined) d.textContent = txt; return d; };
+    this.vmTabsEl.textContent = '';
+    for (const tb of ['Filter', 'Pinned', 'Health']) {
+      const t = mk('span', 'rn-gtab' + (this.vmTab === tb ? ' on' : ''), this.vmTabsEl, tb);
+      t.onclick = () => { this.vmTab = tb; this.renderVaultMgr(); };
+    }
+    const body = this.vmBody;
+    body.textContent = '';
+    const nodes = (this.nodes || []).filter((n) => n && n.path && n.path !== this.hub);
+    const now = Date.now(), f = this.vFilter || { kind: 'all', tag: '', folder: '' };
+    if (this.vmTab === 'Filter') {
+      const recN = nodes.filter((n) => n.file && n.file.stat && now - n.file.stat.mtime <= 7 * 86400000).length;
+      const orphN = nodes.filter((n) => (n.gdeg || 0) === 0).length;
+      const taskN = nodes.filter((n) => !!n.loop).length;
+      const pinN = (this.plugin.settings.pinnedNotes || []).filter((p) => this.byPath && this.byPath.has(p)).length;
+      mk('div', 'rn-vm-sec', body, 'QUICK STATUS');
+      const c1 = mk('div', 'rn-vm-chips', body);
+      for (const [k, label] of [['all', `All (${nodes.length})`], ['recent', `Recent 7d (${recN})`], ['orphans', `Orphans (${orphN})`], ['tasks', `Tasks (${taskN})`], ['pinned', `★ Pinned (${pinN})`]]) {
+        const b = mk('span', 'rn-vm-chip' + (f.kind === k ? ' on' : ''), c1, label);
+        b.onclick = () => this.setFilter({ kind: k });
+      }
+      // Top Tags
+      const tagMap = new Map();
+      if (this.vix) {
+        for (const n of nodes) for (const tg of this.vix.tagsOf(n.path)) {
+          const topT = tg.split('/')[0];
+          tagMap.set(topT, (tagMap.get(topT) || 0) + 1);
+        }
+      }
+      const topTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
+      if (topTags.length) {
+        mk('div', 'rn-vm-sec', body, 'FILTER BY TAG');
+        const ct = mk('div', 'rn-vm-chips', body);
+        for (const [tg, cnt] of topTags) {
+          const b = mk('span', 'rn-vm-chip' + (f.tag === tg ? ' on' : ''), ct, `#${tg} (${cnt})`);
+          b.onclick = () => this.setFilter({ tag: f.tag === tg ? '' : tg });
+        }
+      }
+      // Top Folders
+      const fMap = new Map();
+      for (const n of nodes) {
+        const sl = n.path.indexOf('/');
+        if (sl > 0) { const topF = n.path.slice(0, sl); fMap.set(topF, (fMap.get(topF) || 0) + 1); }
+      }
+      const topFolders = [...fMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+      if (topFolders.length) {
+        mk('div', 'rn-vm-sec', body, 'FILTER BY FOLDER');
+        const cf = mk('div', 'rn-vm-chips', body);
+        for (const [fld, cnt] of topFolders) {
+          const b = mk('span', 'rn-vm-chip' + (f.folder === fld ? ' on' : ''), cf, `${fld} (${cnt})`);
+          b.onclick = () => this.setFilter({ folder: f.folder === fld ? '' : fld });
+        }
+      }
+      if (this.hasActiveFilter()) {
+        const matchN = nodes.filter((n) => this.matchesFilter(n, now)).length;
+        const bar = mk('div', 'rn-vm-foot', body);
+        mk('span', '', bar, `${matchN} matching notes`);
+        const clr = mk('span', 'rn-gbtn', bar, 'Clear filter');
+        clr.onclick = () => this.clearFilter();
+      }
+    } else if (this.vmTab === 'Pinned') {
+      const pins = (this.plugin.settings.pinnedNotes || []).slice();
+      mk('div', 'rn-vm-sec', body, `FAVOURITE STARS (${pins.length})`);
+      if (!pins.length) {
+        mk('div', 'rn-vm-empty', body, 'No pinned notes yet. Right-click any planet or click ☆ PIN inside a note to pin it here.');
+      } else {
+        for (const p of pins) {
+          const row = mk('div', 'rn-vm-row', body);
+          const nm = mk('span', 'rn-vm-name', row, `★ ${baseName(p)}`);
+          nm.title = p;
+          nm.onclick = () => this.goToNote(p);
+          const rm = mk('span', 'rn-vm-x', row, '✕');
+          rm.title = 'Unpin';
+          rm.onclick = (e) => { e.stopPropagation(); this.togglePinNote(p); };
+        }
+      }
+    } else if (this.vmTab === 'Health') {
+      const totalN = nodes.length, totalE = (this.edges || []).length;
+      const orphans = nodes.filter((n) => (n.gdeg || 0) === 0);
+      const avgDeg = totalN ? ((2 * totalE) / totalN).toFixed(1) : '0.0';
+      const grid = mk('div', 'rn-vm-grid', body);
+      for (const [k, v, warn] of [['NOTES', totalN.toLocaleString('en-GB'), false], ['LINKS', totalE.toLocaleString('en-GB'), false], ['AVG LINKS', avgDeg, false], ['ORPHANS', orphans.length.toLocaleString('en-GB'), orphans.length > 0]]) {
+        const box = mk('div', 'rn-vm-stat' + (warn ? ' warn' : ''), grid);
+        mk('b', '', box, v); mk('span', '', box, k);
+      }
+      mk('div', 'rn-vm-sec', body, 'TOP HUB NOTES');
+      const hubs = nodes.slice().sort((a, b) => (b.gdeg || 0) - (a.gdeg || 0)).slice(0, 6);
+      for (const h of hubs) {
+        const row = mk('div', 'rn-vm-row', body);
+        mk('span', 'rn-vm-name', row, h.name).onclick = () => this.goToNote(h.path);
+        mk('b', 'rn-vm-meta', row, `${h.gdeg || 0} links`);
+      }
+      if (orphans.length) {
+        mk('div', 'rn-vm-sec', body, `ORPHAN NOTES (${orphans.length})`);
+        for (const o of orphans.slice(0, 8)) {
+          const row = mk('div', 'rn-vm-row', body);
+          mk('span', 'rn-vm-name', row, o.name).onclick = () => this.goToNote(o.path);
+          mk('b', 'rn-vm-meta warn', row, '0 links');
+        }
+      }
+      mk('div', 'rn-vm-sec', body, 'OLDEST UNTOUCHED');
+      const stale = nodes.filter((n) => n.file && n.file.stat).sort((a, b) => a.file.stat.mtime - b.file.stat.mtime).slice(0, 6);
+      for (const s of stale) {
+        const row = mk('div', 'rn-vm-row', body);
+        mk('span', 'rn-vm-name', row, s.name).onclick = () => this.goToNote(s.path);
+        mk('b', 'rn-vm-meta', row, agoShort(s.file.stat.mtime, now));
+      }
+    }
   }
   welcomeAuto() {
     const S = this.plugin.settings;
@@ -3607,6 +4016,7 @@ class NetworkView extends ItemView {
     this.shown = path; this.keepLayout();
     this.syncTuck();
     this.boxHead();
+    this.syncPinBtn();
     const n = this.byPath.get(path);
     if (fly && n && path !== this.hub) {
       if (this.zoomBack == null) this.zoomBack = this.zoomTo !== null ? this.zoomTo : this.zoom;
@@ -4350,7 +4760,7 @@ class NetworkView extends ItemView {
     const nat = px(b) + 3;
     B.classList.remove('rn-measure-w');
     const R = this.boxRoom(), maxW = this.W >= 980 ? Math.min(R.maxW, Math.max(BOX_MIN_W, this.edgeAt() - R.left)) : R.maxW;
-    const w = Math.min(maxW, Math.max(BOX_MIN_W, Math.min(nat, 700), wide));
+    const w = Math.min(maxW, Math.max(BOX_MIN_W, Math.min(nat, 520), wide));
     B.style.width = `${w}px`;
     let h = 1e5;
     if (!b.rnTall) {
@@ -4417,9 +4827,9 @@ class NetworkView extends ItemView {
     c.addEventListener('mousedown', (e) => {
       this.endIntro();
       this.aim = null;
-      down = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: 0 }; this.fly = null; c.classList.add('dragging');
+      down = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: 0, hover: this.hover }; this.fly = null; c.classList.add('dragging');
       const p = at(e), onGlobe = this.onGlobe(p);
-      this.press = !labelAt(p) && !this.pickMoon(p.x, p.y) && !this.pick(p.x, p.y) && !onGlobe ? { x: p.x, y: p.y, t0: performance.now() } : null;
+      this.press = !labelAt(p) && !this.pickMoon(p.x, p.y) && !this.pickStar(p.x, p.y) && !this.pick(p.x, p.y) && !onGlobe ? { x: p.x, y: p.y, t0: performance.now() } : null;
     });
     window.addEventListener('mouseup', this.up = (e) => {
       if (!down) return;
@@ -4427,13 +4837,30 @@ class NetworkView extends ItemView {
       const placed = this.press && this.press.done; this.press = null;
       if (down.moved < 5 && !placed && !this.look && !this.lapse) {
         let ringHit = null;
-        const p = at(e), label = labelAt(p), moon = !label && this.pickMoon(p.x, p.y), hit = !label && !moon && this.pick(p.x, p.y);
-        const hole = !moon && !hit && this.holes.find((h) => h.core && Math.hypot(p.x - h.x, p.y - h.y) < Math.max(14, h.rs * 2.2));
+        const p = at(e), label = labelAt(p), moon = !label && this.pickMoon(p.x, p.y), star = !label && !moon && this.pickStar(p.x, p.y);
+        const lockedHit = down.hover && down.hover.v >= 0.4 && Math.hypot(down.hover.px - p.x, down.hover.py - p.y) < 34 ? down.hover : null;
+        const hit = !label && !moon && !star && (lockedHit || this.pick(p.x, p.y));
+        const hole = !moon && !star && !hit && this.holes.find((h) => h.core && Math.hypot(p.x - h.x, p.y - h.y) < Math.max(14, h.rs * 2.2));
         if (hole) this.showGraveyard();
         else if (label) this.labelClick(label.i);
         else if (moon) this.copy(moon);
-        else if (hit) this.showNote(hit.path, true, 'click');
-        else if (this.onGlobe(p) && this.hub) this.showNote(this.hub, false);
+        else if (star) { this.spawnClickRipple(star.px, star.py, star.color, 1.8); this.drill({ kind: 'folder', name: star.name, prefix: star.prefix, tagp: '' }); }
+        else if (hit) {
+          if (e.shiftKey) {
+            const fromP = this.pathAnchor ? this.pathAnchor.path : (this.shown && this.shown !== hit.path ? this.shown : null);
+            if (!fromP || fromP === hit.path) {
+              this.pathAnchor = hit; this.tracedPath = null; this.tracedSet = null;
+              this.spawnClickRipple(hit.px, hit.py, '#7be3ff', 1.2);
+              this.toast(`PATH START · ${hit.name.toUpperCase()} · SHIFT+CLICK TARGET`, 2600);
+            } else {
+              this.tracePath(fromP, hit.path);
+              this.pathAnchor = null;
+            }
+          } else {
+            this.spawnClickRipple(hit.px, hit.py, hit.color, 1.0); this.showNote(hit.path, !!settingOf(this.plugin.settings, 'flyToNotes'), 'click');
+          }
+        }
+        else if (this.onGlobe(p) && this.hub) { this.spawnClickRipple(p.x, p.y, C.sand, 1.3); this.showNote(this.hub, false); }
         else if ((ringHit = this.pickRing(p.x, p.y)) !== null) this.ringClick(ringHit);
         else if (this.focus !== null) this.toggleFocus(this.focus);
       }
@@ -4447,8 +4874,8 @@ class NetworkView extends ItemView {
       if (down) { down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.x, e.clientY - down.y)); this.aim = { yaw: down.yaw + (e.clientX - down.x) * 0.006, pitch: Math.max(-1.35, Math.min(1.35, down.pitch + (e.clientY - down.y) * 0.006)) }; if (down.moved > 5) { this.keepIn = null; this.cgRelease(); } }
       if (this.press && !this.press.done && down && down.moved > 5) this.press = null;
       this.lastMove = performance.now(); this.overLabel = !!labelAt(this.mouse);
-      this.overHole = !this.hover && !this.hoverMoon && this.holes.some((h) => h.core && Math.hypot(this.mouse.x - h.x, this.mouse.y - h.y) < Math.max(14, h.rs * 2.2));
-      c.classList.toggle('pointing', !down && !this.look && !this.lapse && !!(this.overLabel || this.hover || this.hoverMoon || this.overHole));
+      this.overHole = !this.hover && !this.hoverMoon && !this.hoverStar && this.holes.some((h) => h.core && Math.hypot(this.mouse.x - h.x, this.mouse.y - h.y) < Math.max(14, h.rs * 2.2));
+      c.classList.toggle('pointing', !down && !this.look && !this.lapse && !!(this.overLabel || this.hover || this.hoverMoon || this.hoverStar || this.overHole));
     });
     c.addEventListener('mouseleave', () => { this.mouse = { x: -1, y: -1 }; this.overLabel = false; });
     c.addEventListener('wheel', (e) => {
@@ -4459,6 +4886,34 @@ class NetworkView extends ItemView {
       this.zoomTo =Math.max(Math.min(this.zoomMin || ZOOM_MIN, z), Math.min(this.zoomMax || 3.2, z * Math.exp(-e.deltaY * 0.0012)));
     }, { passive: false });
     c.addEventListener('dblclick', () => { this.cgRelease(); this.aim ={ yaw: shortTurn(this.yaw, 0.7), pitch: REST_PITCH }; this.zoomTo = this.zoomLand || this.zoomMin || INTRO_ZOOM; this.fly = null; this.focus = null; this.zoomBack = null; this.keepIn = null; });
+    c.addEventListener('contextmenu', (e) => {
+      if (this.look || this.lapse) return;
+      const p = at(e), hit = this.pick(p.x, p.y);
+      if (!hit || !hit.path) return;
+      e.preventDefault(); e.stopPropagation();
+      const menu = new Menu();
+      const pinned = this.isPinned(hit.path);
+      menu.addItem((it) => it.setTitle('Open in new tab').setIcon('external-link').onClick(() => this.openNote(hit.path)));
+      menu.addItem((it) => it.setTitle(pinned ? 'Unpin favourite star' : 'Pin as favourite star').setIcon('star').onClick(() => this.togglePinNote(hit.path)));
+      menu.addItem((it) => it.setTitle(`Copy wikilink [[${hit.name}]]`).setIcon('link').onClick(() => this.copyText(`[[${hit.name}]]`, `copied [[${hit.name}]]`)));
+      menu.addItem((it) => it.setTitle('Create linked note…').setIcon('file-plus').onClick(() => this.createLinkedNote(hit.path, hit.name)));
+      menu.addItem((it) => it.setTitle('Trace shortest path from here').setIcon('git-branch').onClick(() => {
+        this.pathAnchor = hit; this.tracedPath = null; this.tracedSet = null;
+        this.spawnClickRipple(hit.px, hit.py, '#7be3ff', 1.2);
+        this.toast(`PATH START · ${hit.name.toUpperCase()} · SHIFT+CLICK TARGET`, 2600);
+      }));
+      menu.addSeparator();
+      menu.addItem((it) => it.setTitle('Move note to trash').setIcon('trash').onClick(async () => {
+        const f = this.app.vault.getAbstractFileByPath(hit.path);
+        if (!f) return;
+        try {
+          await this.app.vault.trash(f, true);
+          if (this.shown === hit.path) this.closeNote();
+          this.toast(`moved ${hit.name} to trash`);
+        } catch { this.toast('could not delete note'); }
+      }));
+      menu.showAtMouseEvent(e);
+    });
     this.q.addEventListener('input', () => { this.query = this.q.value.trim().toLowerCase(); this.qx.classList.toggle('rn-hidden', !this.q.value); this.suggSoon(); });
     this.q.addEventListener('keydown', (e) => {
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && this.suggMove(e.key === 'ArrowDown' ? 1 : -1)) { e.preventDefault(); e.stopPropagation(); return; }
@@ -4504,7 +4959,9 @@ class NetworkView extends ItemView {
       if (e.key === '/' && !typing && !this.look) { e.preventDefault(); this.q.focus(); }
       if (e.key === 'Escape' && document.activeElement !== this.q) {
         if (this.helpEl) { e.preventDefault(); this.closeHelp(); }
+        else if (this.vmEl) { e.preventDefault(); this.closeVaultMgr(); }
         else if (this.gear) { e.preventDefault(); this.closeGear(); }
+        else if (this.tracedPath || this.pathAnchor) { e.preventDefault(); this.tracedPath = null; this.tracedSet = null; this.pathAnchor = null; this.toast('path cleared'); }
         else if (this.lapse) { e.preventDefault(); this.lapse = null; }
         else if (this.look) { e.preventDefault(); this.setLook(false); }
         else if (this.shown) { e.preventDefault(); this.closeNote(); el.focus(); }
@@ -4520,6 +4977,16 @@ class NetworkView extends ItemView {
   }
   ringClick(i) { this.toggleFocus(i, true); }
 
+  pickStar(mx, my) {
+    if (!this.starSystems || !this.starSystems.length) return null;
+    let best = null, bd = Infinity;
+    for (const sys of this.starSystems) {
+      if (sys.ps <= 0) continue;
+      const d = Math.hypot(sys.px - mx, sys.py - my), hitR = sys.hitR || Math.max(15, sys.sr * 1.35);
+      if (d < hitR && d < bd) { bd = d; best = sys; }
+    }
+    return best;
+  }
   pick(mx, my) {
     let best = null, bd = PICK_D2 * Math.max(1, this.planetScale()) ** 2;
     for (const n of this.nodes) {
@@ -4668,10 +5135,16 @@ class NetworkView extends ItemView {
     const fr = this.fr;
     const nodes = this.nodes, rings = this.rings, RC = this.rcs, RS = this.rss, hubNode = this.hubNode;
     const big = this.big, Q = this.quota, QF = Math.max(Q, PLANET_FOCUS), mxs = this.mouse.x, mys = this.mouse.y, inView = mxs >= 0;
+    const ecc = Math.max(0, Math.min(0.65, (+settingOf(this.plugin.settings, 'keplerEcc') || 0) / 100));
+    const bFac = ecc > 0.005 ? Math.sqrt(1 - ecc * ecc) : 1;
+    const precessOn = ecc > 0.005 && !!settingOf(this.plugin.settings, 'apsidalPrecession');
+    const wantDopp = settingOf(this.plugin.settings, 'highlightMode') === 'doppler';
+    const tmNow = this.tmNow || 0;
     const PL = this.plist || (this.plist = []);
     PL.length = 0;
     let hover = null, hd = PICK_D2 * Math.max(1, this.planetScale()) ** 2;
     const L0 = this.morph ? this.morph.L0 : null, ME = this.morphE, TL = this.tmpL || (this.tmpL = { x: 0, y: 0, z: 0 });
+    const prevHov = this.hover;
     for (let k = 0, M = nodes.length; k < M; k++) {
       const n = nodes[k];
       let l = n.l;
@@ -4679,8 +5152,38 @@ class NetworkView extends ItemView {
       if (l) {
         const ri = n.ring, ring = rings[ri];
         if (ring !== undefined && ring.w) {
-          const c = RC[ri], s = RS[ri], x0 = l.x * c - l.z * s, z0 = l.x * s + l.z * c, y1 = l.y * ring.ci - z0 * ring.si, z1 = l.y * ring.si + z0 * ring.ci;
+          let x0, z0, vx0 = 0, vz0 = 0;
+          if (ecc > 0.005 && !ring.sys) {
+            const aR = Math.hypot(l.x, l.z), th0 = Math.atan2(l.z, l.x);
+            const peri0 = ring.peri !== undefined ? ring.peri : (ring.peri = (ri * 1.37) % TAU);
+            const peri = precessOn ? peri0 + (0.00018 * tmNow) / Math.max(0.28, ((ring.radius || aR) / 140) * (1 - ecc * ecc)) : peri0;
+            const M_ = th0 - ring.w * tmNow + (ring.ph || 0) - peri;
+            let E = M_ + ecc * Math.sin(M_);
+            E -= (E - ecc * Math.sin(E) - M_) / (1 - ecc * Math.cos(E));
+            E -= (E - ecc * Math.sin(E) - M_) / (1 - ecc * Math.cos(E));
+            const cE = Math.cos(E), sE = Math.sin(E), ex = aR * (cE - ecc), ez = aR * bFac * sE;
+            const cp_ = Math.cos(peri), sp_ = Math.sin(peri);
+            x0 = ex * cp_ - ez * sp_; z0 = ex * sp_ + ez * cp_;
+            if (wantDopp) {
+              const dEdt = -ring.w / Math.max(0.2, 1 - ecc * cE);
+              const vex = -aR * sE * dEdt, vez = aR * bFac * cE * dEdt;
+              vx0 = vex * cp_ - vez * sp_; vz0 = vex * sp_ + vez * cp_;
+            }
+          } else {
+            const c = RC[ri], s = RS[ri];
+            x0 = l.x * c - l.z * s; z0 = l.x * s + l.z * c;
+            if (wantDopp) { vx0 = z0 * ring.w; vz0 = -x0 * ring.w; }
+          }
+          const y1 = l.y * ring.ci - z0 * ring.si, z1 = l.y * ring.si + z0 * ring.ci;
           n.x = x0 * ring.ca + z1 * ring.sa; n.y = y1; n.z = -x0 * ring.sa + z1 * ring.ca;
+          if (ring.sys) { n.x += ring.sys.cx; n.y += ring.sys.cy; n.z += ring.sys.cz; }
+          if (wantDopp) {
+            const vy1 = -vz0 * ring.si, vz1 = vz0 * ring.ci;
+            const vwx = vx0 * ring.ca + vz1 * ring.sa, vwy = vy1, vwz = -vx0 * ring.sa + vz1 * ring.ca;
+            const vMag = Math.hypot(vwx, vwy, vwz) || 1;
+            const dzCam = vwy * Sp + (-vwx * Sy + vwz * Cy) * Cp;
+            n.vr = Math.max(-1, Math.min(1, dzCam / vMag));
+          }
         }
       }
       let s, px, py, nr;
@@ -4702,7 +5205,1451 @@ class NetworkView extends ItemView {
         if (d < hd) { hd = d; hover = n; }
       }
     }
+    // Sticky aim lock: keep locking on previous hovered note while cursor stays near it
+    if (inView && prevHov && prevHov !== hubNode && prevHov.v >= 0.4) {
+      const pdx = prevHov.px - mxs, pdy = prevHov.py - mys, pd = pdx * pdx + pdy * pdy;
+      const stickyMax = PICK_D2 * Math.max(1, this.planetScale()) ** 2 * 2.6;
+      if (pd < stickyMax && (!hover || pd < hd * 1.9)) hover = prevHov;
+    }
     return hover;
+  }
+  drawGravWaves(t, W, H, TH, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const maxR = Math.max(this.rmax || 420, 360) * 1.38;
+    const colA = TH.ink ? C.text : '#7be3ff', colB = TH.ink ? C.text : (TH.acc || '#b588ff');
+    const NW = 4;
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    for (let k = 0; k < NW; k++) {
+      const ph = (t * 0.00018 + k / NW) % 1;
+      const rad = 28 + ph * maxR;
+      const env = Math.sin(ph * Math.PI) * (1 - ph * 0.45);
+      if (env <= 0.01) continue;
+      // Quadrupole h+ and h× alternating strain amplitude
+      const strain = 0.14 * Math.sin(t * 0.0024 - k * 1.57);
+      const rot = (k % 2) * (Math.PI * 0.25);
+      ctx.strokeStyle = rgba(k % 2 === 0 ? colA : colB, 0.28 * env);
+      ctx.lineWidth = thin(1.15 * (1 - ph * 0.5));
+      ctx.beginPath();
+      const SEGS = 84;
+      for (let s = 0; s <= SEGS; s++) {
+        const th = (s / SEGS) * TAU;
+        const r = rad * (1 + strain * Math.cos(2 * (th - rot)));
+        const yRip = Math.sin(2 * (th - rot)) * 10 * env;
+        const p = pj(Math.cos(th) * r, yRip, Math.sin(th) * r);
+        if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  drawRocheTidal(t, W, H, GR, TH, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1)), mono = this.mono();
+    const rocheR = Math.max(GR * 3.15, 76), ehR = Math.max(GR * 0.95, 16);
+    const colWarn = TH.ink ? C.text : '#ff7b54', colHot = TH.ink ? C.text : '#ffe6a8';
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    // 1. Roche Limit dashed boundary circle
+    ctx.strokeStyle = rgba(colWarn, 0.36);
+    ctx.lineWidth = thin(0.95);
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    for (let s = 0; s <= 72; s++) {
+      const th = (s / 72) * TAU, p = pj(Math.cos(th) * rocheR, 0, Math.sin(th) * rocheR);
+      if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (!this.look && !this.fr) {
+      const pl = pj(rocheR, 0, 0);
+      if (pl.s > 0 && pl.x > 20 && pl.x < W - 70 && pl.y > 20 && pl.y < H - 20) {
+        ctx.font = `8.5px ${mono}`;
+        ctx.fillStyle = rgba(colWarn, 0.58);
+        ctx.fillText('ROCHE LIMIT', pl.x + 5, pl.y - 3);
+      }
+    }
+    // 2. Twin Spaghettification / Tidal Disruption plasma streams spiralling inward
+    const spin = t * 0.00065;
+    for (let arm = 0; arm < 2; arm++) {
+      const a0 = arm * Math.PI + spin;
+      const SEGS = 34;
+      for (let s = 0; s < SEGS; s++) {
+        const u0 = s / SEGS, u1 = (s + 1) / SEGS;
+        const r0 = rocheR * (1.12 - u0 * 0.85), r1 = rocheR * (1.12 - u1 * 0.85);
+        if (r1 < ehR) break;
+        const th0 = a0 + u0 * 2.85, th1 = a0 + u1 * 2.85;
+        const y0 = Math.sin(u0 * Math.PI) * (arm === 0 ? 7 : -7), y1 = Math.sin(u1 * Math.PI) * (arm === 0 ? 7 : -7);
+        const p0 = pj(Math.cos(th0) * r0, y0, Math.sin(th0) * r0);
+        const p1 = pj(Math.cos(th1) * r1, y1, Math.sin(th1) * r1);
+        const env = Math.sin(u0 * Math.PI);
+        ctx.strokeStyle = rgba(u0 > 0.55 ? colHot : colWarn, 0.52 * env);
+        ctx.lineWidth = Math.max(0.8, (1.2 + 2.2 * (1 - u0)) * Math.min(1.4, p0.s * 1.4));
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      }
+      // Stretched tidal debris knots flowing down the stream
+      for (let k = 0; k < 6; k++) {
+        const u = (t * 0.00042 + k / 6 + arm * 0.37) % 1;
+        const r = rocheR * (1.1 - u * 0.82);
+        if (r < ehR) continue;
+        const th = a0 + u * 2.85, y = Math.sin(u * Math.PI) * (arm === 0 ? 7 : -7);
+        const p = pj(Math.cos(th) * r, y, Math.sin(th) * r);
+        ctx.fillStyle = rgba(u > 0.5 ? '#ffffff' : colHot, 0.8 * Math.sin(u * Math.PI));
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.4 + (1 - u) * 0.8, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  drawDarkMatterHalo(t, W, H, TH, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const baseR = Math.max(this.rmax || 420, 360);
+    const colDM = TH.ink ? C.text : '#6d62ff', colShear = TH.ink ? C.text : '#9e96ff';
+    const g0 = pj(0, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    // 1. Soft NFW dark matter spherical density halo glow
+    if (!TH.ink && g0.s > 0) {
+      const hR = Math.min(Math.max(W, H) * 0.85, baseR * 1.45 * g0.s);
+      if (hR > 20) {
+        const g = ctx.createRadialGradient(g0.x, g0.y, hR * 0.15, g0.x, g0.y, hR);
+        g.addColorStop(0, rgba(colDM, 0.065));
+        g.addColorStop(0.55, rgba(colDM, 0.04));
+        g.addColorStop(0.85, rgba('#4838cc', 0.025));
+        g.addColorStop(1, rgba(colDM, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(g0.x, g0.y, hR, 0, TAU); ctx.fill();
+      }
+    }
+    // 2. Three faint NFW triaxial halo shells
+    const rot = t * 0.000045;
+    const shells = [1.08, 1.32, 1.56];
+    for (let si = 0; si < shells.length; si++) {
+      const rr = baseR * shells[si], al = 0.085 - si * 0.022;
+      ctx.strokeStyle = rgba(colDM, al);
+      ctx.lineWidth = thin(0.75);
+      ctx.setLineDash([2, 7]);
+      for (let plane = 0; plane < 2; plane++) {
+        const inc = plane === 0 ? 0.35 + si * 0.18 : -0.78 + si * 0.12;
+        const cI = Math.cos(inc), sI = Math.sin(inc), asc = rot * (si + 1) + plane * 1.57, cA = Math.cos(asc), sA = Math.sin(asc);
+        ctx.beginPath();
+        for (let s = 0; s <= 60; s++) {
+          const th = (s / 60) * TAU, x0 = Math.cos(th) * rr, z0 = Math.sin(th) * rr, y1 = -z0 * sI, z1 = z0 * cI;
+          const p = pj(x0 * cA + z1 * sA, y1, -x0 * sA + z1 * cA);
+          if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]);
+    // 3. Weak Gravitational Lensing Shear Ticks (tangential sticks mapping dark matter mass)
+    if (!this.dmTicks) {
+      const R = rng(0x4d4d1);
+      this.dmTicks = Array.from({ length: 48 }, () => {
+        const u = R() * 2 - 1, ph = R() * TAU, s = Math.sqrt(1 - u * u);
+        const radF = 1.05 + R() * 0.55;
+        return { x: s * Math.cos(ph) * radF, y: u * 0.55 * radF, z: s * Math.sin(ph) * radF };
+      });
+    }
+    ctx.strokeStyle = rgba(colShear, 0.26);
+    ctx.lineWidth = thin(0.95);
+    ctx.beginPath();
+    for (const tk of this.dmTicks) {
+      const p = pj(tk.x * baseR, tk.y * baseR, tk.z * baseR);
+      if (p.s <= 0 || p.x < 8 || p.x > W - 8 || p.y < 8 || p.y > H - 8) continue;
+      const dx = p.x - g0.x, dy = p.y - g0.y, d = Math.hypot(dx, dy) || 1;
+      const tx = -dy / d, ty = dx / d, len = 5.5 + 3.5 * Math.max(0, p.near);
+      ctx.moveTo(p.x - tx * len, p.y - ty * len);
+      ctx.lineTo(p.x + tx * len, p.y + ty * len);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  drawHawkingAndRays(t, W, H, GR, TH, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const ehR = Math.max(GR * 1.15, 18);
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    // 1. Hawking Radiation virtual particle-antiparticle pairs popping at the event horizon
+    const PAIRS = 14;
+    for (let k = 0; k < PAIRS; k++) {
+      const ph = (t * (0.00055 + 0.0004 * hash(`hk~s${k}`)) + hash(`hk~p${k}`)) % 1;
+      const a = hash(`hk~a${k}`) * TAU + t * 0.00012;
+      const elev = (hash(`hk~e${k}`) - 0.5) * 1.6, cE = Math.cos(elev), sE = Math.sin(elev);
+      const dx = cE * Math.cos(a), dy = sE, dz = cE * Math.sin(a);
+      const env = Math.sin(ph * Math.PI);
+      // Escaping positive-energy Hawking photon (cyan-white)
+      const rOut = ehR * (1.05 + ph * 2.4);
+      const pOut = pj(dx * rOut, dy * rOut, dz * rOut);
+      if (pOut.s > 0) {
+        ctx.fillStyle = rgba(TH.ink ? C.text : '#9eeeff', 0.85 * env);
+        ctx.beginPath(); ctx.arc(pOut.x, pOut.y, 1.15 + 0.65 * (1 - ph), 0, TAU); ctx.fill();
+      }
+      // Infalling negative-energy partner (crimson-violet)
+      if (ph < 0.55) {
+        const rIn = ehR * Math.max(0.4, 1.0 - ph * 1.1);
+        const pIn = pj(dx * rIn, dy * rIn, dz * rIn);
+        if (pIn.s > 0) {
+          ctx.fillStyle = rgba(TH.ink ? C.text : '#ff6b9d', 0.58 * (1 - ph / 0.55));
+          ctx.beginPath(); ctx.arc(pIn.x, pIn.y, 1.0, 0, TAU); ctx.fill();
+        }
+      }
+    }
+    // 2. High-energy Cosmic Ray tracks gently curved by galactic magnetic Lorentz force
+    const RAYS = 6, span = Math.max(this.rmax || 420, 360) * 1.45;
+    ctx.lineCap = 'round';
+    for (let k = 0; k < RAYS; k++) {
+      const cycle = (t * (0.00022 + 0.00016 * hash(`cr~s${k}`)) + hash(`cr~p${k}`)) % 1;
+      if (cycle > 0.42) continue;
+      const u = cycle / 0.42;
+      const a0 = hash(`cr~a${k}`) * TAU + Math.floor(t * 0.00005 + k) * 1.9;
+      const y0 = (hash(`cr~y${k}`) - 0.5) * span * 0.5;
+      const bend = (hash(`cr~b${k}`) - 0.5) * 0.9;
+      const trail = 0.22;
+      const SEGS = 10;
+      for (let s = 0; s < SEGS; s++) {
+        const f0 = Math.max(0, u - trail * (1 - s / SEGS)), f1 = Math.max(0, u - trail * (1 - (s + 1) / SEGS));
+        const pos = (f) => {
+          const d = (f - 0.5) * span * 2, ang = a0 + bend * f;
+          return pj(Math.cos(ang) * d, y0 + Math.sin(f * Math.PI) * 30 * bend, Math.sin(ang) * d);
+        };
+        const p0 = pos(f0), p1 = pos(f1);
+        const al = ((s + 1) / SEGS) * Math.sin(u * Math.PI) * 0.65;
+        ctx.strokeStyle = rgba(s >= SEGS - 2 && !TH.ink ? '#ffffff' : '#80e5ff', al);
+        ctx.lineWidth = thin(s >= SEGS - 2 ? 1.5 : 0.85);
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  drawHRDiagram(W, H, hover, shown, TH) {
+    if (this.look || this.fr || W < 520 || H < 340) return;
+    const nodes = this.nodes;
+    if (!nodes || !nodes.length) return;
+    const ctx = this.ctx, mono = this.mono(), ink = TH.ink;
+    const bw = 216, bh = 136, rightOff = (this.gear || this.vmEl) ? 316 : 18;
+    const x0 = Math.max(16, W - bw - rightOff), y0 = H - bh - 46;
+    const padL = 24, padR = 12, padT = 22, padB = 20;
+    const pw = bw - padL - padR, ph = bh - padT - padB;
+    const gx0 = x0 + padL, gy0 = y0 + padT;
+    ctx.save();
+    // Panel glass backdrop
+    ctx.fillStyle = ink ? 'rgba(245, 242, 234, 0.88)' : 'rgba(9, 11, 16, 0.82)';
+    ctx.strokeStyle = ink ? 'rgba(30, 30, 30, 0.2)' : 'rgba(232, 230, 225, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(x0, y0, bw, bh); ctx.fill(); ctx.stroke();
+    // Header
+    ctx.font = `8.5px ${mono}`;
+    ctx.fillStyle = rgba(C.muted, 0.85);
+    ctx.fillText('H–R DIAGRAM · O B A F G K M', x0 + 8, y0 + 13);
+    // Faint Main Sequence diagonal reference band
+    ctx.strokeStyle = rgba(TH.acc || '#9fd8ff', 0.14);
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(gx0 + pw * 0.08, gy0 + ph * 0.12); ctx.lineTo(gx0 + pw * 0.92, gy0 + ph * 0.88); ctx.stroke();
+    // Axes
+    ctx.strokeStyle = rgba(C.faint, 0.35);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 + ph); ctx.lineTo(gx0 + pw, gy0 + ph);
+    ctx.stroke();
+    // Spectral labels along X axis
+    const specs = [['O', '#9bb0ff'], ['B', '#aabfff'], ['A', '#cad7ff'], ['F', '#f8f7ff'], ['G', '#fff4d6'], ['K', '#ffd2a1'], ['M', '#ff8b54']];
+    ctx.textAlign = 'center';
+    ctx.font = `8px ${mono}`;
+    for (let i = 0; i < specs.length; i++) {
+      const sx = gx0 + ((i + 0.5) / specs.length) * pw;
+      ctx.fillStyle = ink ? C.text : specs[i][1];
+      ctx.fillText(specs[i][0], sx, gy0 + ph + 12);
+    }
+    ctx.textAlign = 'left';
+    // Map any note to (x, y, color) on H-R diagram
+    let maxDeg = 4;
+    for (let i = 0; i < nodes.length; i++) if ((nodes[i].gdeg || 0) > maxDeg) maxDeg = nodes[i].gdeg;
+    const logMax = Math.log1p(maxDeg);
+    const hrPos = (n) => {
+      const g = n.gdeg || 0, frac = Math.min(1, Math.log1p(g) / logMax);
+      const jitter = (hash(n.path + '~hr') - 0.5) * 0.14;
+      const uX = Math.max(0.03, Math.min(0.97, (1 - frac) * 0.88 + 0.06 + jitter));
+      const uY = Math.max(0.05, Math.min(0.95, 1 - frac * 0.88 - 0.06 + (hash(n.path + '~hy') - 0.5) * 0.08));
+      const col = g >= 20 ? '#9bb0ff' : g >= 12 ? '#aabfff' : g >= 7 ? '#cad7ff' : g >= 4 ? '#f8f7ff' : g >= 2 ? '#fff4d6' : g === 1 ? '#ffd2a1' : '#ff8b54';
+      return { x: gx0 + uX * pw, y: gy0 + uY * ph, col };
+    };
+    const step = Math.max(1, Math.floor(nodes.length / 420));
+    for (let i = 0; i < nodes.length; i += step) {
+      const n = nodes[i];
+      if (!n || n === this.hubNode) continue;
+      const p = hrPos(n);
+      ctx.fillStyle = rgba(ink ? inkOf(p.col) : p.col, 0.72);
+      ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+    }
+    // Highlight hovered or active note live on the H-R diagram!
+    const act = hover || (shown && shown !== this.hubNode ? shown : null);
+    if (act) {
+      const p = hrPos(act);
+      ctx.strokeStyle = rgba(ink ? C.text : '#ffffff', 0.9);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(p.x - 6, p.y); ctx.lineTo(p.x + 6, p.y);
+      ctx.moveTo(p.x, p.y - 6); ctx.lineTo(p.x, p.y + 6);
+      ctx.stroke();
+      ctx.fillStyle = ink ? C.text : '#ffffff';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, TAU); ctx.fill();
+      ctx.font = `8.5px ${mono}`;
+      ctx.fillStyle = rgba(ink ? C.text : '#fffaf0', 0.95);
+      const label = act.name.length > 22 ? act.name.slice(0, 21) + '…' : act.name;
+      ctx.fillText(label, gx0 + 4, gy0 + 10);
+    }
+    ctx.restore();
+  }
+  drawGravityWell(t, W, H, TH, pj) {
+    const S = this.plugin.settings, ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const op = (settingOf(S, 'gravityOpacity') / 100) * (TH.ink ? 0.25 : 0.36);
+    if (op <= 0.005) return;
+    const depthScale = settingOf(S, 'gravityDepth') / 100;
+    const span = Math.max(this.rmax || 420, 360) * 1.28;
+    const N = 19, half = span, step = (2 * half) / (N - 1);
+    const yBase = 18, rSoft = Math.max(32, span * 0.095), wellD = Math.max(120, span * 0.42) * depthScale * rSoft;
+    const sysList = this.starSystems || [];
+    const ptsX = this.gwX || (this.gwX = new Float32Array(N * N));
+    const ptsY = this.gwY || (this.gwY = new Float32Array(N * N));
+    const ptsD = this.gwD || (this.gwD = new Float32Array(N * N));
+    for (let iz = 0; iz < N; iz++) {
+      const z = -half + iz * step;
+      for (let ix = 0; ix < N; ix++) {
+        const x = -half + ix * step;
+        let dip = wellD / Math.hypot(x, z, rSoft);
+        for (let si = 0; si < sysList.length; si++) {
+          const sy = sysList[si], sr0 = Math.max(20, sy.starR * 1.6);
+          dip += (sr0 * sy.starR * 3.2 * depthScale) / Math.hypot(x - sy.cx, z - sy.cz, sr0);
+        }
+        const p = pj(x, yBase + dip, z), idx = iz * N + ix;
+        ptsX[idx] = p.x; ptsY[idx] = p.y;
+        ptsD[idx] = Math.min(1, dip / Math.max(1, wellD / rSoft));
+      }
+    }
+    const baseCol = TH.ink ? C.text : (TH.acc || '#78b8ff');
+    const hotCol = TH.ink ? C.text : '#ffd88a';
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    ctx.lineWidth = thin(0.8);
+    for (let iz = 0; iz < N; iz++) {
+      for (let ix = 0; ix < N; ix++) {
+        const i0 = iz * N + ix, d0 = ptsD[i0];
+        if (ix + 1 < N) {
+          const i1 = i0 + 1, dm = (d0 + ptsD[i1]) * 0.5;
+          ctx.strokeStyle = rgba(dm > 0.35 ? hotCol : baseCol, op * (0.28 + 0.72 * dm));
+          ctx.beginPath(); ctx.moveTo(ptsX[i0], ptsY[i0]); ctx.lineTo(ptsX[i1], ptsY[i1]); ctx.stroke();
+        }
+        if (iz + 1 < N) {
+          const i2 = i0 + N, dm = (d0 + ptsD[i2]) * 0.5;
+          ctx.strokeStyle = rgba(dm > 0.35 ? hotCol : baseCol, op * (0.28 + 0.72 * dm));
+          ctx.beginPath(); ctx.moveTo(ptsX[i0], ptsY[i0]); ctx.lineTo(ptsX[i2], ptsY[i2]); ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+  drawMagnetosphere(t, W, H, GR, TH, pj) {
+    const S = this.plugin.settings, ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const op = (settingOf(S, 'magnetosphereOpacity') / 100) * (TH.ink ? 0.32 : 0.45);
+    if (op <= 0.005) return;
+    const colA = TH.ink ? C.text : '#6fd8ff', colB = TH.ink ? C.text : (TH.acc || '#b588ff');
+    const shells = [Math.max(GR * 4.4, 95), Math.max(GR * 8.4, 185)];
+    const spin = t * 0.00022;
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    shells.forEach((L, si) => {
+      const col = si === 0 ? colA : colB;
+      const lines = 8;
+      for (let k = 0; k < lines; k++) {
+        const phi = (k / lines) * TAU + spin * (si === 0 ? 1 : -0.65) + si * 0.39;
+        const cP = Math.cos(phi), sP = Math.sin(phi);
+        ctx.strokeStyle = rgba(col, op * (si === 0 ? 0.55 : 0.32));
+        ctx.lineWidth = thin(si === 0 ? 0.95 : 0.7);
+        ctx.beginPath();
+        const SEGS = 28;
+        for (let s = 0; s <= SEGS; s++) {
+          const lam = -Math.PI * 0.46 + (s / SEGS) * Math.PI * 0.92;
+          const cL = Math.cos(lam), sL = Math.sin(lam), r = L * cL * cL;
+          const p = pj(r * cL * cP, r * sL, r * cL * sP);
+          if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        }
+        ctx.stroke();
+        // Charged plasma particle spiralling from north to south pole along field line
+        const u = (t * (si === 0 ? 0.00055 : 0.00038) + k * 0.273 + si * 0.5) % 1;
+        const lam = -Math.PI * 0.45 + u * Math.PI * 0.9;
+        const cL = Math.cos(lam), sL = Math.sin(lam), r = L * cL * cL;
+        const pp = pj(r * cL * cP, r * sL, r * cL * sP);
+        if (pp.s > 0 && pp.x > -20 && pp.x < W + 20 && pp.y > -20 && pp.y < H + 20) {
+          const env = Math.sin(u * Math.PI);
+          ctx.fillStyle = rgba(TH.ink ? col : '#ffffff', Math.min(1, op * 1.7 * env));
+          ctx.beginPath(); ctx.arc(pp.x, pp.y, si === 0 ? 1.8 : 1.35, 0, TAU); ctx.fill();
+        }
+      }
+    });
+    ctx.restore();
+  }
+  drawClusterNebulas(tm, W, H, TH, pj) {
+    if (TH.ink) return;
+    const S = this.plugin.settings, ctx = this.ctx;
+    const op = (settingOf(S, 'clusterNebulaOpacity') / 100) * 0.22;
+    if (op <= 0.004) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const puff = (x, y, rad, col, al) => {
+      if (!(rad > 8) || al <= 0.003) return;
+      if (x < -rad || x > W + rad || y < -rad || y > H + rad) return;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, rgba(col, al));
+      g.addColorStop(0.45, rgba(col, al * 0.42));
+      g.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, TAU); ctx.fill();
+    };
+    const preset = settingOf(S, 'planetColors'), PRE = PRESETS[preset] || null;
+    const rpKey = settingOf(S, 'ringPreset'), RP = RING_PRESETS[rpKey] || null;
+    const palCol = (i) => (RP ? RP[i % RP.length] : PRE ? PRE[i % PRE.length] : (TH.acc || CLASSIC[i % CLASSIC.length]));
+    const rings = this.rings || [], RC = this.rcs, RS = this.rss;
+    let drawn = 0;
+    for (let i = 1; i < rings.length && drawn < 16; i++) {
+      const r = rings[i];
+      if (!r || r.sys || r.fresh || (r.count || 0) < 3) continue;
+      const col = r.ringCol || r.planetCol || palCol(i);
+      const c = RC[i] || 1, s = RS[i] || 0;
+      const puffsPerRing = rings.length > 8 ? 2 : 3;
+      for (let k = 0; k < puffsPerRing && drawn < 16; k++) {
+        const th = (k / puffsPerRing) * TAU + i * 1.37;
+        const lx = Math.cos(th) * r.radius, lz = Math.sin(th) * r.radius;
+        const x0 = lx * c - lz * s, z0 = lx * s + lz * c;
+        const y1 = -z0 * r.si, z1 = z0 * r.ci;
+        const p = pj(x0 * r.ca + z1 * r.sa, y1, -x0 * r.sa + z1 * r.ca);
+        if (p.s <= 0) continue;
+        const rad = Math.min(240, Math.max(28, (55 + (r.spread || 12) * 2.2) * p.s));
+        puff(p.x, p.y, rad, col, op * 0.72 * (0.4 + 0.6 * Math.max(0, Math.min(1, p.near))));
+        drawn++;
+      }
+    }
+    if (this.starSystems && this.starSystems.length) {
+      for (const sys of this.starSystems) {
+        if (sys.ps <= 0) continue;
+        const rad = Math.min(340, Math.max(36, sys.sysR * sys.ps * 0.92));
+        puff(sys.px, sys.py, rad, sys.color, op * 0.95 * (0.45 + 0.55 * Math.max(0, Math.min(1, sys.pn))));
+      }
+    }
+    ctx.restore();
+  }
+  drawCometTails(tm, now, W, H, TH, pj) {
+    const S = this.plugin.settings, ctx = this.ctx, nodes = this.nodes, rings = this.rings;
+    if (!nodes || !nodes.length || !rings) return;
+    const winMs = Math.max(1, +settingOf(S, 'cometDays') || 3) * 86400000;
+    const cands = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (!n || n === this.hubNode || !n.l || (n.v ?? 1) < 0.4 || !n.file || !n.file.stat) continue;
+      const age = now - n.file.stat.mtime;
+      if (age >= 0 && age <= winMs) cands.push({ n, age });
+    }
+    if (!cands.length) return;
+    cands.sort((a, b) => a.age - b.age);
+    const maxC = Math.min(26, cands.length);
+    const RC = this.rcs, RS = this.rss, ink = TH.ink;
+    ctx.save();
+    ctx.globalCompositeOperation = ink ? 'source-over' : 'lighter';
+    ctx.lineCap = 'round';
+    const segs = 7;
+    for (let ci = 0; ci < maxC; ci++) {
+      const { n, age } = cands[ci], r = rings[n.ring];
+      if (!r || !r.w) continue;
+      if (n.px < -60 || n.px > W + 60 || n.py < -60 || n.py > H + 60) continue;
+      const freshK = 1 - (age / winMs) * 0.65;
+      const col = ink ? inkOf(n.color || C.sand) : (n.color || C.sand);
+      const baseA = -(r.w || 0) * tm + (r.ph || 0);
+      const stepAng = Math.sign(r.w || 1) * Math.min(0.055, Math.max(0.018, 0.028 * (1 + freshK * 0.5)));
+      const ox = r.sys ? r.sys.cx : 0, oy = r.sys ? r.sys.cy : 0, oz = r.sys ? r.sys.cz : 0;
+      const lx = n.l.x, ly = n.l.y, lz = n.l.z;
+      let px0 = n.px, py0 = n.py;
+      const baseW = Math.max(1.2, Math.min(4.2, (n.ps / (this.k || 1)) * 2.4 * this.planetScale()));
+      for (let s = 1; s <= segs; s++) {
+        const a = baseA + stepAng * s;
+        const cs = Math.cos(a), sn = Math.sin(a);
+        const x0 = lx * cs - lz * sn, z0 = lx * sn + lz * cs;
+        const y1 = ly * r.ci - z0 * r.si, z1 = ly * r.si + z0 * r.ci;
+        const p = pj(x0 * r.ca + z1 * r.sa + ox, y1 + oy, -x0 * r.sa + z1 * r.ca + oz);
+        const f = 1 - s / (segs + 0.5);
+        ctx.strokeStyle = rgba(s <= 2 && !ink ? '#fffaf0' : col, 0.55 * freshK * f * f * (0.45 + 0.55 * n.pn));
+        ctx.lineWidth = Math.max(0.5, baseW * f);
+        ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(p.x, p.y); ctx.stroke();
+        px0 = p.x; py0 = p.y;
+      }
+    }
+    ctx.restore();
+  }
+  drawPulsarBeams(t, W, H, TH) {
+    const ctx = this.ctx, ink = TH.ink;
+    const sources = [];
+    if (this.starSystems && this.starSystems.length) {
+      const msStyle = settingOf(this.plugin.settings, 'multiStarStyle') || 'blackhole';
+      for (const sys of this.starSystems) {
+        const skipPulsar = msStyle === 'blackhole' || msStyle === 'planet' || (msStyle === 'mixed' && sys.kind === 'planet');
+        if (skipPulsar) continue;
+        if (sys.ps > 0 && sys.px > -80 && sys.px < W + 80 && sys.py > -80 && sys.py < H + 80) {
+          sources.push({ x: sys.px, y: sys.py, col: sys.color, len: Math.min(180, Math.max(38, sys.sr * 5.2)), w: Math.max(2.2, sys.sr * 0.24), key: sys.name, depth: sys.pn });
+        }
+      }
+    }
+    if (this.plist && this.plist.length) {
+      const hubs = [];
+      for (let i = 0; i < this.plist.length; i++) {
+        const n = this.plist[i];
+        if (n !== this.hubNode && n.gdeg >= 6 && (n.v ?? 1) >= 0.8 && n.px > -40 && n.px < W + 40 && n.py > -40 && n.py < H + 40) hubs.push(n);
+      }
+      hubs.sort((a, b) => b.gdeg - a.gdeg);
+      const take = Math.min(4, hubs.length);
+      for (let i = 0; i < take; i++) {
+        const n = hubs[i];
+        sources.push({ x: n.px, y: n.py, col: n.color || C.sand, len: Math.min(95, Math.max(26, (n.ps / (this.k || 1)) * 32)), w: 1.8, key: n.path, depth: n.pn });
+      }
+    }
+    if (!sources.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = ink ? 'source-over' : 'lighter';
+    for (const s of sources) {
+      const col = ink ? inkOf(s.col) : s.col;
+      const spd = 0.00048 * (0.65 + 0.7 * hash(s.key + '~ps'));
+      const ang = t * spd + hash(s.key + '~pa') * TAU;
+      const pulse = 0.65 + 0.35 * Math.sin(t * 0.0022 + hash(s.key + '~pp') * TAU);
+      const depthA = (0.4 + 0.6 * Math.max(0, Math.min(1, s.depth))) * pulse;
+      for (let dir = -1; dir <= 1; dir += 2) {
+        const a = ang + (dir < 0 ? Math.PI : 0);
+        const dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+        const ex = s.x + dx * s.len, ey = s.y + dy * s.len;
+        const flare = s.w * 2.8;
+        const g = ctx.createLinearGradient(s.x, s.y, ex, ey);
+        g.addColorStop(0, rgba(ink ? col : '#ffffff', 0.68 * depthA));
+        g.addColorStop(0.25, rgba(col, 0.38 * depthA));
+        g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(s.x + nx * (s.w * 0.35), s.y + ny * (s.w * 0.35));
+        ctx.lineTo(ex + nx * flare, ey + ny * flare);
+        ctx.lineTo(ex - nx * flare, ey - ny * flare);
+        ctx.lineTo(s.x - nx * (s.w * 0.35), s.y - ny * (s.w * 0.35));
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  spawnClickRipple(x, y, col, scale = 1) {
+    if (!settingOf(this.plugin.settings, 'clickRipples')) return;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const list = this.clickRipples || (this.clickRipples = []);
+    list.push({ x, y, col: col || C.sand, scale, t0: performance.now(), dur: 1150 });
+    if (list.length > 10) list.shift();
+  }
+  drawAnamorphicFlare(t, W, H, gp, GR, TH) {
+    if (TH.ink || !gp || gp.s <= 0) return;
+    const S = this.plugin.settings;
+    if (!settingOf(S, 'blackHoleEnabled')) return;
+    const inten = settingOf(S, 'lensFlareIntensity') / 100;
+    if (inten <= 0.01) return;
+    const rPx = GR * gp.s;
+    if (rPx < 3 || gp.x < -W * 0.4 || gp.x > W * 1.4 || gp.y < -H * 0.4 || gp.y > H * 1.4) return;
+    const ctx = this.ctx;
+    const bhKey = settingOf(S, 'blackHoleColor');
+    const bhMap = { auto: TH.acc || '#f0b868', gold: '#f5c26b', ice: '#7ecbff', violet: '#b983ff', crimson: '#ff647c', emerald: '#5ee8b7', cyan: '#4bf2ff', white: '#e8f0ff', sakura: '#ff9ec7', solar: '#ff9442', azure: '#5ca4ff', magenta: '#ff5cd6', aurora: '#5eead4', champagne: '#f2d9a0', indigo: '#7e8cff', coral: '#ff8a75', custom: settingOf(S, 'blackHoleColorCustom') };
+    const col = bhMap[bhKey] || TH.acc || '#f0b868';
+    const anaBlue = '#88d2ff';
+    const scaleK = Math.min(1.35, Math.max(0.28, rPx / 44)) * inten;
+    const shimmer = 0.92 + 0.08 * Math.sin(t * 0.0018);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    // 1. Soft optical core bloom around the black hole
+    const bR = Math.min(Math.max(W, H) * 0.48, rPx * 4.2);
+    const gBloom = ctx.createRadialGradient(gp.x, gp.y, rPx * 0.35, gp.x, gp.y, bR);
+    gBloom.addColorStop(0, rgba('#fff7e8', Math.min(0.32, 0.2 * scaleK * shimmer)));
+    gBloom.addColorStop(0.28, rgba(col, Math.min(0.22, 0.13 * scaleK * shimmer)));
+    gBloom.addColorStop(0.65, rgba(anaBlue, Math.min(0.08, 0.045 * scaleK)));
+    gBloom.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = gBloom;
+    ctx.beginPath(); ctx.arc(gp.x, gp.y, bR, 0, TAU); ctx.fill();
+    // 2. Horizontal Anamorphic Lens Streak (gently reacts to camera yaw)
+    const stW = Math.min(W * 0.92, Math.max(140, rPx * 13.5 * Math.min(1.3, inten)));
+    const stH = Math.max(2.2, Math.min(14, rPx * 0.22));
+    ctx.save();
+    ctx.translate(gp.x, gp.y);
+    ctx.rotate(Math.sin(this.yaw || 0) * 0.032);
+    // Wide soft cyan-tinted anamorphic ribbon
+    const gRib = ctx.createLinearGradient(-stW, 0, stW, 0);
+    gRib.addColorStop(0, rgba(anaBlue, 0));
+    gRib.addColorStop(0.28, rgba(anaBlue, Math.min(0.18, 0.095 * scaleK * shimmer)));
+    gRib.addColorStop(0.46, rgba(col, Math.min(0.38, 0.22 * scaleK * shimmer)));
+    gRib.addColorStop(0.5, rgba('#ffffff', Math.min(0.55, 0.34 * scaleK * shimmer)));
+    gRib.addColorStop(0.54, rgba(col, Math.min(0.38, 0.22 * scaleK * shimmer)));
+    gRib.addColorStop(0.72, rgba(anaBlue, Math.min(0.18, 0.095 * scaleK * shimmer)));
+    gRib.addColorStop(1, rgba(anaBlue, 0));
+    ctx.fillStyle = gRib;
+    ctx.beginPath(); ctx.ellipse(0, 0, stW, stH, 0, 0, TAU); ctx.fill();
+    // Razor-thin hot center filament
+    const gFil = ctx.createLinearGradient(-stW * 0.65, 0, stW * 0.65, 0);
+    gFil.addColorStop(0, rgba('#ffffff', 0));
+    gFil.addColorStop(0.42, rgba('#fff8ea', Math.min(0.35, 0.2 * scaleK * shimmer)));
+    gFil.addColorStop(0.5, rgba('#ffffff', Math.min(0.72, 0.45 * scaleK * shimmer)));
+    gFil.addColorStop(0.58, rgba('#fff8ea', Math.min(0.35, 0.2 * scaleK * shimmer)));
+    gFil.addColorStop(1, rgba('#ffffff', 0));
+    ctx.fillStyle = gFil;
+    ctx.beginPath(); ctx.ellipse(0, 0, stW * 0.65, Math.max(0.85, stH * 0.22), 0, 0, TAU); ctx.fill();
+    ctx.restore();
+    // 3. Subtle optical lens ghosts mirrored across screen center
+    const dx = gp.x - W * 0.5, dy = gp.y - H * 0.5;
+    if (Math.hypot(dx, dy) > 24) {
+      const ghosts = [[-0.45, 0.28, anaBlue, 0.06], [-0.95, 0.48, col, 0.045], [0.55, 0.18, '#fff4dc', 0.05]];
+      for (const [m, sz, gc, ga] of ghosts) {
+        const gx = W * 0.5 + dx * m, gy = H * 0.5 + dy * m, gr = Math.max(8, Math.min(48, rPx * sz));
+        const gg = ctx.createRadialGradient(gx, gy, gr * 0.2, gx, gy, gr);
+        gg.addColorStop(0, rgba(gc, ga * scaleK));
+        gg.addColorStop(0.75, rgba(gc, ga * 0.45 * scaleK));
+        gg.addColorStop(1, rgba(gc, 0));
+        ctx.fillStyle = gg;
+        ctx.beginPath(); ctx.arc(gx, gy, gr, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  drawForegroundDust(t, W, H, TH) {
+    const S = this.plugin.settings, op = (settingOf(S, 'fgDustOpacity') / 100) * (TH.ink ? 0.22 : 0.42);
+    if (op <= 0.005) return;
+    if (!this.fgDustPts) {
+      const R = rng(0x5a7f3);
+      this.fgDustPts = Array.from({ length: 72 }, () => ({
+        u: R(), v: R(),
+        layer: 0.45 + R() * 1.35,
+        vx: (R() - 0.5) * 0.000014,
+        vy: (R() - 0.5) * 0.00001,
+        sz: 0.7 + Math.pow(R(), 2.2) * 2.1,
+        br: 0.35 + R() * 0.65,
+        ph: R() * TAU,
+        warm: R() < 0.35,
+      }));
+    }
+    const ctx = this.ctx, yaw = this.yaw || 0, pitch = this.pitch || 0, zm = Math.log(Math.max(0.05, this.zoom || 1));
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    for (const d of this.fgDustPts) {
+      const px0 = d.u + d.vx * t - yaw * 0.16 * d.layer + zm * 0.03 * (d.u - 0.5) * d.layer;
+      const py0 = d.v + d.vy * t - pitch * 0.16 * d.layer + zm * 0.03 * (d.v - 0.5) * d.layer;
+      const x = ((px0 % 1) + 1) % 1 * W;
+      const y = ((py0 % 1) + 1) % 1 * H;
+      const tw = 0.65 + 0.35 * Math.sin(t * 0.0014 * d.layer + d.ph);
+      const al = op * d.br * tw * (0.55 + 0.45 * Math.min(1, d.layer / 1.5));
+      const col = TH.ink ? C.text : (d.warm ? '#ffe6c2' : '#cfe6ff');
+      if (d.sz > 1.75 && !TH.ink) {
+        const gr = d.sz * 3.2;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, gr);
+        g.addColorStop(0, rgba(col, al * 0.75));
+        g.addColorStop(0.45, rgba(col, al * 0.24));
+        g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, gr, 0, TAU); ctx.fill();
+      } else {
+        ctx.fillStyle = rgba(col, al);
+        ctx.beginPath(); ctx.arc(x, y, d.sz, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  drawConstellationOverlay(t, W, H, hover, shown, foc, TH, gx, gy, curveK, pj) {
+    const ctx = this.ctx, S = this.plugin.settings, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const col = TH.ink ? C.text : (TH.acc || '#a8d8ff');
+    const center = hover || (shown && shown !== this.hubNode ? shown : null);
+    const showGrid = !!settingOf(S, 'celestialGrid');
+    const showLabels = !!settingOf(S, 'constellationLabels');
+    const mono = this.mono();
+    const GREEK = ['α', 'β', 'γ', 'δ', 'ε', 'ζ'];
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    // 1. Classical 3D Celestial Coordinate Grid (RA meridians + Dec parallels)
+    if (showGrid && pj) {
+      const gridR = Math.max(this.rmax || 420, 360) * 1.32;
+      const gA = (center ? 0.055 : 0.095) * (TH.ink ? 0.85 : 1);
+      ctx.strokeStyle = rgba(col, gA);
+      ctx.lineWidth = thin(0.7);
+      // Declination parallels: -60, -30, 0 (equator), +30, +60
+      const decs = [-60, -30, 0, 30, 60];
+      for (const deg of decs) {
+        const lat = (deg * Math.PI) / 180, cL = Math.cos(lat), sL = Math.sin(lat), rr = gridR * cL, yy = gridR * sL;
+        ctx.strokeStyle = rgba(col, deg === 0 ? gA * 1.75 : gA);
+        ctx.setLineDash(deg === 0 ? [] : [3, 6]);
+        ctx.beginPath();
+        for (let s = 0; s <= 72; s++) {
+          const th = (s / 72) * TAU, p = pj(Math.cos(th) * rr, yy, Math.sin(th) * rr);
+          if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        }
+        ctx.stroke();
+        if (showLabels && deg !== 0 && !this.look && !this.fr) {
+          const pl = pj(rr, yy, 0);
+          if (pl.s > 0 && pl.x > 16 && pl.x < W - 30 && pl.y > 16 && pl.y < H - 16) {
+            ctx.font = `8.5px ${mono}`;
+            ctx.fillStyle = rgba(col, gA * 3.4);
+            ctx.fillText(`${deg > 0 ? '+' : ''}${deg}°`, pl.x + 4, pl.y - 3);
+          }
+        }
+      }
+      ctx.setLineDash([2, 6]);
+      // Right Ascension meridians: 0h, 3h, 6h, 9h, 12h, 15h, 18h, 21h
+      for (let h = 0; h < 8; h++) {
+        const ra = (h / 8) * TAU, cR = Math.cos(ra), sR = Math.sin(ra);
+        ctx.strokeStyle = rgba(col, h % 2 === 0 ? gA * 1.25 : gA * 0.8);
+        ctx.beginPath();
+        for (let s = 0; s <= 40; s++) {
+          const lat = -Math.PI * 0.44 + (s / 40) * Math.PI * 0.88;
+          const p = pj(Math.cos(lat) * cR * gridR, Math.sin(lat) * gridR, Math.cos(lat) * sR * gridR);
+          if (s) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        }
+        ctx.stroke();
+        if (showLabels && h % 2 === 0 && !this.look && !this.fr) {
+          const pe = pj(cR * gridR, 0, sR * gridR);
+          if (pe.s > 0 && pe.x > 20 && pe.x < W - 36 && pe.y > 20 && pe.y < H - 20) {
+            ctx.font = `8.5px ${mono}`;
+            ctx.fillStyle = rgba(col, gA * 4.0);
+            ctx.fillText(`${String(h * 3).padStart(2, '0')}h RA`, pe.x + 5, pe.y - 4);
+          }
+        }
+      }
+      ctx.setLineDash([]);
+    }
+    const reticle = (x, y, rad, al, main, cCol = col, greek = '') => {
+      if (x < -30 || x > W + 30 || y < -30 || y > H + 30) return;
+      ctx.strokeStyle = rgba(main && !TH.ink ? '#ffffff' : cCol, al);
+      ctx.lineWidth = thin(main ? 1.05 : 0.75);
+      const arm = rad * (main ? 2.4 : 1.7), gap = rad * 0.72;
+      ctx.beginPath();
+      ctx.moveTo(x - arm, y); ctx.lineTo(x - gap, y);
+      ctx.moveTo(x + gap, y); ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm); ctx.lineTo(x, y - gap);
+      ctx.moveTo(x, y + gap); ctx.lineTo(x, y + arm);
+      ctx.stroke();
+      if (main) {
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.arc(x, y, rad * 1.85, 0, TAU); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (greek && showLabels && !this.look && !this.fr) {
+        ctx.font = `italic ${main ? 11 : 9.5}px Georgia, serif`;
+        ctx.fillStyle = rgba(main && !TH.ink ? '#fffaf0' : cCol, Math.min(1, al * 1.25));
+        ctx.fillText(greek, x + rad * 1.1 + 3, y - rad * 0.75);
+      }
+    };
+    const drawEdgeCurve = (ax, ay, bx, by) => {
+      ctx.moveTo(ax, ay);
+      if (curveK > 0.005) {
+        const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+        ctx.quadraticCurveTo(mx + (gx - mx) * curveK, my + (gy - my) * curveK, bx, by);
+      } else ctx.lineTo(bx, by);
+    };
+    // 2. Full Sky Constellations: render subtle star-chart skeletons for every major folder/cluster
+    if (this.rings && this.rings.length > 1 && this.nodes && this.nodes.length) {
+      const dimAll = center ? 0.28 : 1;
+      const byRing = new Map();
+      for (let i = 0; i < this.nodes.length; i++) {
+        const n = this.nodes[i];
+        if (!n || n === this.hubNode || n.ring < 1 || (n.v ?? 1) < 0.4) continue;
+        if (n.px < -30 || n.px > W + 30 || n.py < -30 || n.py > H + 30) continue;
+        let arr = byRing.get(n.ring);
+        if (!arr) { arr = []; byRing.set(n.ring, arr); }
+        arr.push(n);
+      }
+      const clusters = [...byRing.entries()]
+        .filter(([ri, arr]) => arr.length >= 3 && this.rings[ri] && !this.rings[ri].fresh)
+        .sort((a, b) => b[1].length - a[1].length)
+        .slice(0, 12);
+      const labelBoxes = [];
+      for (const [ri, arr] of clusters) {
+        const ring = this.rings[ri];
+        const rCol = TH.ink ? C.text : (ring.ringCol || ring.planetCol || col);
+        const isFocRing = foc === ri;
+        const cBoost = isFocRing ? 1.65 : (foc !== null ? 0.3 : 1);
+        // Pick top 7 brightest/most-connected stars in this cluster
+        const stars = arr.slice().sort((a, b) => (b.gdeg - a.gdeg) || (b.score - a.score)).slice(0, 7);
+        if (stars.length < 2) continue;
+        // Build a clean Minimum Spanning Tree (Prim's) so constellation lines never tangle
+        const used = new Uint8Array(stars.length);
+        used[0] = 1;
+        const mst = [];
+        for (let step = 1; step < stars.length; step++) {
+          let bi = -1, bj = -1, bd = Infinity;
+          for (let i = 0; i < stars.length; i++) {
+            if (!used[i]) continue;
+            for (let j = 0; j < stars.length; j++) {
+              if (used[j]) continue;
+              const d = (stars[i].px - stars[j].px) ** 2 + (stars[i].py - stars[j].py) ** 2;
+              if (d < bd) { bd = d; bi = i; bj = j; }
+            }
+          }
+          if (bi >= 0 && bj >= 0 && bd < (W * 0.45) ** 2) { used[bj] = 1; mst.push([stars[bi], stars[bj]]); }
+        }
+        if (!mst.length) continue;
+        // Draw constellation skeleton lines
+        ctx.strokeStyle = rgba(rCol, Math.min(0.75, 0.24 * cBoost * dimAll));
+        ctx.lineWidth = thin(isFocRing ? 1.05 : 0.75);
+        ctx.beginPath();
+        for (const [a, b] of mst) drawEdgeCurve(a.px, a.py, b.px, b.py);
+        ctx.stroke();
+        // Draw astronomical reticles + Greek letters (α, β, γ) for top 3 stars of each constellation
+        let cx = 0, cy = 0;
+        for (let si = 0; si < stars.length; si++) {
+          const st = stars[si];
+          cx += st.px; cy += st.py;
+          reticle(st.px, st.py, si === 0 ? 5.2 : 3.6, Math.min(0.85, (si === 0 ? 0.55 : 0.34) * cBoost * dimAll), si === 0 && isFocRing, rCol, si < 3 ? GREEK[si] : '');
+        }
+        // Constellation name at cluster centroid (spaced astronomical uppercase)
+        if (showLabels && !this.look && !this.fr && ring.name) {
+          cx /= stars.length; cy /= stars.length;
+          const overlap = labelBoxes.some((b) => Math.abs(b.x - cx) < 95 && Math.abs(b.y - cy) < 22);
+          if (!overlap && cx > 40 && cx < W - 40 && cy > 40 && cy < H - 40) {
+            labelBoxes.push({ x: cx, y: cy });
+            const spaced = String(ring.sub ? ring.subName : ring.name).toUpperCase().slice(0, 18).split('').join(' ');
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.font = `9px ${mono}`;
+            ctx.fillStyle = rgba(rCol, Math.min(0.72, 0.36 * cBoost * dimAll));
+            ctx.fillText(spaced, cx, cy - 10);
+            ctx.restore();
+          }
+        }
+      }
+    }
+    // 3. Spotlight Constellation for hovered / open note
+    if (center && center.adj && center.adj.length) {
+      const pts = [];
+      for (const b of center.adj) {
+        if (b && b !== this.hubNode && (b.v ?? 1) >= 0.3 && b.px > -40 && b.px < W + 40 && b.py > -40 && b.py < H + 40) pts.push(b);
+        if (pts.length >= 24) break;
+      }
+      pts.sort((a, b) => b.gdeg - a.gdeg);
+      if (pts.length >= 2) {
+        const sorted = pts.slice().sort((a, b) => Math.atan2(a.py - center.py, a.px - center.px) - Math.atan2(b.py - center.py, b.px - center.px));
+        ctx.fillStyle = rgba(col, TH.ink ? 0.045 : 0.06);
+        ctx.beginPath();
+        ctx.moveTo(sorted[0].px, sorted[0].py);
+        for (let i = 1; i < sorted.length; i++) ctx.lineTo(sorted[i].px, sorted[i].py);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = rgba(col, 0.28);
+        ctx.lineWidth = thin(0.8);
+        ctx.setLineDash([4, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      reticle(center.px, center.py, 7.8, 0.92, true, col, GREEK[0]);
+      for (let i = 0; i < pts.length; i++) {
+        reticle(pts[i].px, pts[i].py, 4.6, 0.62, false, col, i + 1 < GREEK.length ? GREEK[i + 1] : '');
+      }
+    }
+    ctx.restore();
+  }
+  tracePath(fromPath, toPath) {
+    const start = this.byPath && this.byPath.get(fromPath), goal = this.byPath && this.byPath.get(toPath);
+    if (!start || !goal) return;
+    if (this.tracedPath && this.tracedPath[0] === start && this.tracedPath[this.tracedPath.length - 1] === goal) {
+      this.tracedPath = null; this.tracedSet = null; this.toast('path cleared'); return;
+    }
+    // BFS shortest path across the vault graph
+    const prev = new Map([[start, null]]), q = [start];
+    let found = false;
+    for (let qi = 0; qi < q.length; qi++) {
+      const u = q[qi];
+      if (u === goal) { found = true; break; }
+      for (const v of u.adj || []) {
+        if (!v || prev.has(v)) continue;
+        prev.set(v, u);
+        q.push(v);
+      }
+    }
+    if (!found) {
+      this.tracedPath = null; this.tracedSet = null;
+      this.toast('no link path between those two notes', 2200);
+      return;
+    }
+    const path = [];
+    for (let cur = goal; cur; cur = prev.get(cur)) path.push(cur);
+    path.reverse();
+    this.tracedPath = path;
+    this.tracedSet = new Set(path);
+    this.spawnClickRipple(goal.px, goal.py, '#7be3ff', 1.5);
+    this.toast(`PATH · ${path.length - 1} HOPS · ESC TO CLEAR`, 2800);
+  }
+  drawTracedPath(t, W, H, TH, gx, gy, curveK) {
+    const path = this.tracedPath, anc = this.pathAnchor;
+    if ((!path || path.length < 2) && !anc) return;
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1)), mono = this.mono();
+    const colA = TH.ink ? C.text : '#7be3ff', colB = TH.ink ? C.text : '#ffe6a3';
+    if (anc && (!path || path.length < 2)) {
+      ctx.save();
+      ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+      const p = 0.5 + 0.5 * Math.sin(t / 300);
+      ctx.strokeStyle = rgba(colA, 0.92);
+      ctx.lineWidth = thin(1.4);
+      ctx.beginPath(); ctx.arc(anc.px, anc.py, 9 + 3 * p, 0, TAU); ctx.stroke();
+      ctx.font = `9.5px ${mono}`;
+      ctx.fillStyle = rgba(TH.ink ? C.text : '#fffaf0', 0.95);
+      ctx.fillText(`START · ${anc.name} (SHIFT+CLICK TARGET)`, anc.px + 14, anc.py + 3);
+      ctx.restore();
+      return;
+    }
+    const bez = (ax, ay, bx, by, u) => {
+      if (curveK <= 0.005) return [ax + (bx - ax) * u, ay + (by - ay) * u];
+      const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5, cx = mx + (gx - mx) * curveK, cy = my + (gy - my) * curveK, m = 1 - u;
+      return [m * m * ax + 2 * m * u * cx + u * u * bx, m * m * ay + 2 * m * u * cy + u * u * by];
+    };
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    ctx.lineCap = 'round';
+    // Glowing outer & crisp inner plasma beam along each hop
+    for (let i = 0; i < path.length - 1; i++) {
+      const a = path[i], b = path[i + 1];
+      const mx = (a.px + b.px) * 0.5, my = (a.py + b.py) * 0.5;
+      const cx = mx + (gx - mx) * curveK, cy = my + (gy - my) * curveK;
+      const g = ctx.createLinearGradient(a.px, a.py, b.px, b.py);
+      g.addColorStop(0, colA); g.addColorStop(1, colB);
+      ctx.strokeStyle = g;
+      ctx.globalAlpha = 0.34;
+      ctx.lineWidth = thin(5.2);
+      ctx.beginPath(); ctx.moveTo(a.px, a.py);
+      if (curveK > 0.005) ctx.quadraticCurveTo(cx, cy, b.px, b.py); else ctx.lineTo(b.px, b.py);
+      ctx.stroke();
+      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = thin(1.65);
+      ctx.stroke();
+      // Sequential energy pulse travelling along the path
+      const total = path.length - 1, uAll = ((t * 0.00055) % 1) * total;
+      if (uAll >= i && uAll <= i + 1) {
+        const u = uAll - i, p = bez(a.px, a.py, b.px, b.py, u);
+        ctx.fillStyle = TH.ink ? colA : '#ffffff';
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, TAU); ctx.fill();
+      }
+    }
+    // Numbered astronomical waypoint markers along the path
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < path.length; i++) {
+      const n = path[i];
+      if (n.px < -30 || n.px > W + 30 || n.py < -30 || n.py > H + 30) continue;
+      const end = i === 0 || i === path.length - 1;
+      ctx.strokeStyle = rgba(end ? '#ffffff' : colB, 0.9);
+      ctx.lineWidth = thin(1.3);
+      ctx.beginPath(); ctx.arc(n.px, n.py, end ? 9.5 : 7, 0, TAU); ctx.stroke();
+      ctx.font = `9.5px ${mono}`;
+      ctx.fillStyle = rgba(TH.ink ? C.text : '#fffaf0', 0.95);
+      ctx.fillText(`${i + 1}. ${n.name}`, n.px + 12, n.py + 3);
+    }
+    ctx.restore();
+  }
+  drawClickRipples(now, TH) {
+    const list = this.clickRipples;
+    if (!list || !list.length) return;
+    const ctx = this.ctx, ink = TH.ink;
+    ctx.save();
+    ctx.globalCompositeOperation = ink ? 'source-over' : 'lighter';
+    for (let i = list.length - 1; i >= 0; i--) {
+      const rp = list[i], k = (now - rp.t0) / rp.dur;
+      if (k >= 1) { list.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - k, 3), fade = Math.pow(1 - k, 1.6);
+      const col = ink ? inkOf(rp.col) : rp.col;
+      for (let ring = 0; ring < 3; ring++) {
+        const rk = Math.max(0, ease - ring * 0.14);
+        if (rk <= 0) continue;
+        const rad = (8 + 86 * rk) * rp.scale;
+        ctx.strokeStyle = rgba(ring === 0 && !ink ? '#ffffff' : col, fade * (ring === 0 ? 0.65 : ring === 1 ? 0.38 : 0.2));
+        ctx.lineWidth = Math.max(0.6, (2.2 - ring * 0.55) * (1 - k * 0.6));
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rad, 0, TAU); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  drawLinkPulses(t, W, H, FH, FS, LINES, lc, flc, TH, gx = 0, gy = 0, curveK = 0) {
+    const ctx = this.ctx, S = this.plugin.settings;
+    const spd = (settingOf(S, 'linkPulseSpeed') / 100) * 0.00058;
+    if (spd <= 0) return;
+    const col = TH.ink ? inkOf(flc) : flc, colAmb = TH.ink ? inkOf(lc) : lc;
+    ctx.save();
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    ctx.lineCap = 'round';
+    const bez = (ax, ay, bx, by, u) => {
+      if (curveK <= 0.005) return [ax + (bx - ax) * u, ay + (by - ay) * u];
+      const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5, cx = mx + (gx - mx) * curveK, cy = my + (gy - my) * curveK, m = 1 - u;
+      return [m * m * ax + 2 * m * u * cx + u * u * bx, m * m * ay + 2 * m * u * cy + u * u * by];
+    };
+    const pulseSeg = (ax, ay, bx, by, u, len, rad, al, c) => {
+      const u0 = Math.max(0, u - len), p0 = bez(ax, ay, bx, by, u0), p1 = bez(ax, ay, bx, by, u);
+      const x0 = p0[0], y0 = p0[1], x1 = p1[0], y1 = p1[1];
+      if ((x1 < -20 || x1 > W + 20 || y1 < -20 || y1 > H + 20) && (x0 < -20 || x0 > W + 20 || y0 < -20 || y0 > H + 20)) return;
+      const env = Math.sin(u * Math.PI);
+      const a = al * (0.35 + 0.65 * env);
+      if (a <= 0.01) return;
+      ctx.strokeStyle = rgba(c, a * 0.7);
+      ctx.lineWidth = rad * 1.15;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.fillStyle = rgba(TH.ink ? c : '#ffffff', Math.min(1, a * 1.15));
+      ctx.beginPath(); ctx.arc(x1, y1, rad, 0, TAU); ctx.fill();
+    };
+    const drawArr = (L, maxN, dual, rad, al, c) => {
+      const count = Math.min(maxN, (L.length / 4) | 0);
+      for (let i = 0; i < count; i++) {
+        const ax = L[4 * i], ay = L[4 * i + 1], bx = L[4 * i + 2], by = L[4 * i + 3];
+        if (Math.hypot(bx - ax, by - ay) < 18) continue;
+        const ph = (i * 0.371) % 1;
+        const u1 = (t * spd + ph) % 1;
+        pulseSeg(ax, ay, bx, by, u1, 0.14, rad, al, c);
+        if (dual) {
+          const u2 = (t * spd * 0.82 + ph + 0.52) % 1;
+          pulseSeg(bx, by, ax, ay, u2, 0.11, rad * 0.85, al * 0.72, c);
+        }
+      }
+    };
+    if (FH.length) drawArr(FH, 55, true, 1.75, 0.88, col);
+    if (FS.length) drawArr(FS, 40, false, 1.45, 0.62, col);
+    if (LINES > 0.008 && this.edges && this.edges.length) {
+      const E = this.edges, maxAmb = 36, step = Math.max(1, Math.floor(E.length / maxAmb));
+      const ambA = Math.min(0.62, 0.18 + LINES * 0.55);
+      for (let i = 0, drawn = 0; i < E.length && drawn < maxAmb; i += step) {
+        const a = E[i][0], b = E[i][1];
+        if (!a || !b || a === this.hubNode || b === this.hubNode) continue;
+        if ((a.v ?? 1) < 0.3 || (b.v ?? 1) < 0.3) continue;
+        if (Math.hypot(b.px - a.px, b.py - a.py) < 28) continue;
+        const u = (t * spd * 0.62 + (i * 0.6180339) % 1) % 1;
+        pulseSeg(a.px, a.py, b.px, b.py, u, 0.12, 1.25, ambA * (0.45 + 0.55 * ((a.pn + b.pn) * 0.5)), colAmb);
+        drawn++;
+      }
+    }
+    ctx.restore();
+  }
+  drawMiniBlackHole(wx, wy, wz, x, y, pr, col, seed, t, depthA, isHov, TH, Cy, Sy, Cp, Sp, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const bhR = Math.max(4.2, pr * 0.62);
+    const breath = 0.92 + 0.08 * Math.sin(t * 0.0024 + hash(seed + '~bhb') * TAU);
+    const swirl = t * (0.0021 + 0.0014 * hash(seed + '~bhs')) + hash(seed + '~bhp') * TAU;
+    const axTilt = (hash(seed + '~tx') - 0.5) * 0.72, azTilt = (hash(seed + '~tz') - 0.5) * 0.72;
+    const cTx = Math.cos(axTilt), sTx = Math.sin(axTilt), cTz = Math.cos(azTilt), sTz = Math.sin(azTilt);
+    const toWorld = (ux, uy, uz) => {
+      const y1 = uy * cTx - uz * sTx, z1 = uy * sTx + uz * cTx;
+      return [ux * cTz - y1 * sTz, ux * sTz + y1 * cTz, z1];
+    };
+    const toCam = (vx, vy, vz) => {
+      const x1 = vx * Cy + vz * Sy, z1 = -vx * Sy + vz * Cy;
+      return [x1, vy * Cp - z1 * Sp, vy * Sp + z1 * Cp];
+    };
+    // Build orthonormal 3D disk basis (e1, e2) and polar axis (eN) projected into camera space
+    const wE1 = toWorld(1, 0, 0), wE2 = toWorld(0, 0, 1), wN = toWorld(0, 1, 0);
+    const cE1 = toCam(wE1[0], wE1[1], wE1[2]);
+    const cE2 = toCam(wE2[0], wE2[1], wE2[2]);
+    const cN = toCam(wN[0], wN[1], wN[2]);
+    // Ensure disk screen-space basis is aligned so +v points toward camera (front half) and -v points away (back half)
+    // Project camera-forward (0,0,-1) onto disk plane (e1,e2) -> direction of front half in disk coords
+    const f1 = -cE1[2], f2 = -cE2[2], fLen = Math.hypot(f1, f2);
+    let uX, uY, vX, vY;
+    if (fLen > 1e-4) {
+      const a = f1 / fLen, b = f2 / fLen;
+      // Front axis in disk plane: F = a*e1 + b*e2; side axis: S = -b*e1 + a*e2
+      uX = (-b * cE1[0] + a * cE2[0]) * bhR;
+      uY = (-b * cE1[1] + a * cE2[1]) * bhR;
+      vX = (a * cE1[0] + b * cE2[0]) * bhR;
+      vY = (a * cE1[1] + b * cE2[1]) * bhR;
+    } else {
+      uX = cE1[0] * bhR; uY = cE1[1] * bhR;
+      vX = cE2[0] * bhR; vY = cE2[1] * bhR;
+    }
+    const boost = isHov ? 1.32 : 1.0;
+    const hotCol = TH.ink ? col : '#fff7e6';
+    const warmCol = TH.ink ? col : '#ffd28a';
+    // Helper: draw either back half (wantFront=false) or front half (wantFront=true) of volumetric 3D accretion disk
+    const drawVolumetricDisk = (wantFront) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.transform(uX, uY, vX, vY, 0, 0);
+      // Clip to back (y <= 0.15) or front (y >= -0.08) in disk space
+      ctx.beginPath();
+      if (wantFront) ctx.rect(-4.2, -0.06, 8.4, 4.3);
+      else ctx.rect(-4.2, -4.25, 8.4, 4.4);
+      ctx.clip();
+      ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+      // 1. Soft volumetric plasma cloud base
+      const gBase = ctx.createRadialGradient(0, 0, 1.02, 0, 0, 3.65);
+      gBase.addColorStop(0, rgba(hotCol, 0.0));
+      gBase.addColorStop(0.08, rgba(hotCol, (wantFront ? 0.92 : 0.65) * boost * depthA));
+      gBase.addColorStop(0.24, rgba(warmCol, (wantFront ? 0.64 : 0.44) * boost * depthA));
+      gBase.addColorStop(0.52, rgba(col, (wantFront ? 0.42 : 0.28) * boost * depthA));
+      gBase.addColorStop(0.82, rgba(col, (wantFront ? 0.14 : 0.09) * boost * depthA));
+      gBase.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = gBase;
+      ctx.beginPath(); ctx.arc(0, 0, 3.65, 0, TAU); ctx.fill();
+      // 2. Relativistic Doppler beaming (approaching side hotter & brighter)
+      const gDop = ctx.createRadialGradient(-1.35, 0.25, 0.2, -1.1, 0.15, 2.3);
+      gDop.addColorStop(0, rgba(hotCol, (wantFront ? 0.62 : 0.35) * boost * depthA));
+      gDop.addColorStop(0.5, rgba(col, (wantFront ? 0.26 : 0.14) * boost * depthA));
+      gDop.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = gDop;
+      ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, TAU); ctx.fill();
+      // 3. Swirling turbulent spiral plasma filaments rotating continuously
+      ctx.save();
+      ctx.rotate(swirl);
+      ctx.lineCap = 'round';
+      const filN = pr >= 10 ? 18 : 12;
+      for (let k = 0; k < filN; k++) {
+        const rf = 1.18 + hash(`${seed}~fr${k}`) * 2.1;
+        const a0 = (k / filN) * TAU + hash(`${seed}~fa${k}`) * 0.7;
+        const span = 0.55 + hash(`${seed}~fl${k}`) * 0.95;
+        const hot = rf < 1.65;
+        const fade = Math.max(0.15, 1 - (rf - 1.1) / 2.4);
+        ctx.strokeStyle = rgba(hot ? hotCol : col, (wantFront ? 0.55 : 0.34) * fade * boost * depthA);
+        ctx.lineWidth = hot ? 0.13 : 0.19;
+        ctx.beginPath();
+        ctx.arc(0, 0, rf, a0, a0 + span);
+        ctx.stroke();
+      }
+      // 4. Tiny infalling plasma embers spiralling inward
+      const embN = pr >= 10 ? 12 : 7;
+      for (let k = 0; k < embN; k++) {
+        const ph = (t * 0.00055 * (0.7 + 0.6 * hash(`${seed}~es${k}`)) + hash(`${seed}~ep${k}`)) % 1;
+        const er = 3.2 - ph * 2.05;
+        const ea = hash(`${seed}~ea${k}`) * TAU + ph * 4.5;
+        ctx.fillStyle = rgba(ph > 0.65 ? hotCol : col, Math.sin(ph * Math.PI) * (wantFront ? 0.85 : 0.45) * depthA);
+        ctx.beginPath(); ctx.arc(Math.cos(ea) * er, Math.sin(ea) * er, 0.08 + 0.06 * ph, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+      ctx.restore();
+    };
+    ctx.save();
+    // 1. Deep volumetric gravitational lensing halo behind
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    const auraR = bhR * (isHov ? 4.0 : 3.3) * breath;
+    const gAura = ctx.createRadialGradient(x, y, bhR * 0.85, x, y, auraR);
+    gAura.addColorStop(0, rgba(col, (isHov ? 0.48 : 0.3) * depthA));
+    gAura.addColorStop(0.35, rgba(col, (isHov ? 0.2 : 0.11) * depthA));
+    gAura.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = gAura;
+    ctx.beginPath(); ctx.arc(x, y, auraR, 0, TAU); ctx.fill();
+    // 2. Subtle relativistic polar plasma wisps along true 3D spin axis
+    const pLen = bhR * (isHov ? 3.8 : 2.9) * breath;
+    const pMag = Math.hypot(cN[0], cN[1]);
+    if (pMag > 0.15) {
+      const pnx = cN[0] / pMag, pny = cN[1] / pMag;
+      const sx = -pny, sy = pnx;
+      for (let dir = -1; dir <= 1; dir += 2) {
+        const ex = x + pnx * dir * pLen * pMag, ey = y + pny * dir * pLen * pMag;
+        const gJet = ctx.createLinearGradient(x, y, ex, ey);
+        gJet.addColorStop(0, rgba(hotCol, 0.36 * depthA));
+        gJet.addColorStop(0.35, rgba(col, 0.2 * depthA));
+        gJet.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = gJet;
+        ctx.beginPath();
+        ctx.moveTo(x + sx * bhR * 0.16, y + sy * bhR * 0.16);
+        ctx.lineTo(ex + sx * bhR * 0.65, ey + sy * bhR * 0.65);
+        ctx.lineTo(ex - sx * bhR * 0.65, ey - sy * bhR * 0.65);
+        ctx.lineTo(x - sx * bhR * 0.16, y - sy * bhR * 0.16);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    // 3. Back half of 3D volumetric swirling accretion disk
+    drawVolumetricDisk(false);
+    // 4. Gravitationally lensed upper & lower Einstein light arches (Gargantua signature bend)
+    const archR = bhR * 1.38;
+    const gArch = ctx.createRadialGradient(x, y, bhR * 0.94, x, y, archR * 1.28);
+    gArch.addColorStop(0, rgba(hotCol, 0.85 * boost * depthA));
+    gArch.addColorStop(0.32, rgba(warmCol, 0.52 * boost * depthA));
+    gArch.addColorStop(0.68, rgba(col, 0.24 * boost * depthA));
+    gArch.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = gArch;
+    ctx.beginPath(); ctx.arc(x, y, archR * 1.28, 0, TAU); ctx.fill();
+    // 5. Pitch-black Event Horizon shadow with soft anti-aliased edge
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    const gCore = ctx.createRadialGradient(x, y, bhR * 0.78, x, y, bhR * 1.04);
+    gCore.addColorStop(0, '#000002');
+    gCore.addColorStop(0.86, '#010206');
+    gCore.addColorStop(1, 'rgba(1,2,6,0)');
+    ctx.fillStyle = gCore;
+    ctx.beginPath(); ctx.arc(x, y, bhR * 1.04, 0, TAU); ctx.fill();
+    // 6. Razor-sharp glowing inner Photon Ring (Einstein ring)
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    ctx.strokeStyle = rgba(hotCol, (isHov ? 0.98 : 0.88) * depthA);
+    ctx.lineWidth = thin(1.25);
+    ctx.beginPath(); ctx.arc(x, y, bhR * 1.01, 0, TAU); ctx.stroke();
+    // 7. Front half of 3D volumetric accretion disk blazing across the dark horizon
+    drawVolumetricDisk(true);
+    // 8. Subtle horizontal anamorphic lens flare on hover or close-up
+    if (isHov || bhR >= 9) {
+      const flW = bhR * (isHov ? 4.4 : 3.0);
+      const gFl = ctx.createLinearGradient(x - flW, y, x + flW, y);
+      gFl.addColorStop(0, rgba(col, 0));
+      gFl.addColorStop(0.42, rgba(col, (isHov ? 0.3 : 0.14) * depthA));
+      gFl.addColorStop(0.5, rgba(hotCol, (isHov ? 0.55 : 0.24) * depthA));
+      gFl.addColorStop(0.58, rgba(col, (isHov ? 0.3 : 0.14) * depthA));
+      gFl.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = gFl;
+      ctx.fillRect(x - flW, y - Math.max(0.8, bhR * 0.08), flW * 2, Math.max(1.6, bhR * 0.16));
+    }
+    ctx.restore();
+  }
+  drawAnimatedPlanet(wx, wy, wz, x, y, pr, col, seed, t, depthA, isHov, TH, Cy, Sy, Cp, Sp, pj) {
+    const ctx = this.ctx, thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const breath = 0.88 + 0.12 * Math.sin(t * 0.0022 + hash(seed + '~br') * TAU);
+    const spinA = t * (0.00055 + 0.00045 * hash(seed + '~sp')) + hash(seed + '~p0') * TAU;
+    const axTilt = (hash(seed + '~tx') - 0.5) * 0.85, azTilt = (hash(seed + '~tz') - 0.5) * 0.85;
+    const cTx = Math.cos(axTilt), sTx = Math.sin(axTilt), cTz = Math.cos(azTilt), sTz = Math.sin(azTilt);
+    // Transform a local planet-space vector (ux,uy,uz) to world space then camera view space
+    const toWorld = (ux, uy, uz) => {
+      const y1 = uy * cTx - uz * sTx, z1 = uy * sTx + uz * cTx;
+      return [ux * cTz - y1 * sTz, ux * sTz + y1 * cTz, z1];
+    };
+    const toCam = (vx, vy, vz) => {
+      const x1 = vx * Cy + vz * Sy, z1 = -vx * Sy + vz * Cy;
+      return [x1, vy * Cp - z1 * Sp, vy * Sp + z1 * Cp];
+    };
+    // Center depth in camera space (smaller z2 = closer to camera)
+    const cCam = toCam(wx, wy, wz), cz0 = cCam[2];
+    // Real 3D light direction pointing from planet toward central black hole (0,0,0)
+    const wLen = Math.hypot(wx, wy, wz) || 1;
+    const lCam = toCam(-wx / wLen, -wy / wLen, -wz / wLen);
+    const lx = lCam[0], ly = lCam[1], lz = lCam[2];
+    // World radius corresponding to screen radius pr
+    const pC = pj(wx, wy, wz), sScale = pC.s > 1e-4 ? pC.s : 0.25;
+    const wR = pr / sScale;
+    const ringSpin = t * (0.00042 + 0.0003 * hash(seed + '~rs')) + hash(seed + '~rp') * TAU;
+    // Precompute 3D ring points & orbiting ring particles + 2 moons
+    const RSEG = 36, rIn = wR * 1.55, rOut = wR * 2.25;
+    const rPtsIn = [], rPtsOut = [];
+    for (let k = 0; k <= RSEG; k++) {
+      const a = (k / RSEG) * TAU;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const w1 = toWorld(ca * rIn, 0, sa * rIn), p1 = pj(wx + w1[0], wy + w1[1], wz + w1[2]);
+      const z1 = toCam(wx + w1[0], wy + w1[1], wz + w1[2])[2];
+      rPtsIn.push({ x: p1.x, y: p1.y, back: z1 > cz0 });
+      const w2 = toWorld(ca * rOut, 0, sa * rOut), p2 = pj(wx + w2[0], wy + w2[1], wz + w2[2]);
+      const z2 = toCam(wx + w2[0], wy + w2[1], wz + w2[2])[2];
+      rPtsOut.push({ x: p2.x, y: p2.y, back: z2 > cz0 });
+    }
+    const ringDust = [];
+    const dustN = pr >= 11 ? 26 : 16;
+    for (let k = 0; k < dustN; k++) {
+      const rf = 1.48 + hash(`${seed}~dr${k}`) * 0.88;
+      const a = (k / dustN) * TAU + ringSpin * (1.5 / rf) + hash(`${seed}~da${k}`) * 0.4;
+      const wv = toWorld(Math.cos(a) * wR * rf, (hash(`${seed}~dy${k}`) - 0.5) * wR * 0.08, Math.sin(a) * wR * rf);
+      const pv = pj(wx + wv[0], wy + wv[1], wz + wv[2]);
+      const zv = toCam(wx + wv[0], wy + wv[1], wz + wv[2])[2];
+      ringDust.push({ x: pv.x, y: pv.y, back: zv > cz0, sz: 0.7 + hash(`${seed}~ds${k}`) * 1.1, br: 0.45 + 0.55 * hash(`${seed}~db${k}`) });
+    }
+    const moons = [];
+    for (let mi = 0; mi < 2; mi++) {
+      const mRad = wR * (mi === 0 ? 2.65 : 3.25);
+      const mA = t * (mi === 0 ? 0.0011 : -0.00072) * (0.8 + 0.4 * hash(`${seed}~ms${mi}`)) + hash(`${seed}~ma${mi}`) * TAU;
+      const mInc = mi === 0 ? 0.15 : -0.55;
+      const lx0 = Math.cos(mA) * mRad, lz0 = Math.sin(mA) * mRad;
+      const wv = toWorld(lx0, -lz0 * Math.sin(mInc), lz0 * Math.cos(mInc));
+      const pv = pj(wx + wv[0], wy + wv[1], wz + wv[2]);
+      const zv = toCam(wx + wv[0], wy + wv[1], wz + wv[2])[2];
+      moons.push({ x: pv.x, y: pv.y, back: zv > cz0, r: Math.max(1.2, pr * (mi === 0 ? 0.17 : 0.13)) });
+    }
+    const drawRingHalf = (wantBack) => {
+      ctx.save();
+      ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+      const drawCurve = (pts, c, lw, al) => {
+        ctx.strokeStyle = rgba(c, al); ctx.lineWidth = lw;
+        for (let k = 0; k < RSEG; k++) {
+          if (pts[k].back !== wantBack && pts[k + 1].back !== wantBack) continue;
+          ctx.beginPath(); ctx.moveTo(pts[k].x, pts[k].y); ctx.lineTo(pts[k + 1].x, pts[k + 1].y); ctx.stroke();
+        }
+      };
+      drawCurve(rPtsIn, col, Math.max(1.0, pr * 0.13), (wantBack ? 0.36 : 0.62) * (isHov ? 1.35 : 1) * depthA);
+      drawCurve(rPtsOut, TH.ink ? col : '#fffaf0', Math.max(0.65, pr * 0.07), (wantBack ? 0.2 : 0.36) * (isHov ? 1.35 : 1) * depthA);
+      // Animated orbiting ring particles
+      for (const d of ringDust) {
+        if (d.back !== wantBack) continue;
+        ctx.fillStyle = rgba(d.br > 0.72 && !TH.ink ? '#fffaf0' : col, (wantBack ? 0.42 : 0.82) * d.br * depthA);
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.sz * Math.max(0.6, pr / 14), 0, TAU); ctx.fill();
+      }
+      // Orbiting 3D moons
+      for (const m of moons) {
+        if (m.back !== wantBack) continue;
+        ctx.fillStyle = rgba(TH.ink ? col : '#ffffff', (wantBack ? 0.52 : 0.95) * depthA);
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    };
+    ctx.save();
+    // 1. Tight breathing atmosphere glow behind
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    const atmoR = pr * (isHov ? 1.78 : 1.48) * breath;
+    const gAtmo = ctx.createRadialGradient(x, y, pr * 0.78, x, y, atmoR);
+    gAtmo.addColorStop(0, rgba(col, (isHov ? 0.5 : 0.3) * depthA * breath));
+    gAtmo.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = gAtmo;
+    ctx.beginPath(); ctx.arc(x, y, atmoR, 0, TAU); ctx.fill();
+    // 2. Back half of 3D rotating rings + moons behind planet
+    drawRingHalf(true);
+    // 3. Solid 3D shaded sphere body lit dynamically from central black hole
+    ctx.globalCompositeOperation = 'source-over';
+    const hlX = x + lx * pr * 0.42, hlY = y + ly * pr * 0.42;
+    const gSph = ctx.createRadialGradient(hlX, hlY, pr * 0.06, x, y, pr);
+    gSph.addColorStop(0, TH.ink ? col : '#fffaf0');
+    gSph.addColorStop(0.32, col);
+    gSph.addColorStop(0.76, rgba(col, 0.48));
+    gSph.addColorStop(1, '#04060d');
+    ctx.globalAlpha = Math.min(1, 0.98 * depthA);
+    ctx.fillStyle = gSph;
+    ctx.beginPath(); ctx.arc(x, y, pr, 0, TAU); ctx.fill();
+    // 4. True 3D spinning latitude bands & storm ovals projected on the sphere surface
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, pr * 0.98, 0, TAU); ctx.clip();
+    const lats = [-0.62, -0.26, 0.08, 0.42, 0.72];
+    for (let li = 0; li < lats.length; li++) {
+      const lat = lats[li], cLat = Math.cos(lat), sLat = Math.sin(lat);
+      ctx.strokeStyle = rgba(li % 2 === 0 ? '#ffffff' : '#03050a', (li % 2 === 0 ? 0.2 : 0.28) * depthA);
+      ctx.lineWidth = Math.max(0.8, pr * 0.13);
+      let pen = false;
+      ctx.beginPath();
+      for (let s = 0; s <= 24; s++) {
+        const lon = (s / 24) * TAU + spinA;
+        const wv = toWorld(cLat * Math.cos(lon), sLat, cLat * Math.sin(lon));
+        const cv = toCam(wv[0], wv[1], wv[2]);
+        if (cv[2] <= 0.05) {
+          const sx = x + cv[0] * pr, sy = y + cv[1] * pr;
+          if (!pen) { ctx.moveTo(sx, sy); pen = true; } else ctx.lineTo(sx, sy);
+        } else pen = false;
+      }
+      ctx.stroke();
+    }
+    // 3D rotating cloud/continent patches on the sphere
+    for (let ci = 0; ci < 4; ci++) {
+      const lat = (hash(`${seed}~cl${ci}`) - 0.5) * 1.4, lon = hash(`${seed}~cn${ci}`) * TAU + spinA;
+      const wv = toWorld(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
+      const cv = toCam(wv[0], wv[1], wv[2]);
+      if (cv[2] < -0.05) {
+        const fore = Math.min(1, -cv[2]);
+        ctx.fillStyle = rgba(ci % 2 === 0 ? '#ffffff' : col, 0.34 * fore * depthA);
+        ctx.beginPath();
+        ctx.ellipse(x + cv[0] * pr, y + cv[1] * pr, pr * (0.24 * fore + 0.06), pr * 0.14, 0, 0, TAU);
+        ctx.fill();
+      }
+    }
+    // 3D night-side terminator shadow opposite to light direction
+    const shX = x - lx * pr * 0.55, shY = y - ly * pr * 0.55;
+    const gShad = ctx.createRadialGradient(hlX, hlY, pr * 0.45, shX, shY, pr * 1.35);
+    gShad.addColorStop(0, 'rgba(0,0,0,0)');
+    gShad.addColorStop(0.65, 'rgba(3,5,12,0.28)');
+    gShad.addColorStop(1, 'rgba(2,4,10,0.82)');
+    ctx.fillStyle = gShad;
+    ctx.beginPath(); ctx.arc(x, y, pr, 0, TAU); ctx.fill();
+    ctx.restore();
+    // 5. Crisp atmosphere rim highlight
+    ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+    ctx.strokeStyle = rgba(TH.ink ? col : '#ffffff', (isHov ? 0.72 : 0.36) * depthA);
+    ctx.lineWidth = thin(1);
+    ctx.beginPath(); ctx.arc(x, y, pr, 0, TAU); ctx.stroke();
+    // 6. Front half of 3D rotating rings + moons passing in front of planet
+    drawRingHalf(false);
+    ctx.restore();
+  }
+  drawStarSystems(t, W, H, TH, Cy, Sy, Cp, Sp, pj) {
+    const ctx = this.ctx, systems = this.starSystems;
+    if (!systems || !systems.length) return;
+    const thin = (w) => Math.max(w, 1 / (this.dpr || 1));
+    const ob = settingOf(this.plugin.settings, 'orbitBright') / 100;
+    if (this.starShells && this.starShells.length && ob > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+      ctx.strokeStyle = TH.ink ? C.text : (TH.acc || '#ffffff');
+      ctx.lineWidth = thin(1);
+      ctx.setLineDash([4, 6]);
+      ctx.globalAlpha = Math.min(1, 0.055 * ob * (TH.ink ? PAPER.orbit : 1));
+      for (const sh of this.starShells) {
+        ctx.beginPath();
+        for (let a = 0; a <= 120; a++) {
+          const th = (a / 120) * TAU, x0 = Math.cos(th) * sh.r, z0 = Math.sin(th) * sh.r, y1 = -z0 * sh.si, z1 = z0 * sh.ci;
+          const p = pj(x0 * sh.ca + z1 * sh.sa, y1, -x0 * sh.sa + z1 * sh.ca);
+          if (a) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    const order = systems.slice().sort((a, b) => a.pn - b.pn);
+    const mono = this.mono();
+    const msStyle = settingOf(this.plugin.settings, 'multiStarStyle') || 'blackhole';
+    for (const sys of order) {
+      if (sys.ps <= 0) continue;
+      const x = sys.px, y = sys.py, sr = Math.min(64, Math.max(5, sys.sr));
+      if (x < -sr * 5 || x > W + sr * 5 || y < -sr * 5 || y > H + sr * 5) continue;
+      const isHov = this.hoverStar === sys;
+      const col = TH.ink ? inkOf(sys.color) : sys.color;
+      const depthA = 0.55 + 0.45 * Math.max(0, Math.min(1, sys.pn));
+      const drawAsBH = msStyle === 'blackhole';
+      const drawAsPlanet = msStyle === 'planet' || (msStyle === 'mixed' && sys.kind === 'planet');
+      ctx.save();
+      if (drawAsBH) {
+        const pr = Math.min(28, Math.max(9, sr * 0.85));
+        this.drawMiniBlackHole(sys.cx, sys.cy, sys.cz, x, y, pr, col, sys.name, t, depthA, isHov, TH, Cy, Sy, Cp, Sp, pj);
+      } else if (drawAsPlanet) {
+        const pr = Math.min(28, Math.max(9, sr * 0.85));
+        this.drawAnimatedPlanet(sys.cx, sys.cy, sys.cz, x, y, pr, col, sys.name, t, depthA, isHov, TH, Cy, Sy, Cp, Sp, pj);
+      } else {
+        ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+        // Outer soft corona
+        const cr = sr * (isHov ? 3.8 : 3.2);
+        const gOut = ctx.createRadialGradient(x, y, 0, x, y, cr);
+        gOut.addColorStop(0, rgba(col, (isHov ? 0.55 : 0.36) * depthA));
+        gOut.addColorStop(0.4, rgba(col, (isHov ? 0.22 : 0.12) * depthA));
+        gOut.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = gOut;
+        ctx.beginPath(); ctx.arc(x, y, cr, 0, TAU); ctx.fill();
+        // Inner hot plasma halo
+        const ir = sr * (isHov ? 1.55 : 1.35);
+        const gIn = ctx.createRadialGradient(x, y, 0, x, y, ir);
+        gIn.addColorStop(0, rgba('#ffffff', 0.96 * depthA));
+        gIn.addColorStop(0.38, rgba(col, 0.78 * depthA));
+        gIn.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = gIn;
+        ctx.beginPath(); ctx.arc(x, y, ir, 0, TAU); ctx.fill();
+        // Crisp bright photosphere core
+        ctx.fillStyle = TH.ink ? col : '#ffffff';
+        ctx.globalAlpha = 0.94 * depthA;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(2.4, sr * 0.42), 0, TAU); ctx.fill();
+        // Subtle 4-ray diffraction spikes
+        if (sr >= 6 || isHov) {
+          const spLen = sr * (isHov ? 2.6 : 1.9);
+          ctx.strokeStyle = rgba(col, (isHov ? 0.55 : 0.28) * depthA);
+          ctx.lineWidth = thin(1);
+          ctx.beginPath();
+          ctx.moveTo(x - spLen, y); ctx.lineTo(x + spLen, y);
+          ctx.moveTo(x, y - spLen * 0.75); ctx.lineTo(x, y + spLen * 0.75);
+          ctx.stroke();
+        }
+      }
+      // Hover selection ring
+      const dispR = drawAsPlanet || drawAsBH ? Math.min(28, Math.max(9, sr * 0.85)) : sr;
+      sys.hitR = Math.max(18, dispR * 1.35);
+      if (isHov) {
+        ctx.strokeStyle = rgba('#ffffff', 0.78);
+        ctx.lineWidth = thin(1.3);
+        ctx.beginPath(); ctx.arc(x, y, dispR * 1.35 + 4, 0, TAU); ctx.stroke();
+      }
+      ctx.restore();
+      // Folder name & note count label
+      if (!this.look && !this.fr) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        const ly = y + dispR * 1.05 + 16;
+        ctx.font = `${isHov ? 11.5 : 10.5}px ${mono}`;
+        ctx.fillStyle = rgba(isHov ? '#ffffff' : C.text, isHov ? 0.96 : 0.72 * depthA);
+        ctx.fillText(sys.name.toUpperCase(), x, ly);
+        ctx.font = `9px ${mono}`;
+        ctx.fillStyle = rgba(isHov ? C.sand : C.faint, isHov ? 0.92 : 0.62 * depthA);
+        const subMeta = sys.kind === 'planet' ? `${sys.count} NOTES · PLANET` : `${sys.count} NOTES · ${sys.subCount} ORBITS`;
+        ctx.fillText(isHov ? `${sys.count} NOTES · CLICK TO DIVE` : subMeta, x, ly + 13);
+        ctx.restore();
+      }
+    }
   }
   drawSpecks(W, H, query, foc) {
     const ctx = this.ctx, nodes = this.nodes, hubNode = this.hubNode, DK = this.dK, DO = this.dOrd, M = nodes.length, kk = this.k, ink = this.theme().ink;
@@ -4792,6 +6739,16 @@ class NetworkView extends ItemView {
     this.pBase = this.pBaseRun || 0; this.pBaseRun = 0; this.pWa = 1.232 * (1 + 0.35 * (sv - 1)) * sz; this.pWe = -0.85 * (sv - 1); this.pRmin = rmin;
     let near = null;
     const nnk = this.tgl('nearNames', !!settingOf(this.plugin.settings, 'nearNames')), lpk = this.tgl('openLoops', !!settingOf(this.plugin.settings, 'openLoops')), pS = this.pcS();
+    const satOn = !!settingOf(this.plugin.settings, 'saturnRings'), satMin = Math.max(3, Math.round(+settingOf(this.plugin.settings, 'saturnMinLinks') || 6));
+    const dofOn = !!settingOf(this.plugin.settings, 'dofBokeh'), dofS = dofOn ? (settingOf(this.plugin.settings, 'dofStrength') / 100) : 0;
+    const hlMode = settingOf(this.plugin.settings, 'highlightMode') || 'off';
+    const trSet = this.tracedSet || null;
+    const filterOn = this.hasActiveFilter();
+    const pinArr = this.plugin && this.plugin.settings && this.plugin.settings.pinnedNotes;
+    const pinSet = Array.isArray(pinArr) && pinArr.length ? new Set(pinArr) : null;
+    const hfOn = !!settingOf(this.plugin.settings, 'hoverFocus') && !this.look && !this.tour;
+    const hfK = this.tgl('hoverFocusLive', !!(hfOn && hover));
+    const hovAdj = hfOn && hover && hover.adj ? new Set(hover.adj) : null;
     if (lpk <= 0 && this.loopHold) { this.loopHold = false; this.workDue = true; }
     if (this.mouse.x >= 0 && !this.look && nnk > 0.002) {
       const mx = this.mouse.x, my = this.mouse.y, cand = [];
@@ -4829,16 +6786,66 @@ class NetworkView extends ItemView {
       n.star = feat.get(n.path) || 0;
       if (n.star) r *= 1.35;
       if (this.intro) { const c = 7 * Math.max(1, sz); if (r > c) r = c + (r - c) * (this.intro.w || 0); }
-      const hv = n === hover, sh = n === shown, edge = r * 14 + 40;
+      const hv = n === hover, sh = n === shown, isHovNbr = !!(hovAdj && hovAdj.has(n)), edge = r * 14 + 40;
       if (!sh && (px < -edge || py < -edge || px > W + edge || py > H + edge)) continue;
       let a = n.star ? 0.8 + 0.2 * pn : 0.44 + 0.56 * pn;
       if (q && !n.m) a *= 0.18;
       if (!inFocus(n)) a *= 0.15;
+      if (hfK > 0.002) {
+        if (hv) a = 1;
+        else if (isHovNbr) a = Math.max(a, 0.92 * hfK);
+        else if (!sh) a *= (1 - 0.8 * hfK);
+      }
       if (v < 1) {
         a *= v; r *= 0.5 + 0.5 * v;
         glow('#fffaf0', px, py, r * (3 + 10 * (1 - v)) * 1.3, cl(1 - v)); ctx.globalAlpha = 1;
       }
-      const col = n.star === 2 ? '#ffffff' : pS >= 0 && n.colW && n.ciW >= 0 ? this.pcMix(n.ciW, n.ci, ink) : ink ? inkOf(n.color) : n.color;
+      let col = n.star === 2 ? '#ffffff' : pS >= 0 && n.colW && n.ciW >= 0 ? this.pcMix(n.ciW, n.ci, ink) : ink ? inkOf(n.color) : n.color;
+      if (hlMode === 'heatmap') {
+        const ageD = n.file && n.file.stat ? Math.max(0, (now - n.file.stat.mtime) / 86400000) : 999;
+        if (ageD <= 1) { col = '#fff1b8'; r *= 1.25; a = 1; }
+        else if (ageD <= 7) { col = '#ff9852'; r *= 1.12; a = Math.max(a, 0.92); }
+        else if (ageD <= 30) { col = '#d87cff'; a = Math.max(a, 0.65); }
+        else { col = '#4d78b5'; if (!hv && !sh) a *= 0.32; }
+      } else if (hlMode === 'orphans') {
+        if (n.gdeg === 0) {
+          col = '#ff6b7a'; r *= 1.3; a = 1;
+          const op = 0.5 + 0.5 * Math.sin(t / 550 + hash(n.path + '~op') * TAU);
+          ringAt('#ff6b7a', px, py, r * (2.2 + 0.8 * op), 1.1, cl(0.75 * (1 - 0.35 * op)));
+        } else if (!hv && !sh) a *= 0.16;
+      } else if (hlMode === 'spectral') {
+        const g = n.gdeg || 0;
+        if (g >= 20) { col = '#9bb0ff'; r *= 1.28; a = Math.max(a, 0.96); }
+        else if (g >= 12) { col = '#aabfff'; r *= 1.18; a = Math.max(a, 0.92); }
+        else if (g >= 7) { col = '#cad7ff'; r *= 1.1; a = Math.max(a, 0.85); }
+        else if (g >= 4) { col = '#f8f7ff'; }
+        else if (g >= 2) { col = '#fff4d6'; }
+        else if (g === 1) { col = '#ffd2a1'; }
+        else { col = '#ff8b54'; a *= 0.82; }
+      } else if (hlMode === 'doppler') {
+        const vr = n.vr || 0, mag = Math.min(1, Math.abs(vr) * 1.25);
+        if (vr < -0.06) {
+          col = mag > 0.55 ? '#54b4ff' : '#a6dbff';
+          a = Math.max(a, 0.72 + 0.28 * mag);
+        } else if (vr > 0.06) {
+          col = mag > 0.55 ? '#ff5c5c' : '#ffa68a';
+          a = Math.max(a, 0.62 + 0.25 * mag);
+        } else {
+          col = '#f4f1ea';
+        }
+      }
+      if (trSet) {
+        if (trSet.has(n)) { a = 1; r *= 1.2; }
+        else if (!hv && !sh) a *= 0.22;
+      }
+      if (filterOn) {
+        if (this.matchesFilter(n, now)) { a = Math.max(a, 0.94); r *= 1.12; }
+        else if (!hv && !sh) a *= 0.14;
+      }
+      if (pinSet && pinSet.has(n.path)) {
+        a = Math.max(a, 0.95);
+        ringAt('#ffe08a', px, py, r + 4.2, 1.3, 0.86);
+      }
       const fresh = n.file && now - n.file.stat.mtime < 600000;
       if (fresh) { const h = 0.5 + 0.5 * Math.sin(t / 380 + hash(n.path) * 6); disc(ink ? inkOf(C.mint) : C.mint, px, py, r * 3.4, cl(0.17 * h * a)); }
       if (n.loop && !sh && lpk > 0.002) {
@@ -4856,8 +6863,50 @@ class NetworkView extends ItemView {
         const hp = 0.5 + 0.5 * Math.sin(t / 950 + hash(n.path + '~hp') * 6.28);
         ringAt(col, px, py, r * (2.1 + 0.9 * hp), Math.max(0.8, r * 0.16), cl((0.28 + 0.22 * (1 - hp)) * a));
       }
-      glow(col, px, py, r * (n.star ? 5.6 : 4.4), cl((n.star ? 1 : 0.62) * a * gk));
-      disc(hv || sh ? '#ffffff' : col, px, py, hv ? r + 1.5 : r, sh ? 1 : cl(a * dk));
+      const isSaturn = satOn && !sh && r >= 2.0 && (n.gdeg >= satMin || n.deg >= satMin || top.has(n.path));
+      const defocus = dofS > 0 && !hv && !sh && !isHovNbr ? Math.max(0, (Math.abs(pn - 0.52) * 2 - 0.28) / 0.72) * dofS : 0;
+      glow(col, px, py, r * (n.star ? 5.6 : hv ? 6.4 : (4.4 + 3.8 * defocus)), cl((n.star || hv ? 1 : 0.62 * (1 - 0.18 * defocus)) * a * gk));
+      if (defocus > 0.08) {
+        disc(col, px, py, r * (1.35 + 1.55 * defocus), cl(0.24 * defocus * a * dk));
+      }
+      disc(hv || sh ? '#ffffff' : col, px, py, hv ? r + 2.0 : r * (1 + 0.25 * defocus), sh || hv ? 1 : cl(a * dk * (1 - 0.48 * defocus)));
+      if ((hv || sh) && hfOn) {
+        const retP = 0.5 + 0.5 * Math.sin(t / 280);
+        ringAt('#ffffff', px, py, r + 5.2 + 1.4 * retP, 1.35, 0.92);
+        ringAt(col, px, py, r + 9.5 + 2.2 * retP, 0.95, 0.58);
+        const brR = r + 11.5 + 1.8 * retP, brA = t * (sh && !hv ? 0.0005 : 0.0012);
+        over(px - brR - 6, py - brR - 6, px + brR + 6, py + brR + 6, () => {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(brA);
+          ctx.strokeStyle = rgba(ink ? C.text : (sh && !hv ? '#ffe08a' : '#fffaf0'), 0.85);
+          ctx.lineWidth = 1.25;
+          for (let q = 0; q < 4; q++) {
+            const a0 = q * (Math.PI * 0.5) + 0.22, a1 = a0 + 0.48;
+            ctx.beginPath(); ctx.arc(0, 0, brR, a0, a1); ctx.stroke();
+          }
+          ctx.restore();
+        });
+      } else if (isHovNbr && hfK > 0.05) {
+        ringAt(col, px, py, r + 3.4, 0.95, 0.55 * hfK);
+      }
+      if (isSaturn) {
+        const rx = Math.min(34, r * 2.55), ry = rx * 0.33, tilt = -0.34 + (hash(n.path + '~sat') - 0.5) * 0.55;
+        const satCol = col, satA = cl((hv ? 0.9 : 0.58) * a);
+        over(px - rx * 1.35 - 2, py - rx * 1.35 - 2, px + rx * 1.35 + 2, py + rx * 1.35 + 2, () => {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(tilt);
+          ctx.globalCompositeOperation = ink ? 'source-over' : 'lighter';
+          ctx.strokeStyle = rgba(satCol, satA);
+          ctx.lineWidth = Math.max(1.0, r * 0.28);
+          ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.stroke();
+          ctx.strokeStyle = rgba(ink ? satCol : '#fffaf0', satA * 0.52);
+          ctx.lineWidth = Math.max(0.65, r * 0.14);
+          ctx.beginPath(); ctx.ellipse(0, 0, rx * 1.24, ry * 1.24, 0, 0, TAU); ctx.stroke();
+          ctx.restore();
+        });
+      }
       if (ink && r > 2.6 && !hv && !sh && PAPER.shine) glow(TH.bg, px - 0.3 * r, py - 0.32 * r, r * 0.95, cl(PAPER.shine * a));
       if (r > 1.8 && !hv && !sh && !ink) disc('#fffaf0', px, py, r * (n.star ? 0.55 : 0.45), cl((n.star ? 0.85 : 0.48) * a));
       ctx.globalAlpha = 1;
@@ -5616,7 +7665,8 @@ class NetworkView extends ItemView {
       if (this.dawnOn) this.dawnCards();
     }
     if (!this.tour && this.tourIdleDue()) this.startTour();
-    const pointing = performance.now() - (this.lastMove || 0) < 2500 && (this.hover || this.hoverMoon || this.overLabel);
+    const hovLock = !!(this.hover && !this.tour && !this.aim);
+    const pointing = hovLock || (performance.now() - (this.lastMove || 0) < 2500 && (this.hoverMoon || this.overLabel));
     const dtRun = this.paused ? 0 : dtMs;
     const spinK = settingOf(S, 'spin') / 100, orbSpinK = spinK * (settingOf(S, 'orbitSpin') / 100), stillTo = this.cg ? 1 : 0;
     this.still = (this.still || 0) + (stillTo - (this.still || 0)) * (1 - Math.exp(-dtMs / (stillTo ? 110 : 260)));
@@ -5627,19 +7677,19 @@ class NetworkView extends ItemView {
     const tm = this.mt;
     {
       const sn = this.shown && this.byPath.get(this.shown), hold = sn && sn !== this.hubNode && sn.ring !== undefined ? sn.ring : -1;
-      const hv = pointing && this.hover, hring = hv && hv !== this.hubNode && hv.ring !== undefined ? hv.ring : -1;
-      const f = 1 - Math.exp(-dtMs / 350), rs = this.rings;
+      const hv = hovLock && this.hover, hring = hv && hv !== this.hubNode && hv.ring !== undefined ? hv.ring : -1;
+      const f = 1 - Math.exp(-dtMs / (hring >= 0 ? 110 : 320)), rs = this.rings;
       const vw = this.tour || this.xit || this.cg || this.fly || this.aim || this.fr ? 0 : (this.spinV || 0);
       for (let i = 0; i < rs.length; i++) {
-        const r = rs[i], to = i === hold ? 1 : i === hring ? 0.7 : 0;
+        const r = rs[i], to = (i === hold || i === hring) ? 1 : 0;
         if (!r.w || (!r.hold && !to)) continue;
         r.hold = (r.hold || 0) + (to - (r.hold || 0)) * f;
         if (Math.abs(r.hold - to) < 1e-3) r.hold = to;
-        r.ph = (r.ph || 0) + (r.w * orbRunK + (i === hold ? 0 : vw)) * dtMs * r.hold;
+        r.ph = (r.ph || 0) + (r.w * orbRunK + (i === hold || i === hring ? 0 : vw)) * dtMs * r.hold;
       }
     }
-    const want = this.canvas.classList.contains('dragging') || this.shown ? 0 : SPIN * spinK * (settingOf(S, 'camSpin') / 100);
-    this.spinV = this.spinV === undefined ? SPIN * spinK : this.spinV + (want - this.spinV) * Math.min(1, dtMs / 450);
+    const want = this.canvas.classList.contains('dragging') || this.shown || hovLock ? 0 : SPIN * spinK * (settingOf(S, 'camSpin') / 100);
+    this.spinV = this.spinV === undefined ? SPIN * spinK : this.spinV + (want - this.spinV) * Math.min(1, dtMs / (hovLock ? 130 : 450));
     if (Math.abs(this.spinV - want) < 1e-7) this.spinV = want;
     if (this.tour) {
       const tmMode = settingOf(S, 'tourMode');
@@ -5790,6 +7840,24 @@ class NetworkView extends ItemView {
     const nodes = this.nodes, rings = this.rings, NR = rings.length, RC = this.rcs, RS = this.rss;
     for (let i = 0; i < NR; i++) { const a = -(rings[i].w || 0) * tm + (rings[i].ph || 0); RC[i] = Math.cos(a); RS[i] = Math.sin(a); }
     this.tmNow = tm;
+    this.hoverStar = null;
+    if (this.starSystems && this.starSystems.length) {
+      let bestStar = null, bestD = Infinity;
+      const mxs = this.mouse.x, mys = this.mouse.y, inView = mxs >= 0 && !this.look && !this.lapse;
+      for (const sys of this.starSystems) {
+        const a = sys.a0 + sys.w * tm, x0 = Math.cos(a) * sys.orbitR, z0 = Math.sin(a) * sys.orbitR;
+        const y1 = -z0 * sys.si, z1 = z0 * sys.ci;
+        sys.cx = x0 * sys.ca + z1 * sys.sa; sys.cy = y1; sys.cz = -x0 * sys.sa + z1 * sys.ca;
+        const p = pj(sys.cx, sys.cy, sys.cz);
+        sys.px = p.x; sys.py = p.y; sys.ps = p.s; sys.pn = p.near;
+        sys.sr = Math.max(6, sys.starR * p.s);
+        if (inView && p.s > 0) {
+          const d = Math.hypot(p.x - mxs, p.y - mys), hitR = Math.max(15, sys.sr * 1.35);
+          if (d < hitR && d < bestD) { bestD = d; bestStar = sys; }
+        }
+      }
+      this.hoverStar = bestStar;
+    }
     const q = this.query, HBk = this.plugin.hub, top = this.topNames(), feat = HBk.allFeatured(), halos = HBk.allHalos();
     if (this.qNodes !== nodes || this.qKey !== q) {
       this.qNodes = nodes; this.qKey = q; this.pNodes = null;
@@ -5825,7 +7893,22 @@ class NetworkView extends ItemView {
         for (let j = 0; j < 363; j++) ML[j] = A[j] + (B[j] - A[j]) * ME;
         L = ML;
       }
-      for (let a = 0; a <= 120; a++) { const p = pj(L[3 * a], L[3 * a + 1], L[3 * a + 2]); LX[a] = p.x; LY[a] = p.y; LN[a] = p.near; }
+      const ox = ring.sys ? ring.sys.cx : 0, oy = ring.sys ? ring.sys.cy : 0, oz = ring.sys ? ring.sys.cz : 0;
+      const kEcc = !ring.sys ? Math.max(0, Math.min(0.65, (+settingOf(S, 'keplerEcc') || 0) / 100)) : 0;
+      if (kEcc > 0.005) {
+        const rr = ring.m0 ? ring.rr : ring.radius, bR = rr * Math.sqrt(1 - kEcc * kEcc);
+        const peri0 = ring.peri !== undefined ? ring.peri : (ring.peri = (i * 1.37) % TAU);
+        const peri = settingOf(S, 'apsidalPrecession') ? peri0 + (0.00018 * tm) / Math.max(0.28, (rr / 140) * (1 - kEcc * kEcc)) : peri0;
+        const cp_ = Math.cos(peri), sp_ = Math.sin(peri);
+        for (let a = 0; a <= 120; a++) {
+          const th = (a / 120) * TAU, ex = rr * (Math.cos(th) - kEcc), ez = bR * Math.sin(th);
+          const x0 = ex * cp_ - ez * sp_, z0 = ex * sp_ + ez * cp_, z1 = z0 * ring.ci;
+          const p = pj(x0 * ring.ca + z1 * ring.sa, -z0 * ring.si, -x0 * ring.sa + z1 * ring.ca);
+          LX[a] = p.x; LY[a] = p.y; LN[a] = p.near;
+        }
+      } else {
+        for (let a = 0; a <= 120; a++) { const p = pj(L[3 * a] + ox, L[3 * a + 1] + oy, L[3 * a + 2] + oz); LX[a] = p.x; LY[a] = p.y; LN[a] = p.near; }
+      }
       if (!ring.fresh) {
         const RB = this.ringBuf[i] || (this.ringBuf[i] = new Float32Array(242));
         for (let a = 0; a <= 120; a++) { RB[2 * a] = LX[a]; RB[2 * a + 1] = LY[a]; }
@@ -5833,29 +7916,31 @@ class NetworkView extends ItemView {
       }
       const ob = settingOf(S, 'orbitBright') / 100;
       const base = (foc === null ? 0.08 : foc === i ? Math.min(0.65, 0.08 * 3.8 + 0.14) : 0.08 * 0.45) * rvk * (TH.ink ? PAPER.orbit : 1) * (foc === i ? 1 : ob);
-      ctx.save();
-      ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
-      const rRandCol = !!settingOf(S, 'ringRandomColor'), rColSeed = S.ringColorSeed || 1;
-      const rpKey = settingOf(S, 'ringPreset'), RP = RING_PRESETS[rpKey] || null;
-      const ocKey = settingOf(S, 'orbitColor');
-      const ocMap = { white: '#ffffff', theme: TH.acc || C.text, sand: C.sand, cyan: '#7be3ff', rose: '#f58ca8', gold: '#ffd470', violet: '#b07cff', emerald: '#6ee7b7', crimson: '#ff6b8a', amber: '#ffb347', magenta: '#ff5cd6', teal: '#5eead4', lavender: '#d4bfff', sakura: '#ffb7d5', silver: '#dce2ec', copper: '#e69b73', neoncyan: '#00f5ff', custom: settingOf(S, 'orbitColorCustom') };
-      const oc = rRandCol ? hslHex(hash(`rc:${rColSeed}:${i}:h`) * 360, 0.72 + 0.22 * hash(`rc:${rColSeed}:${i}:s`), 0.64 + 0.14 * hash(`rc:${rColSeed}:${i}:l`)) : RP ? (ring.ringCol || RP[i % RP.length]) : ocKey === 'planet' ? (ring.planetCol || C.text) : (ocKey === 'theme' && ring.tone) ? ring.tone : (ocMap[ocKey] || '#ffffff');
-      ctx.strokeStyle = TH.ink ? C.text : oc;
-      ctx.lineWidth = thin(1);
-      ctx.globalAlpha = Math.min(1, base * thinA(1));
-      ctx.beginPath();
-      ctx.moveTo(LX[0], LY[0]);
-      for (let a = 1; a <= 120; a++) ctx.lineTo(LX[a], LY[a]);
-      ctx.stroke();
-      ctx.restore();
+      if (base > 0.001) {
+        ctx.save();
+        ctx.globalCompositeOperation = TH.ink ? 'source-over' : 'lighter';
+        const rRandCol = !!settingOf(S, 'ringRandomColor'), rColSeed = S.ringColorSeed || 1;
+        const rpKey = settingOf(S, 'ringPreset'), RP = RING_PRESETS[rpKey] || null;
+        const ocKey = settingOf(S, 'orbitColor');
+        const ocMap = { white: '#ffffff', theme: TH.acc || C.text, sand: C.sand, cyan: '#7be3ff', rose: '#f58ca8', gold: '#ffd470', violet: '#b07cff', emerald: '#6ee7b7', crimson: '#ff6b8a', amber: '#ffb347', magenta: '#ff5cd6', teal: '#5eead4', lavender: '#d4bfff', sakura: '#ffb7d5', silver: '#dce2ec', copper: '#e69b73', neoncyan: '#00f5ff', custom: settingOf(S, 'orbitColorCustom') };
+        const oc = rRandCol ? hslHex(hash(`rc:${rColSeed}:${i}:h`) * 360, 0.72 + 0.22 * hash(`rc:${rColSeed}:${i}:s`), 0.64 + 0.14 * hash(`rc:${rColSeed}:${i}:l`)) : RP ? (ring.ringCol || RP[i % RP.length]) : ocKey === 'planet' ? (ring.planetCol || C.text) : (ocKey === 'theme' && ring.tone) ? ring.tone : (ocMap[ocKey] || '#ffffff');
+        ctx.strokeStyle = TH.ink ? C.text : oc;
+        ctx.lineWidth = thin(1);
+        ctx.globalAlpha = Math.min(1, base * thinA(1));
+        ctx.beginPath();
+        ctx.moveTo(LX[0], LY[0]);
+        for (let a = 1; a <= 120; a++) ctx.lineTo(LX[a], LY[a]);
+        ctx.stroke();
+        ctx.restore();
+      }
       if (ring.fresh || (ring.count || 0) < 3) continue;
       const rk = foc === i ? 1 : rnk;
       if (rk <= 0.002) continue;
       if (this.look || this.fr) continue;
       const rr = ring.m0 ? ring.rr : ring.radius;
       const th = i * 2.39 + 0.6 - ring.w * tm + (ring.ph || 0), lx0 = Math.cos(th) * rr, lz0 = Math.sin(th) * rr, lz1 = lz0 * ring.ci;
-      const p = pj(lx0 * ring.ca + lz1 * ring.sa, -lz0 * ring.si, -lx0 * ring.sa + lz1 * ring.ca);
-      const label = `${String(i).padStart(2, '0')} ${ring.name.toUpperCase()}`, sp0 = this.labelSprite(label, C.muted), lw = sp0.width / sp0.dpr - 4;
+      const p = pj(lx0 * ring.ca + lz1 * ring.sa + ox, -lz0 * ring.si + oy, -lx0 * ring.sa + lz1 * ring.ca + oz);
+      const label = ring.sub ? ring.subName.toUpperCase() : `${String(i).padStart(2, '0')} ${ring.name.toUpperCase()}`, sp0 = this.labelSprite(label, C.muted), lw = sp0.width / sp0.dpr - 4;
       const lx = Math.max(8, Math.min(p.x + 6, W - lw - 10)), ly = p.y - 6;
       const over = this.mouse.x >= lx - 4 && this.mouse.x <= lx + lw + 4 && this.mouse.y >= ly - 14 && this.mouse.y <= ly + 4;
       const depth = 0.45 + 0.55 * p.near;
@@ -5867,7 +7952,16 @@ class NetworkView extends ItemView {
       if (rk > 0.5) this.labelHits.push({ i, x: lx, y: ly - 10, w: lw, h: 13 });
     }
     const R = this.rmax || 400;
+    const grNow = Math.max(GLOBE_R * (this.gk || 1), 18);
+    if (settingOf(S, 'darkMatterHalo')) this.drawDarkMatterHalo(t, W, H, TH, pj);
+    if (settingOf(S, 'gravityWell')) this.drawGravityWell(t, W, H, TH, pj);
+    if (settingOf(S, 'gravWaves')) this.drawGravWaves(t, W, H, TH, pj);
+    if (settingOf(S, 'clusterNebula')) this.drawClusterNebulas(tm, W, H, TH, pj);
     this.drawBelts(this.beltT, W, H);
+    if (settingOf(S, 'rocheTidal')) this.drawRocheTidal(t, W, H, grNow, TH, pj);
+    if (settingOf(S, 'magnetosphere')) this.drawMagnetosphere(t, W, H, grNow, TH, pj);
+    if (settingOf(S, 'hawkingRays')) this.drawHawkingAndRays(t, W, H, grNow, TH, pj);
+    if (this.starSystems && this.starSystems.length) this.drawStarSystems(t, W, H, TH, Cy, Sy, Cp, Sp, pj);
     // rim disabled for galaxy background
     if (this.rippleQ.length && t - this.lastRipple > this.rippleGap) { const s = this.rippleQ.shift(); this.ripples.push({ t0: t, s, dur: 3000 * (0.8 + 0.25 * s) }); this.lastRipple = t; }
     this.ripples = this.ripples.filter((r) => t - r.t0 < r.dur);
@@ -5888,7 +7982,7 @@ class NetworkView extends ItemView {
       const d = Math.hypot(p.x - this.mouse.x, p.y - this.mouse.y); if (d < md && !hideMoons) { md = d; hoverMoon = m; }
       return { m, p };
     });
-    if (hoverMoon) hover = null;
+    if (hoverMoon || this.hoverStar) hover = null;
     this.hover = hover; this.hoverMoon = hoverMoon;
     const hp = hover && !this.editing && !this.tour && hover.path !== this.shown && hover.path !== this.hub ? hover.path : null;
     const zooming = this.zoomTo !== null || performance.now() - (this.zoomEnd || 0) < 250;
@@ -5906,6 +8000,9 @@ class NetworkView extends ItemView {
       if (f < 0.995) { const z = Math.max(this.zoomMin || ZOOM_MIN, this.zoom * Math.max(0.5, f * 0.97)); if (this.zoomTo === null || z < this.zoomTo) this.zoomTo = z; }
     }
     if (hover && !hover.pl) { hover.pl = true; this.plist.push(hover); }
+    if (hover && settingOf(S, 'hoverFocus') && hover.adj) {
+      for (const b of hover.adj) if (!b.pl && b !== hubNode && b.v >= 0.02) { b.pl = true; this.plist.push(b); }
+    }
     if (shown && !shown.pl && shown !== hubNode && shown.v >= 0.02) { shown.pl = true; this.plist.push(shown); }
     if (this.byPath !== this.workBy && this.nodes.length) { this.workBy = this.byPath; this.workDue = true; }
     if (this.workDue && this.nodes.length && !this.boot) { this.workDue = false; this.syncLoops(); this.syncDues().catch((e) => this.fail('the due dates', e)); }
@@ -5917,7 +8014,12 @@ class NetworkView extends ItemView {
     const EB = this.eb && this.eb.length === 6 ? this.eb : (this.eb = Array.from({ length: 6 }, () => []));
     const FH = this.fh || (this.fh = []), FS = this.fs || (this.fs = []);
     FH.length = 0; FS.length = 0;
-    const LK = this.sv('links') / 5, LINES = 0.09 * LK * LK, LBU = 0.09 * LK ** 1.24;
+    const lkFrac = Math.max(0, Math.min(1, this.sv('links') / 100));
+    const LINES = lkFrac > 0 ? Math.pow(lkFrac, 1.35) : 0, LBU = lkFrac > 0 ? Math.pow(lkFrac, 1.25) * 2.2 : 0;
+    const lcKey = settingOf(S, 'linkColor');
+    const lcMap = { theme: TH.acc || C.text, white: '#ffffff', sand: C.sand, cyan: '#7be3ff', rose: '#f58ca8', gold: '#ffd470', violet: '#b07cff', emerald: '#6ee7b7', crimson: '#ff6b8a', amber: '#ffb347', magenta: '#ff5cd6', teal: '#5eead4', lavender: '#d4bfff', sakura: '#ffb7d5', silver: '#dce2ec', copper: '#e69b73', neoncyan: '#00f5ff', custom: settingOf(S, 'linkColorCustom') };
+    const lc = lcMap[lcKey] || C.text;
+    const flc = lcKey === 'theme' ? (TH.acc || C.sand) : lc;
     for (const L of EB) L.length = 0;
     const off = (a, b) => (a.px < 0 && b.px < 0) || (a.py < 0 && b.py < 0) || (a.px > W && b.px > W) || (a.py > H && b.py > H);
     const fade = (L, a, b) => { if (!off(a, b)) L.push(a.px, a.py, b.px, b.py); };
@@ -5946,7 +8048,9 @@ class NetworkView extends ItemView {
           if (!S.c[s]) continue;
           const ri = (s / 12) | 0, ring = rings[ri]; if (!ring) continue;
           const lx = S.x[s], ly = S.y[s], lz = S.z[s], c = RC[ri], sn = RS[ri], x0 = lx * c - lz * sn, z0 = lx * sn + lz * c;
-          const y1 = ly * ring.ci - z0 * ring.si, z1 = ly * ring.si + z0 * ring.ci, p = pj(x0 * ring.ca + z1 * ring.sa, y1, -x0 * ring.sa + z1 * ring.ca);
+          const y1 = ly * ring.ci - z0 * ring.si, z1 = ly * ring.si + z0 * ring.ci;
+          const sx0 = ring.sys ? ring.sys.cx : 0, sy0 = ring.sys ? ring.sys.cy : 0, sz0 = ring.sys ? ring.sys.cz : 0;
+          const p = pj(x0 * ring.ca + z1 * ring.sa + sx0, y1 + sy0, -x0 * ring.sa + z1 * ring.ca + sz0);
           SX[s] = p.x; SY[s] = p.y;
         }
         const dimQ = (q ? 0.4 : 1) * LBU;
@@ -5957,7 +8061,7 @@ class NetworkView extends ItemView {
             if (u.band !== band) continue;
             const off = foc !== null && ((u.a / 12) | 0) !== foc && ((u.b / 12) | 0) !== foc;
             if ((off ? 1 : 0) !== dim) continue;
-            if (!any) { any = true; ctx.strokeStyle = C.text; ctx.lineWidth = thin(0.6 + 0.45 * band); ctx.globalAlpha = Math.min(1, (0.03 + 0.035 * band) * dimQ * (dim ? 0.25 : 1) * thinA(0.6 + 0.45 * band)); ctx.beginPath(); }
+            if (!any) { any = true; ctx.strokeStyle = lc; ctx.lineWidth = thin(0.6 + 0.45 * band); ctx.globalAlpha = Math.min(1, (0.04 + 0.06 * band) * dimQ * (dim ? 0.25 : 1) * thinA(0.6 + 0.45 * band)); ctx.beginPath(); }
             const ax = SX[u.a], ay = SY[u.a], bx = SX[u.b], by = SY[u.b], mx = (ax + bx) / 2, my = (ay + by) / 2;
             ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx + (gx - mx) * 0.45, my + (gy - my) * 0.45, bx, by);
           }
@@ -5966,10 +8070,19 @@ class NetworkView extends ItemView {
         ctx.globalAlpha = 1;
       }
     }
+    const gC = pj(0, 0, 0), gCx = gC.x, gCy = gC.y;
+    const curveK = settingOf(S, 'curvedLinks') ? (settingOf(S, 'linkCurve') / 100) * 0.48 : 0;
     const strokeN = (L, col, alpha, wdt) => {
       if (!L.length) return;
       ctx.strokeStyle = col; ctx.globalAlpha = Math.min(1, alpha * thinA(wdt)); ctx.lineWidth = thin(wdt); ctx.beginPath();
-      for (let i = 0; i < L.length; i += 4) { ctx.moveTo(L[i], L[i + 1]); ctx.lineTo(L[i + 2], L[i + 3]); }
+      if (curveK > 0.005) {
+        for (let i = 0; i < L.length; i += 4) {
+          const ax = L[i], ay = L[i + 1], bx = L[i + 2], by = L[i + 3], mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+          ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx + (gCx - mx) * curveK, my + (gCy - my) * curveK, bx, by);
+        }
+      } else {
+        for (let i = 0; i < L.length; i += 4) { ctx.moveTo(L[i], L[i + 1]); ctx.lineTo(L[i + 2], L[i + 3]); }
+      }
       ctx.stroke();
     };
     const fadeN = (L, alpha, wdt) => {
@@ -5979,18 +8092,22 @@ class NetworkView extends ItemView {
       if (this.fadeK !== flc) { this.fadeK = flc; this.fadeStops = FADE_STOPS.map(([at, k]) => [at, rgba(flc, k)]); }
       const st = this.fadeStops;
       for (let i = 0; i < L.length; i += 4) {
-        const g = ctx.createLinearGradient(L[i], L[i + 1], L[i + 2], L[i + 3]);
+        const ax = L[i], ay = L[i + 1], bx = L[i + 2], by = L[i + 3];
+        const g = ctx.createLinearGradient(ax, ay, bx, by);
         for (const s of st) g.addColorStop(s[0], s[1]);
-        ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(L[i], L[i + 1]); ctx.lineTo(L[i + 2], L[i + 3]); ctx.stroke();
+        ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(ax, ay);
+        if (curveK > 0.005) {
+          const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+          ctx.quadraticCurveTo(mx + (gCx - mx) * curveK, my + (gCy - my) * curveK, bx, by);
+        } else ctx.lineTo(bx, by);
+        ctx.stroke();
       }
     };
-    const lcKey = settingOf(S, 'linkColor');
-    const lcMap = { theme: TH.acc || C.text, white: '#ffffff', sand: C.sand, cyan: '#7be3ff', rose: '#f58ca8', gold: '#ffd470', violet: '#b07cff', emerald: '#6ee7b7', crimson: '#ff6b8a', amber: '#ffb347', magenta: '#ff5cd6', teal: '#5eead4', lavender: '#d4bfff', sakura: '#ffb7d5', silver: '#dce2ec', copper: '#e69b73', neoncyan: '#00f5ff', custom: settingOf(S, 'linkColorCustom') };
-    const lc = lcMap[lcKey] || C.text;
-    const flc = lcKey === 'theme' ? (TH.acc || C.sand) : lc;
-    if (LINES > 0) for (let i = 0; i < 6; i++) strokeN(EB[i], lc, LINES * 0.22 * Math.max(0.004, i * 0.0125), 0.7);
+    const hfDim = hover && settingOf(S, 'hoverFocus') && !this.look && !this.tour ? 0.25 : 1;
+    if (LINES > 0) for (let i = 0; i < 6; i++) strokeN(EB[i], lc, LINES * (0.28 + 0.144 * i) * hfDim, 0.75);
     ctx.lineCap = 'round';
-    fadeN(FS, big ? 0.2 : 0.13, 0.9); fadeN(FH, 0.62, 1.1);
+    fadeN(FS, (big ? 0.22 : 0.16) + 0.35 * lkFrac, 0.95); fadeN(FH, 0.62 + 0.32 * lkFrac, 1.15);
+    if (settingOf(S, 'linkPulses')) this.drawLinkPulses(t, W, H, FH, FS, LINES, lc, flc, TH, gCx, gCy, curveK);
     ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
     const strokeAll = (list, col, alpha, wdt) => {
       if (!list.length) return;
@@ -6031,7 +8148,13 @@ class NetworkView extends ItemView {
     const onGlobe = this.mouse.x >= 0 && Math.hypot(this.mouse.x - gp.x, this.mouse.y - gp.y) < GR * gp.s;
     const now = Date.now(), cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
     if (big) this.drawSpecks(W, H, q ? 1 : 0, foc === null ? -2 : foc);
+    if (settingOf(S, 'cometTails')) this.drawCometTails(tm, now, W, H, TH, pj);
     this.drawPlanets(t, now, foc, hover, shown, hideMoons, moonP, prox);
+    if (settingOf(S, 'pulsarBeams')) this.drawPulsarBeams(t, W, H, TH);
+    if (settingOf(S, 'constellationMode')) this.drawConstellationOverlay(t, W, H, hover, shown, foc, TH, gCx, gCy, curveK, pj);
+    if (this.tracedPath || this.pathAnchor) this.drawTracedPath(t, W, H, TH, gCx, gCy, curveK);
+    if (settingOf(S, 'lensFlare')) this.drawAnamorphicFlare(t, W, H, gp, GR, TH);
+    if (settingOf(S, 'fgDust')) this.drawForegroundDust(t, W, H, TH);
     if (lp) {
       const have = this.nodes.reduce((s, n) => s + (n.path !== this.hub && n.v >= 0.999 ? 1 : 0), 0);
       ctx.textAlign = 'center';
@@ -6044,6 +8167,8 @@ class NetworkView extends ItemView {
     const enow = performance.now();
     this.drawActivity(enow);
     this.drawBlasts(enow);
+    this.drawClickRipples(enow, TH);
+    if (settingOf(S, 'hrDiagram')) this.drawHRDiagram(W, H, hover, shown, TH);
     if (this.press && !this.press.done) {
       const held = enow - this.press.t0, prog = Math.min(1, (held - 250) / 850);
       if (prog > 0) {
@@ -6071,7 +8196,17 @@ class NetworkView extends ItemView {
     } else if (hover) {
       const folder = hover.path.includes('/') ? hover.path.slice(0, hover.path.lastIndexOf('/')) : 'vault';
       const f = hover.file, card = f && enow - this.dwellT > 1000 && this.shown !== hover.path ? this.firstLine(f) : null;
-      tip(hover.px, hover.py, hover.name, `${folder.toUpperCase()} · ${hover.gdeg} LINKS${f ? ' · EDITED ' + ago(f.stat.mtime) : ''}`, card);
+      const pathHint = this.pathAnchor ? ' · SHIFT+CLICK END PATH' : ' · SHIFT+CLICK TRACE PATH';
+      const hlM = settingOf(S, 'highlightMode');
+      let sciTag = '';
+      if (hlM === 'spectral') {
+        const g = hover.gdeg || 0;
+        sciTag = g >= 20 ? ' · CLASS O (35,000K)' : g >= 12 ? ' · CLASS B (18,000K)' : g >= 7 ? ' · CLASS A (9,000K)' : g >= 4 ? ' · CLASS F (6,800K)' : g >= 2 ? ' · CLASS G (5,800K)' : g === 1 ? ' · CLASS K (4,500K)' : ' · CLASS M (3,100K)';
+      } else if (hlM === 'doppler') {
+        const vr = hover.vr || 0;
+        sciTag = vr < -0.06 ? ' · BLUESHIFT' : vr > 0.06 ? ' · REDSHIFT' : ' · TRANSVERSE';
+      }
+      tip(hover.px, hover.py, hover.name, `${folder.toUpperCase()} · ${hover.gdeg} LINKS${sciTag}${f ? ' · EDITED ' + ago(f.stat.mtime) : ''}${pathHint}`, card);
     } else if (this.overHole) {
       const n = this.graveyard.length;
       tip(this.mouse.x, this.mouse.y, 'THE BLACK HOLE', `OUT IN THE DARK · ${n} SWALLOWED · CLICK FOR THE GRAVEYARD`);
@@ -6345,7 +8480,7 @@ class NetworkView extends ItemView {
       in vec2 aPos;
       out vec2 vUv;
       void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
-    const fsSrc = "#version 300 es\nprecision highp float;\n// Shared noise, blackbody, and procedural sky functions for Vault Galaxy\n\nfloat hash12(vec2 p) {\n  vec3 p3 = fract(vec3(p.xyx) * 0.1031);\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nfloat hash13(vec3 p3) {\n  p3 = fract(p3 * 0.1031);\n  p3 += dot(p3, p3.zyx + 31.32);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nvec3 hash33(vec3 p3) {\n  p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973));\n  p3 += dot(p3, p3.yxz + 33.33);\n  return fract((p3.xxy + p3.yxx) * p3.zyx);\n}\n\n// Interleaved gradient noise for per-frame jitter\nfloat ign(vec2 fragCoord) {\n  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);\n  return fract(magic.z * fract(dot(fragCoord, magic.xy)));\n}\n\nfloat noise3(vec3 x) {\n  vec3 i = floor(x);\n  vec3 f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n\n  return mix(\n    mix(\n      mix(hash13(i + vec3(0, 0, 0)), hash13(i + vec3(1, 0, 0)), f.x),\n      mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), f.x),\n      f.y\n    ),\n    mix(\n      mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), f.x),\n      mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), f.x),\n      f.y\n    ),\n    f.z\n  );\n}\n\nfloat fbm2(vec3 p) {\n  return 0.65 * noise3(p) + 0.35 * noise3(p * 2.07 + vec3(13.1, 27.3, 9.7));\n}\n\nfloat ridged2(vec3 p) {\n  float n0 = 1.0 - abs(noise3(p) * 2.0 - 1.0);\n  float n1 = 1.0 - abs(noise3(p * 2.13 + vec3(7.3, 19.9, 23.1)) * 2.0 - 1.0);\n  return 0.65 * n0 * n0 + 0.35 * n1 * n1;\n}\n\nfloat fbm5(vec3 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  for (int i = 0; i < 5; i++) {\n    sum += amp * noise3(p);\n    p = p * 2.03 + vec3(17.1, 31.7, 11.3);\n    amp *= 0.5;\n  }\n  return sum;\n}\n\nfloat ridgedFbm(vec3 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  float weight = 1.0;\n  for (int i = 0; i < 4; i++) {\n    float n = 1.0 - abs(noise3(p) * 2.0 - 1.0);\n    n = n * n * weight;\n    weight = clamp(n * 1.6, 0.0, 1.0);\n    sum += n * amp;\n    p = p * 2.11 + vec3(7.3, 19.9, 23.1);\n    amp *= 0.5;\n  }\n  return sum;\n}\n\n// Approximate Planckian blackbody RGB (1000K .. 12000K)\nvec3 blackbodyColor(float kelvin) {\n  float t = clamp(kelvin, 1000.0, 12000.0) / 100.0;\n  vec3 col;\n\n  if (t <= 66.0) {\n    col.r = 1.0;\n    col.g = clamp(0.390081578769 * log(t) - 0.631841443788, 0.0, 1.0);\n  } else {\n    float x = t - 60.0;\n    col.r = clamp(1.29293618606 * pow(x, -0.1332047592), 0.0, 1.0);\n    col.g = clamp(1.1298908609 * pow(x, -0.0755148492), 0.0, 1.0);\n  }\n\n  if (t >= 66.0) {\n    col.b = 1.0;\n  } else if (t <= 19.0) {\n    col.b = 0.0;\n  } else {\n    col.b = clamp(0.54320678911 * log(t - 10.0) - 1.19625408914, 0.0, 1.0);\n  }\n\n  // Convert sRGB-ish curve to linear\n  return pow(col, vec3(2.2));\n}\n\n// Procedural starfield + faint gray nebula + optional lensing checkerboard\nvec3 sampleSky(vec3 dir, float starDensity, float time, float debugChecker) {\n  vec3 d = normalize(dir);\n\n  if (debugChecker > 0.5) {\n    float lon = atan(d.z, d.x);\n    float lat = asin(clamp(d.y, -1.0, 1.0));\n    float gridLon = floor(lon / 0.261799); // 15 deg\n    float gridLat = floor(lat / 0.261799);\n    float check = mod(gridLon + gridLat, 2.0);\n    vec3 checkerCol = mix(vec3(0.06), vec3(0.32), check);\n    // Subtle equator & meridian highlight\n    if (abs(lat) < 0.02 || abs(lon) < 0.02) {\n      checkerCol = vec3(0.6, 0.75, 0.9);\n    }\n    return checkerCol;\n  }\n\n  vec3 skyCol = vec3(0.0);\n\n  // Multi-layer procedural stars\n  float densityScale = clamp(starDensity, 0.1, 3.0);\n  float threshold = mix(0.975, 0.84, clamp((densityScale - 0.1) / 2.9, 0.0, 1.0));\n\n  for (int layer = 0; layer < 2; layer++) {\n    float drift = time * (layer == 0 ? 0.012 : 0.024);\n    float cd = cos(drift), sd = sin(drift);\n    vec3 dr = vec3(d.x * cd + d.z * sd, d.y, -d.x * sd + d.z * cd);\n    float cellFreq = layer == 0 ? 95.0 : 185.0;\n    vec3 p = dr * cellFreq;\n    vec3 cell = floor(p);\n    vec3 f = fract(p);\n\n    vec3 rnd = hash33(cell + float(layer) * 41.7);\n    if (rnd.x > threshold) {\n      vec3 starPos = vec3(0.15) + 0.7 * fract(rnd * 13.37);\n      float dist = length(f - starPos);\n      float size = mix(0.06, 0.14, rnd.y);\n      float star = smoothstep(size, 0.0, dist);\n      star = pow(star, 2.2);\n\n      // Subtle twinkle\n      float twinkle = 0.82 + 0.18 * sin(time * (1.2 + rnd.z * 2.5) + rnd.y * 62.8);\n      float bright = mix(0.35, 1.85, rnd.z * rnd.z) * twinkle;\n\n      // Slight warm/cool tint\n      vec3 starTint = mix(vec3(0.85, 0.9, 1.0), vec3(1.0, 0.94, 0.86), rnd.y);\n      skyCol += starTint * star * bright * (layer == 0 ? 1.0 : 0.65);\n    }\n  }\n\n  return skyCol;\n}\n\nin vec2 vUv;\nout vec4 fragColor;\n\nuniform vec3 uCamPos;\nuniform vec3 uCamRight;\nuniform vec3 uCamUp;\nuniform vec3 uCamForward;\nuniform vec2 uScreenSize;\nuniform vec2 uCenterPx;\nuniform float uFocalLen;\nuniform float uTime;\nuniform float uFrameIndex;\nuniform int uMaxSteps;\nuniform int uPreset; // 0 = Cinematic (nebula key), 1 = Golden, 2 = Physical\n\nuniform vec3 uDiskNormal;\nuniform vec3 uDiskRight;\nuniform vec3 uDiskForward;\n\nuniform float uBeaming;\nuniform float uStarDensity;\nuniform float uBlackHoleScale;\nuniform float uEnabled;\nuniform float uDebugChecker;\nuniform float uExposure;\nuniform float uDiskSpeed;\nuniform float uTwinkleSpeed;\nuniform vec3 uBgTint;\nuniform vec3 uBhTint;\nuniform float uJetIntensity;\nuniform vec3 uJetColor;\nuniform vec4 uJetParams;\nuniform int uJetShape;\nuniform int uSkyStyle;\nuniform vec4 uLensParams;\nuniform vec3 uLensColor;\nuniform float uNebulaIntensity;\nuniform float uDiskThickness;\nuniform float uDiskOpacity;\n\n\n\nconst float R_S = 2.0;\nconst float R_IN = 6.0;\nconst float B_CRIT = 5.196152; // 3*sqrt(3) M : shadow edge (photon sphere impact parameter)\n\n// Disk extent depends on preset (cinematic disk is wider, like the reference)\nfloat gROut = 20.0;\nfloat gRB = 24.0;\n\nvec3 toLinear(vec3 srgb) {\n  return pow(max(srgb, vec3(0.0)), vec3(2.2));\n}\n\n// Inverse of the ACES curve used by the tone-map pass (exposure ~1.05).\n// Lets us author colors directly as the sRGB values seen in the reference video.\nvec3 dispToHdr(vec3 srgb) {\n  vec3 y = clamp(pow(max(srgb, vec3(0.0)), vec3(2.2)), 0.0, 0.965);\n  vec3 A = 2.51 - 2.43 * y;\n  vec3 B = 0.03 - 0.59 * y;\n  vec3 C = -0.14 * y;\n  return ((-B + sqrt(B * B - 4.0 * A * C)) / (2.0 * A)) / 1.05;\n}\n\nvec3 applyBhTint(vec3 col) {\n  if (uBhTint.x < 0.0) return col;\n  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));\n  vec3 tLin = toLinear(clamp(uBhTint, vec3(0.02), vec3(1.0)));\n  vec3 tinted = mix(tLin * lum * 1.45, vec3(lum * 1.15), smoothstep(0.65, 2.4, lum));\n  return mix(col, tinted, 0.88);\n}\n\nvec3 geoAccel(vec3 x, float h2) {\n  float r2 = dot(x, x);\n  float r5 = r2 * r2 * sqrt(r2);\n  return -3.0 * h2 * x / max(r5, 1e-6);\n}\n\n// renorm = true keeps the legacy (stylised) integrator used by Golden/Physical;\n// the cinematic preset integrates the exact photon orbit (shadow at b = 3*sqrt(3) M).\nvoid rk4Step(inout vec3 x, inout vec3 v, float h2, float dl, bool renorm) {\n  vec3 k1x = v;\n  vec3 k1v = geoAccel(x, h2);\n\n  vec3 x2 = x + 0.5 * dl * k1x;\n  vec3 v2 = v + 0.5 * dl * k1v;\n  vec3 k2x = v2;\n  vec3 k2v = geoAccel(x2, h2);\n\n  vec3 x3 = x + 0.5 * dl * k2x;\n  vec3 v3 = v + 0.5 * dl * k2v;\n  vec3 k3x = v3;\n  vec3 k3v = geoAccel(x3, h2);\n\n  vec3 x4 = x + dl * k3x;\n  vec3 v4 = v + dl * k3v;\n  vec3 k4x = v4;\n  vec3 k4v = geoAccel(x4, h2);\n\n  x += (dl / 6.0) * (k1x + 2.0 * k2x + 2.0 * k3x + k4x);\n  v += (dl / 6.0) * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);\n  if (renorm) {\n    v = normalize(v);\n  }\n}\n\n// ---------------------------------------------------------------------------\n// Cinematic palettes (sRGB values sampled from the reference footage)\n// ---------------------------------------------------------------------------\n\n// Accretion disk: dusk slate -> mauve -> dusty rose -> peach -> cream -> icy white\nvec3 cinematicDiskPalette(float t) {\n  vec3 c0 = vec3(0.150, 0.160, 0.230);\n  vec3 c1 = vec3(0.290, 0.265, 0.345);\n  vec3 c2 = vec3(0.520, 0.420, 0.490);\n  vec3 c3 = vec3(0.735, 0.580, 0.660);\n  vec3 c4 = vec3(0.940, 0.780, 0.800);\n  vec3 c5 = vec3(0.990, 0.890, 0.870);\n  vec3 c6 = vec3(0.960, 0.930, 0.940);\n  t = clamp(t, 0.0, 1.2);\n  if (t < 0.18) return mix(c0, c1, t / 0.18);\n  if (t < 0.36) return mix(c1, c2, (t - 0.18) / 0.18);\n  if (t < 0.55) return mix(c2, c3, (t - 0.36) / 0.19);\n  if (t < 0.75) return mix(c3, c4, (t - 0.55) / 0.20);\n  if (t < 0.93) return mix(c4, c5, (t - 0.75) / 0.18);\n  return mix(c5, c6, (t - 0.93) / 0.27);\n}\n\n// Inside the shadow: steel-blue core brightening to an icy rim\nvec3 cinematicShadowPalette(float q) {\n  vec3 c0 = vec3(0.470, 0.620, 0.730);\n  vec3 c1 = vec3(0.530, 0.680, 0.780);\n  vec3 c2 = vec3(0.640, 0.770, 0.850);\n  vec3 c3 = vec3(0.720, 0.830, 0.900);\n  vec3 c4 = vec3(0.930, 0.980, 1.000);\n  q = clamp(q, 0.0, 1.0);\n  if (q < 0.55) return mix(c0, c1, q / 0.55);\n  if (q < 0.82) return mix(c1, c2, (q - 0.55) / 0.27);\n  if (q < 0.94) return mix(c2, c3, (q - 0.82) / 0.12);\n  return mix(c3, c4, (q - 0.94) / 0.06);\n}\n\n// Halo around the shadow, d = b / b_crit - 1\nvec3 cinematicHaloPalette(float d) {\n  vec3 c0 = vec3(0.955, 0.990, 1.000); // photon-ring rim\n  vec3 c1 = vec3(1.000, 0.980, 0.965); // cream\n  vec3 c2 = vec3(1.000, 0.930, 0.920); // pale peach\n  vec3 c3 = vec3(0.955, 0.830, 0.850); // pink\n  vec3 c4 = vec3(0.800, 0.680, 0.735); // dusty rose\n  vec3 c5 = vec3(0.360, 0.310, 0.370); // muted mauve\n  vec3 c6 = vec3(0.120, 0.115, 0.145); // dark slate\n  vec3 c7 = vec3(0.040, 0.042, 0.055); // deep dusk\n  vec3 cA = vec3(0.008, 0.010, 0.015); // dark void\n  if (d < 0.12) return mix(c0, c1, d / 0.12);\n  if (d < 0.30) return mix(c1, c2, (d - 0.12) / 0.18);\n  if (d < 0.50) return mix(c2, c3, (d - 0.30) / 0.20);\n  if (d < 0.75) return mix(c3, c4, (d - 0.50) / 0.25);\n  if (d < 1.05) return mix(c4, c5, (d - 0.75) / 0.30);\n  if (d < 1.45) return mix(c5, c6, (d - 1.05) / 0.40);\n  if (d < 2.00) return mix(c6, c7, (d - 1.45) / 0.55);\n  return mix(c7, cA, smoothstep(2.0, 3.0, d));\n}\n\nvec3 cinematicSkyBase() {\n  return dispToHdr(vec3(0.004, 0.005, 0.009));\n}\n\n// Signed \"screen up\" of the disk for a ray: +1 above the hole, -1 below\nfloat diskSideOnScreen(vec3 camX, vec3 dir) {\n  vec3 perp = camX - dir * dot(camX, dir);\n  vec3 nProj = uDiskNormal - dir * dot(uDiskNormal, dir);\n  float lp = length(perp);\n  float ln = length(nProj);\n  if (lp < 1e-4 || ln < 1e-3) return 0.0;\n  // perp is the closest-approach point measured from the hole\n  return dot(perp / lp, nProj / ln);\n}\n\n// Glow halo + photon ring + crimson crescent for an escaping ray (HDR)\nvec3 cinematicHalo(float b, float side) {\n  float d = max(b / B_CRIT - 1.0, 0.0);\n  vec3 disp = cinematicHaloPalette(d);\n\n  // faint concentric ripples in the outer halo\n  float ripple = 1.0 + 0.02 * sin(d * 15.0 - 0.6) * smoothstep(0.6, 1.6, d) * (1.0 - smoothstep(3.5, 6.0, d));\n  disp *= ripple;\n\n  vec3 hdr = max(dispToHdr(disp) - cinematicSkyBase(), vec3(0.0));\n\n  hdr *= mix(0.22, 0.55, smoothstep(0.06, 0.8, d)) * (1.0 - smoothstep(1.2, 2.8, d));\n  hdr *= mix(0.45, 1.0, min(1.0, smoothstep(-0.85, 0.25, side) + (1.0 - smoothstep(0.0, 0.35, d))));\n\n  // crisp Einstein / photon ring for clear gravitational lensing\n  float ring = exp(-pow(d / 0.025, 2.0));\n  vec3 pRingCol = uBhTint.x < 0.0 ? vec3(0.96, 0.99, 1.0) : mix(vec3(1.0), clamp(uBhTint, vec3(0.05), vec3(1.0)), 0.55);\n  hdr = applyBhTint(hdr) + dispToHdr(pRingCol) * ring * 1.45;\n  return hdr;\n}\n\n// Crimson crescent hugging the lower edge of the shadow (drawn over the disk)\nfloat cinematicCrescent(float b, float side) {\n  float d = b / B_CRIT - 1.0;\n  return exp(-pow((d - 0.14) / 0.055, 2.0)) * smoothstep(-0.5, -0.93, side) * 0.9;\n}\n\n// ---------------------------------------------------------------------------\n\nvec3 nebulaPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.243, 0.051, 0.098)); // #3E0D19\n  vec3 c1 = toLinear(vec3(0.659, 0.137, 0.235)); // #A8233C\n  vec3 c2 = toLinear(vec3(0.722, 0.282, 0.604)); // #B8489A\n  vec3 c3 = toLinear(vec3(0.898, 0.545, 0.851)); // #E58BD9\n  vec3 c4 = toLinear(vec3(0.624, 0.847, 1.000)); // #9FD8FF\n  vec3 c5 = toLinear(vec3(0.918, 0.965, 1.000)); // #EAF6FF\n\n  if (t < 0.2) return mix(c0, c1, t / 0.2);\n  if (t < 0.42) return mix(c1, c2, (t - 0.2) / 0.22);\n  if (t < 0.64) return mix(c2, c3, (t - 0.42) / 0.22);\n  if (t < 0.84) return mix(c3, c4, (t - 0.64) / 0.2);\n  return mix(c4, c5, clamp((t - 0.84) / 0.26, 0.0, 1.0));\n}\n\nvec3 goldenPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.45, 0.16, 0.04));\n  vec3 c1 = toLinear(vec3(0.910, 0.537, 0.227)); // #E8893A\n  vec3 c2 = toLinear(vec3(1.000, 0.784, 0.439)); // #FFC870\n  vec3 c3 = toLinear(vec3(1.000, 0.957, 0.878)); // #FFF4E0\n\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 auroraPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.03, 0.24, 0.28));\n  vec3 c1 = toLinear(vec3(0.14, 0.68, 0.64));\n  vec3 c2 = toLinear(vec3(0.48, 0.96, 0.82));\n  vec3 c3 = toLinear(vec3(0.88, 1.00, 0.96));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 crimsonPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.28, 0.03, 0.08));\n  vec3 c1 = toLinear(vec3(0.78, 0.14, 0.24));\n  vec3 c2 = toLinear(vec3(1.00, 0.46, 0.52));\n  vec3 c3 = toLinear(vec3(1.00, 0.88, 0.90));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 amethystPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.18, 0.05, 0.32));\n  vec3 c1 = toLinear(vec3(0.56, 0.24, 0.86));\n  vec3 c2 = toLinear(vec3(0.82, 0.56, 1.00));\n  vec3 c3 = toLinear(vec3(0.96, 0.90, 1.00));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 abyssalPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.04, 0.10, 0.34));\n  vec3 c1 = toLinear(vec3(0.18, 0.46, 0.92));\n  vec3 c2 = toLinear(vec3(0.56, 0.84, 1.00));\n  vec3 c3 = toLinear(vec3(0.92, 0.97, 1.00));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\n// Sample 3D disk noise with differential Keplerian rotation and flow-map crossfade\nvec2 sampleDiskTurbulence(float r, float phi, float y, float H) {\n  float omega = sqrt(1.0 / (r * r * r));\n  float cycle = 397.0; // ~2 orbits at r = 10M\n  float phase0 = fract((uTime * 12.0 * uDiskSpeed) / cycle);\n  float phase1 = fract(phase0 + 0.5);\n  float blend = abs(phase0 * 2.0 - 1.0);\n\n  float t0 = phase0 * cycle;\n  float t1 = phase1 * cycle;\n\n  float phi0 = phi - omega * t0;\n  float phi1 = phi - omega * t1;\n\n  // Logarithmic spiral twist without seam at phi = +-pi\n  float spiral = 2.6 * log(max(r, 1.0));\n  vec3 p0 = vec3(r * cos(phi0 + spiral) * 0.22, r * sin(phi0 + spiral) * 0.22, y / max(H, 0.05) * 0.35);\n  vec3 p1 = vec3(r * cos(phi1 + spiral) * 0.22, r * sin(phi1 + spiral) * 0.22, y / max(H, 0.05) * 0.35);\n\n  // Domain warp\n  vec3 warp0 = vec3(fbm5(p0 + vec3(3.1, 7.4, 1.2)), fbm5(p0 + vec3(9.2, 2.8, 5.1)), 0.0);\n  vec3 warp1 = vec3(fbm5(p1 + vec3(3.1, 7.4, 1.2)), fbm5(p1 + vec3(9.2, 2.8, 5.1)), 0.0);\n\n  float f0 = fbm5(p0 + warp0 * 1.15);\n  float f1 = fbm5(p1 + warp1 * 1.15);\n  float fbmVal = mix(f0, f1, blend);\n\n  float r0 = ridgedFbm(p0 * 1.45 + warp0 * 0.8);\n  float r1 = ridgedFbm(p1 * 1.45 + warp1 * 0.8);\n  float ridgeVal = mix(r0, r1, blend);\n\n  return vec2(fbmVal, ridgeVal);\n}\n\n// Cinematic disk noise: long azimuthal streaks + fine filaments + dust warp.\n// Angle is embedded as (cos, sin) so there is no seam at phi = +-pi.\nvec3 sampleDiskStreaks(float r, float phi, float y, float H) {\n  float omega = sqrt(1.0 / (r * r * r));\n  float cycle = 397.0;\n  float phase0 = fract((uTime * 12.0 * uDiskSpeed) / cycle);\n  float phase1 = fract(phase0 + 0.5);\n  float blend = abs(phase0 * 2.0 - 1.0);\n\n  float spiral = 1.6 * log(max(r, 1.0));\n  float a0 = phi - omega * phase0 * cycle + spiral;\n  float a1 = phi - omega * phase1 * cycle + spiral;\n  float yz = y / max(H, 0.05) * 0.25;\n\n  vec3 p0 = vec3(cos(a0) * 2.3, sin(a0) * 2.3, r * 2.8 + yz);\n  vec3 p1 = vec3(cos(a1) * 2.3, sin(a1) * 2.3, r * 2.8 + yz);\n\n  float w0 = fbm5(p0 * 0.6 + vec3(3.1, 7.4, 1.2));\n  float w1 = fbm5(p1 * 0.6 + vec3(3.1, 7.4, 1.2));\n\n  float f0 = fbm5(p0 + vec3(w0 * 1.4, -w0, w0 * 0.9));\n  float f1 = fbm5(p1 + vec3(w1 * 1.4, -w1, w1 * 0.9));\n\n  vec3 q0 = vec3(cos(a0) * 3.4, sin(a0) * 3.4, r * 5.2) + w0 * 1.1;\n  vec3 q1 = vec3(cos(a1) * 3.4, sin(a1) * 3.4, r * 5.2) + w1 * 1.1;\n  float r0 = ridgedFbm(q0);\n  float r1 = ridgedFbm(q1);\n\n  return vec3(mix(f0, f1, blend), mix(r0, r1, blend), mix(w0, w1, blend));\n}\n\nfloat dopplerFactor(vec3 x, vec3 v, float rDisk, float yDisk) {\n  vec3 radialDir = normalize(x - uDiskNormal * yDisk);\n  vec3 velDir = normalize(cross(uDiskNormal, radialDir));\n  float beta = sqrt(1.0 / max(rDisk - 2.0, 0.08));\n  beta = min(beta, 0.92);\n  float gamma = inversesqrt(max(1.0 - beta * beta, 0.04));\n  float cosTheta = dot(velDir, -normalize(v));\n  float g = sqrt(max(1.0 - 2.0 / rDisk, 0.001)) / (gamma * (1.0 - beta * cosTheta));\n  return clamp(g, 0.2, 2.6);\n}\n\nvoid evaluateDiskCinematic(\n  vec3 x,\n  vec3 v,\n  float rDisk,\n  float yDisk,\n  float phiDisk,\n  float H,\n  float ds,\n  inout vec3 accumColor,\n  inout float transmittance\n) {\n  float vert = exp(-(yDisk * yDisk) / (2.0 * H * H));\n  float innerFade = smoothstep(R_IN - 0.3, R_IN + 1.2, rDisk);\n  float outerFade = 1.0 - smoothstep(gROut - 18.0, gROut, rDisk);\n  float env = vert * innerFade * outerFade;\n  if (env < 0.002) return;\n\n  vec3 turb = sampleDiskStreaks(rDisk, phiDisk, yDisk, H);\n  float u = clamp((rDisk - R_IN) / (gROut - R_IN), 0.0, 1.0);\n\n  float strands = clamp(1.08 * turb.x + 0.85 * turb.y - 0.36, 0.0, 2.2);\n  float density = env * pow(strands, 1.75) * 2.35;\n  density *= mix(1.0, 0.55, u);\n\n  // sharper dark dust lanes in the streaks\n  float dust = smoothstep(0.48, 0.72, turb.z) * smoothstep(0.08, 0.50, u);\n\n  float g = dopplerFactor(x, v, rDisk, yDisk);\n  float beam = pow(g, 3.2 * uBeaming);\n\n  float heat = pow(1.0 - u, 1.7) * mix(1.0, g, 0.65 * clamp(uBeaming, 0.0, 1.5)) + (turb.x - 0.5) * 0.22 + turb.y * 0.08;\n  vec3 disp = cinematicDiskPalette(heat);\n  // cool slate wisps in the outskirts\n  disp = mix(disp, vec3(0.300, 0.380, 0.500), smoothstep(0.25, 0.85, u) * smoothstep(0.3, 0.65, turb.y) * 0.7);\n  vec3 col = applyBhTint(dispToHdr(disp));\n\n  float sigma = mix(1.6, 0.45, u);\n  float stepTau = sigma * density * ds;\n  float emitK = 0.62 * beam * (1.0 - dust * 0.8) * mix(0.85, 0.75, u);\n  vec3 emission = col * sigma * density * emitK;\n\n  accumColor += transmittance * emission * ds * clamp(uDiskOpacity, 0.1, 2.0);\n  transmittance *= exp(-stepTau);\n}\n\nvoid evaluateDiskStep(\n  vec3 x,\n  vec3 v,\n  float rDisk,\n  float yDisk,\n  float phiDisk,\n  float H,\n  float ds,\n  inout vec3 accumColor,\n  inout float transmittance\n) {\n  // Vertical Gaussian & radial soft bounds\n  float vert = exp(-(yDisk * yDisk) / (2.0 * H * H));\n  float innerFade = smoothstep(R_IN, R_IN + 1.0, rDisk);\n  float outerFade = 1.0 - smoothstep(gROut - 4.5, gROut, rDisk);\n  float baseEnvelope = vert * innerFade * outerFade;\n  if (baseEnvelope < 0.002) return;\n\n  vec2 turb = sampleDiskTurbulence(rDisk, phiDisk, yDisk, H);\n  float density = baseEnvelope * (0.45 + 0.75 * turb.x + 0.55 * turb.y);\n\n  // Optical depth: opaque inner core, wispy outer edge\n  float sigma = mix(1.35, 0.35, smoothstep(R_IN, gROut, rDisk));\n  float stepTau = sigma * density * ds;\n\n  // Novikov-Thorne temperature profile normalized to peak = 1.0\n  float xRatio = R_IN / rDisk;\n  float tempNorm = 3.345 * pow(xRatio, 0.75) * pow(max(0.0, 1.0 - sqrt(xRatio)), 0.25);\n\n  float g = dopplerFactor(x, v, rDisk, yDisk);\n\n  float T_obs = tempNorm * g;\n  float beamFactor = pow(g, 4.0 * uBeaming);\n\n  vec3 emitCol;\n  if (uPreset == 1) {\n    emitCol = goldenPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 3) {\n    emitCol = auroraPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 4) {\n    emitCol = crimsonPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 5) {\n    emitCol = amethystPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 6) {\n    emitCol = abyssalPalette(clamp(T_obs, 0.0, 1.1));\n  } else {\n    emitCol = blackbodyColor(clamp(T_obs, 0.05, 1.5) * 7000.0);\n  }\n\n  float emitStrength = (1.65 + 1.8 * turb.y) * density * beamFactor * (0.4 + 0.9 * tempNorm);\n  vec3 emission = applyBhTint(emitCol) * emitStrength;\n\n  accumColor += transmittance * emission * ds * clamp(uDiskOpacity, 0.1, 2.0);\n  transmittance *= exp(-stepTau);\n}\n\nvec3 skyFor(vec3 dir) {\n  vec3 s = sampleSky(dir, uStarDensity, uTime * uTwinkleSpeed, uDebugChecker);\n  if (uDebugChecker < 0.5) {\n    vec3 baseCol = uBgTint.x < 0.0 ? (uPreset == 0 ? cinematicSkyBase() : vec3(0.0)) : dispToHdr(uBgTint);\n    vec3 nebCol = vec3(0.0);\n    if (uNebulaIntensity > 0.01 && uSkyStyle != 6) {\n      float sDrift = uTime * 0.008 * uTwinkleSpeed;\n      float cs = cos(sDrift), ss = sin(sDrift);\n      vec3 d0 = normalize(dir);\n      vec3 d = vec3(d0.x * cs + d0.z * ss, d0.y, -d0.x * ss + d0.z * cs);\n      float gy = d.y * 0.86 + d.x * 0.42 - d.z * 0.28;\n      float band = exp(-pow(gy * 2.4, 2.0));\n      float wideBand = exp(-pow(gy * 1.15, 2.0));\n      if (uSkyStyle == 0) {\n        float n1 = fbm2(d * 3.4 + vec3(1.8, -0.9, 2.1));\n        float dust = smoothstep(0.42, 0.78, ridged2(d * 5.2 + vec3(0.5, 2.2, -1.1)));\n        float core = exp(-pow(length(d - normalize(vec3(0.45, -0.22, 0.86))) * 1.9, 2.0));\n        vec3 armCol = mix(toLinear(vec3(0.14, 0.28, 0.58)), toLinear(vec3(0.46, 0.38, 0.68)), n1);\n        vec3 coreCol = toLinear(vec3(0.85, 0.62, 0.36));\n        float lum = band * (0.42 + 0.88 * n1) * (1.0 - 0.62 * dust) + core * 0.55 * (1.0 - 0.42 * dust);\n        nebCol = toLinear(vec3(0.03, 0.05, 0.11)) + mix(armCol, coreCol, clamp(core * 1.15 + n1 * 0.22, 0.0, 1.0)) * lum * 0.22;\n      } else if (uSkyStyle == 1) {\n        float n1 = fbm2(d * 3.0 + vec3(1.1, 2.3, 0.4));\n        float n2 = ridged2(d * 4.5 + vec3(n1 * 1.2, -n1, 0.8));\n        float m = smoothstep(0.24, 0.78, n1) * (0.48 + 0.52 * wideBand);\n        vec3 c1 = toLinear(vec3(0.50, 0.12, 0.72));\n        vec3 c2 = toLinear(vec3(0.86, 0.18, 0.56));\n        vec3 c3 = toLinear(vec3(0.12, 0.60, 0.84));\n        vec3 col = mix(mix(c1, c2, smoothstep(0.32, 0.74, n2)), c3, smoothstep(0.56, 0.88, n1));\n        nebCol = toLinear(vec3(0.07, 0.025, 0.12)) + col * m * (0.65 + 0.65 * n2) * 0.20;\n      } else if (uSkyStyle == 2) {\n        float n1 = fbm2(d * 2.9 + vec3(0.0, 1.5, 2.2));\n        float rib = ridged2(vec3(d.x * 4.5, d.y * 1.8, d.z * 4.5) + vec3(n1 * 1.4));\n        float m = smoothstep(0.26, 0.80, rib) * (0.45 + 0.55 * wideBand);\n        vec3 col = mix(toLinear(vec3(0.04, 0.34, 0.62)), toLinear(vec3(0.12, 0.84, 0.62)), smoothstep(0.32, 0.76, n1));\n        nebCol = toLinear(vec3(0.02, 0.08, 0.09)) + col * m * 0.21;\n      } else if (uSkyStyle == 3) {\n        float g1 = pow(clamp(fbm2(d * 6.5 + vec3(3.2, -1.7, 0.9)), 0.0, 1.0), 3.1);\n        float g2 = pow(clamp(noise3(d * 11.5 - vec3(1.4, 2.8, 3.1)), 0.0, 1.0), 3.6);\n        vec3 cG = mix(toLinear(vec3(0.28, 0.48, 0.95)), toLinear(vec3(0.95, 0.62, 0.34)), smoothstep(0.3, 0.7, fract(g1 * 17.3)));\n        nebCol = toLinear(vec3(0.02, 0.03, 0.08)) + cG * (g1 * 0.24 + g2 * 0.30);\n      } else if (uSkyStyle == 4) {\n        float n1 = fbm2(d * 3.1 + vec3(-1.4, 0.8, 2.5));\n        float fil = pow(clamp(ridged2(d * 5.4 + vec3(n1 * 1.3)), 0.0, 1.0), 1.6);\n        vec3 cRed = toLinear(vec3(0.84, 0.14, 0.22));\n        vec3 cOrg = toLinear(vec3(1.0, 0.52, 0.16));\n        vec3 cBlu = toLinear(vec3(0.22, 0.58, 1.0));\n        vec3 col = mix(mix(cRed, cOrg, smoothstep(0.38, 0.78, fil)), cBlu, smoothstep(0.56, 0.84, n1));\n        nebCol = toLinear(vec3(0.10, 0.025, 0.035)) + col * (0.28 * smoothstep(0.32, 0.76, n1) + 0.85 * fil) * (0.45 + 0.55 * wideBand) * 0.20;\n      } else {\n        float n1 = fbm2(d * 3.2 + vec3(2.1, -1.3, 0.6));\n        float rim = pow(clamp(ridged2(d * 4.8 + vec3(n1 * 1.1)), 0.0, 1.0), 1.5);\n        vec3 cTeal = toLinear(vec3(0.06, 0.32, 0.42));\n        vec3 cGold = toLinear(vec3(0.95, 0.66, 0.24));\n        vec3 col = mix(cTeal, cGold, smoothstep(0.34, 0.74, rim));\n        nebCol = toLinear(vec3(0.06, 0.05, 0.025)) + col * (0.38 * smoothstep(0.30, 0.76, n1) + 0.78 * rim) * (0.48 + 0.52 * wideBand) * 0.21;\n      }\n      nebCol *= uNebulaIntensity;\n    }\n    s = (uPreset == 0 ? s * vec3(0.80, 0.73, 0.66) : s) + baseCol + nebCol;\n  }\n  return s;\n}\n\nvec3 evalQuasarJet(vec3 ro, vec3 rd, float maxDist) {\n  float jLen = clamp(uJetParams.x, 0.3, 3.0);\n  float jWid = clamp(uJetParams.y, 0.3, 2.5);\n  float jSpd = max(uJetParams.z, 0.0);\n  float jSpr = clamp(uJetParams.w, 0.2, 2.5);\n  float jetReach = max(gRB * 3.2, 160.0) * jLen;\n  float tClose = -dot(ro, rd);\n  vec3 cl = ro + rd * tClose;\n  float jDisc = jetReach * jetReach - dot(cl, cl);\n  if (jDisc <= 0.0) return vec3(0.0);\n  float jSqrt = sqrt(jDisc);\n  float t0 = max(0.0, tClose - jSqrt);\n  float t1 = min(maxDist, tClose + jSqrt);\n  if (t1 <= t0) return vec3(0.0);\n  const int JSTEPS = 16;\n  float dt = (t1 - t0) / float(JSTEPS);\n  float jOff = ign(gl_FragCoord.xy + vec2(mod(uFrameIndex, 64.0) * 11.7));\n  float spd = max(uDiskSpeed, 0.1) * jSpd;\n  vec3 jCol = toLinear(clamp(uJetColor, vec3(0.02), vec3(1.0)));\n  vec3 jDeep = jCol * jCol * 0.75;\n  vec3 jHot = mix(jCol, vec3(1.0, 0.97, 1.0), 0.78);\n  vec3 accum = vec3(0.0);\n  for (int i = 0; i < JSTEPS; i++) {\n    float t = t0 + (float(i) + jOff) * dt;\n    vec3 p = ro + rd * t;\n    float yD = dot(p, uDiskNormal);\n    float ay = abs(yD);\n    if (ay < R_S * 0.75) continue;\n    float xD = dot(p, uDiskRight);\n    float zD = dot(p, uDiskForward);\n    float rD = length(vec2(xD, zD));\n    float maxR = (0.9 * jWid + 0.16 * jSpr * ay) * 2.8;\n    if (rD > maxR) continue;\n    float phi = atan(zD, xD);\n    float cPhi = cos(phi), sPhi = sin(phi);\n    float rLen = length(p);\n    float fadeIn = smoothstep(R_S * 0.75, R_S * 2.4, ay);\n    float fadeOut = (1.0 - smoothstep(jetReach * 0.14, jetReach * 0.80, rLen)) / (1.0 + (0.024 / jLen) * ay);\n    float env = fadeIn * fadeOut;\n    float bulb = exp(-pow((ay - 2.3) / 1.9, 2.0)) * exp(-pow(rD / (1.6 * jWid), 2.0));\n    vec3 emit = vec3(0.0);\n    if (uJetShape == 0) {\n      float tubeR = (0.48 * jWid + 0.105 * jSpr * ay);\n      float shellW = max(0.24 * jWid, tubeR * 0.28);\n      float shell = exp(-pow((rD - tubeR) / shellW, 2.0));\n      float mist = exp(-pow(rD / max(tubeR * 1.15, 0.2), 2.0)) * 0.14;\n      float warp = 0.7 * noise3(vec3(cPhi * 1.5, sPhi * 1.5, ay * 0.05 - uTime * 1.8 * spd));\n      float s1 = pow(0.5 + 0.5 * cos(phi * 3.0 - ay * 0.24 + uTime * 3.2 * spd + warp * 2.2), 7.0);\n      float s2 = pow(0.5 + 0.5 * cos(phi * 2.0 + ay * 0.19 - uTime * 2.5 * spd - warp * 1.8), 8.0);\n      float s3 = pow(0.5 + 0.5 * cos(phi * 4.0 - ay * 0.31 + uTime * 4.1 * spd + 1.4), 9.0);\n      float fil = shell * (0.12 + 1.15 * s1 + 0.95 * s2 + 0.75 * s3);\n      vec3 cFil = mix(jCol, jHot, clamp((s1 + s2) * 0.5, 0.0, 1.0));\n      emit = cFil * (fil * 0.036 + mist * 0.012) + jHot * bulb * 0.14;\n    } else if (uJetShape == 2) {\n      float beamR = (0.22 + 0.018 * jSpr * ay) * jWid;\n      float core = exp(-pow(rD / beamR, 1.85));\n      float aura = exp(-pow(rD / (beamR * 3.4), 1.5)) * 0.22;\n      float streak = 0.75 + 0.45 * noise3(vec3(cPhi * 2.5, sPhi * 2.5, ay * 0.055 - uTime * 4.2 * spd));\n      emit = jCol * aura * streak * 0.042 + jHot * (core * streak * 0.095 + bulb * 0.11);\n    } else {\n      float coneR = (0.65 * jWid + 0.135 * jSpr * ay);\n      float spineR = (0.20 + 0.018 * ay) * jWid;\n      float rays = pow(clamp(ridged2(vec3(cPhi * 4.5, sPhi * 4.5, ay * 0.038 - uTime * 2.6 * spd)), 0.0, 1.0), 2.5);\n      float wisps = pow(clamp(noise3(vec3(cPhi * 1.8, sPhi * 1.8, ay * 0.025 - uTime * 1.5 * spd)), 0.0, 1.0), 1.8);\n      float radNorm = rD / coneR;\n      float plume = exp(-radNorm * radNorm * 1.65) * (0.07 * wisps + 0.95 * rays * (0.3 + 0.7 * wisps));\n      float spine = exp(-pow(rD / spineR, 1.9)) * exp(-ay * (0.018 / jLen)) * (0.65 + 0.45 * rays);\n      vec3 cOuter = mix(jDeep, jCol, clamp(rays * 1.5, 0.0, 1.0));\n      emit = cOuter * plume * 0.028 + jHot * (spine * 0.07 + bulb * 0.09);\n    }\n    accum += emit * env * dt;\n  }\n  return accum * uJetIntensity;\n}\n\nvec3 evalLensRim(float bImpact) {\n  if (uLensParams.y <= 0.005) return vec3(0.0);\n  float rimR = B_CRIT * 2.85 * clamp(uLensParams.z, 0.5, 2.0);\n  float dRim = (bImpact - rimR) / max(rimR * 0.24, 0.5);\n  float glow = exp(-dRim * dRim) * 0.22 + exp(-pow(dRim * 3.0, 2.0)) * 0.18;\n  vec3 lCol = toLinear(clamp(uLensColor, vec3(0.02), vec3(1.0)));\n  return lCol * glow * uLensParams.y;\n}\n\nvoid main() {\n  vec2 px = vec2(vUv.x * uScreenSize.x, (1.0 - vUv.y) * uScreenSize.y);\n  vec2 uv = (px - uCenterPx) / max(uFocalLen, 1.0);\n  vec3 rayDir = normalize(uCamRight * uv.x + uCamUp * uv.y + uCamForward);\n\n  bool cinematic = uPreset == 0;\n  if (cinematic) {\n    gROut = 48.0;\n    gRB = 52.0;\n  }\n\n  if (uEnabled < 0.5) {\n    vec3 _s0 = max(skyFor(rayDir), vec3(0.0)) * uExposure;\n    vec3 _m0 = clamp((_s0 * (2.51 * _s0 + 0.03)) / (_s0 * (2.43 * _s0 + 0.59) + 0.14), 0.0, 1.0);\n    fragColor = vec4(pow(_m0, vec3(1.0 / 2.2)), 1.0);\n    return;\n  }\n\n  vec3 x = uCamPos / max(uBlackHoleScale, 0.1);\n  vec3 x0 = x;\n  vec3 v = rayDir;\n  float camDist = length(x);\n  float rEscape = gRB + 4.0;\n\n  float side = cinematic ? diskSideOnScreen(x, v) : 0.0;\n\n  // Numerically stable bounding sphere intersection (no float32 cancellation at huge camDist)\n  float tClose = -dot(x, v);\n  vec3 clPos = x + v * tClose;\n  float d2 = dot(clPos, clPos);\n  float disc = gRB * gRB - d2;\n  bool behindCam = tClose < 0.0 && dot(x, x) > gRB * gRB;\n\n  bool tooTiny = (gRB * uFocalLen) / max(camDist, 1.0) < 0.8;\n  if (disc < 0.0 || behindCam || tooTiny) {\n    // Ray misses bounding sphere -> weak-field deflection alpha ~ 4M / b_impact\n    float bImpact = sqrt(max(d2, 0.0));\n    float lensK = clamp(uLensParams.x, 0.0, 2.5);\n    float alpha = (4.0 * lensK * clamp(uLensParams.z, 0.5, 2.0)) / max(bImpact, 0.5);\n    vec3 perp = clPos;\n    float perpLen = length(perp);\n    vec3 bentDir = v;\n    if (perpLen > 1e-4 && !tooTiny && lensK > 0.005) {\n      bentDir = normalize(v - (perp / perpLen) * min(alpha, 1.2));\n    }\n    vec3 skyCol = skyFor(bentDir);\n    if (cinematic && !tooTiny) {\n      skyCol += cinematicHalo(bImpact, side);\n    }\n    if (!tooTiny) {\n      skyCol += evalLensRim(bImpact);\n    }\n    if (uJetIntensity > 0.01 && !tooTiny) {\n      skyCol += evalQuasarJet(x0, rayDir, 1e5);\n    }\n    vec3 _h1 = max(skyCol, vec3(0.0)) * uExposure;\n    vec3 _m1 = clamp((_h1 * (2.51 * _h1 + 0.03)) / (_h1 * (2.43 * _h1 + 0.59) + 0.14), 0.0, 1.0);\n    fragColor = vec4(pow(_m1, vec3(1.0 / 2.2)), 1.0);\n    return;\n  }\n\n  // Advance ray straight to bounding sphere entry if camera is outside\n  float jitter = ign(gl_FragCoord.xy + vec2(mod(uFrameIndex, 64.0) * 17.3));\n  if (dot(x, x) > gRB * gRB) {\n    float tEntry = tClose - sqrt(disc);\n    x += v * max(0.0, tEntry + jitter * 0.15);\n  } else {\n    x += v * (jitter * 0.05);\n  }\n\n  vec3 crossXV = cross(x, v);\n  float h2 = dot(crossXV, crossXV);\n  float bImpact = sqrt(h2);\n\n  vec3 accumColor = vec3(0.0);\n  float transmittance = 1.0;\n  bool captured = false;\n  bool exhausted = false;\n  float minR = 1e6;\n\n  for (int step = 0; step < 600; step++) {\n    if (step >= uMaxSteps) {\n      exhausted = true;\n      break;\n    }\n\n    float r = length(x);\n    minR = min(minR, r);\n\n    if (r < R_S * 1.01) {\n      captured = true;\n      break;\n    }\n\n    if (r > rEscape && dot(x, v) > 0.0) {\n      break;\n    }\n\n    float dl = clamp(0.06 * r, 0.02, 2.0);\n\n    // Check proximity to volumetric accretion disk\n    float yDisk = dot(x, uDiskNormal);\n    float xD = dot(x, uDiskRight);\n    float zD = dot(x, uDiskForward);\n    float rDisk = length(vec2(xD, zD));\n    float H = (cinematic ? 0.016 : 0.026) * max(rDisk, R_IN) * clamp(uDiskThickness, 0.3, 2.5);\n\n    if (abs(yDisk) < 4.0 * H && rDisk >= R_IN - 0.6 && rDisk <= gROut + 0.6) {\n      dl = min(dl, max(0.016, 0.25 * H));\n      float phiDisk = atan(zD, xD);\n      if (cinematic) {\n        evaluateDiskCinematic(x, v, rDisk, yDisk, phiDisk, H, dl, accumColor, transmittance);\n      } else {\n        evaluateDiskStep(x, v, rDisk, yDisk, phiDisk, H, dl, accumColor, transmittance);\n      }\n      if (transmittance < 0.01) {\n        transmittance = 0.0;\n        break;\n      }\n    }\n\n    rk4Step(x, v, h2, dl, !cinematic);\n  }\n\n  vec3 finalCol = accumColor;\n\n  if (exhausted && !cinematic && length(x) < R_S * 1.6) {\n    captured = true;\n  }\n\n  if (captured) {\n    if (cinematic) {\n      // Steel-blue shadow interior brightening towards the icy rim\n      float q = bImpact / B_CRIT;\n      vec3 shadowCol = dispToHdr(cinematicShadowPalette(q));\n      finalCol += transmittance * shadowCol;\n    }\n  } else {\n    if (cinematic) {\n      finalCol += transmittance * cinematicHalo(bImpact, side);\n      vec3 crescCol = uBhTint.x < 0.0 ? vec3(0.910, 0.280, 0.240) : clamp(uBhTint * 1.05, vec3(0.05), vec3(1.0));\n      finalCol = mix(finalCol, dispToHdr(crescCol), cinematicCrescent(bImpact, side));\n    } else {\n      // Subtle photon-ring scatter near r ~ 3M\n      float photonGlow = exp(-pow((minR - 2.95) / 0.28, 2.0)) * 0.25;\n      vec3 baseRing = uPreset == 3 ? vec3(0.68, 1.0, 0.92) : uPreset == 4 ? vec3(1.0, 0.68, 0.74) : uPreset == 5 ? vec3(0.88, 0.72, 1.0) : uPreset == 6 ? vec3(0.72, 0.88, 1.0) : vec3(1.0, 0.95, 0.86);\n      vec3 ringTint = toLinear(uBhTint.x < 0.0 ? baseRing : mix(vec3(1.0), clamp(uBhTint, vec3(0.05), vec3(1.0)), 0.75));\n      finalCol += transmittance * ringTint * photonGlow;\n    }\n\n    if (transmittance > 0.005) {\n      float lensK = clamp(uLensParams.x, 0.0, 2.5);\n      float alphaOut = (4.0 * lensK * clamp(uLensParams.z, 0.5, 2.0)) / max(bImpact, 0.5);\n      float pLen = length(clPos);\n      vec3 weakDir = (pLen > 1e-4 && lensK > 0.005) ? normalize(rayDir - (clPos / pLen) * min(alphaOut, 1.2)) : rayDir;\n      vec3 rkDir = normalize(mix(rayDir, v, clamp(lensK, 0.0, 1.6)));\n      float edgeBlend = smoothstep(gRB * 0.58, gRB * 0.99, bImpact);\n      vec3 skyDir = normalize(mix(rkDir, weakDir, edgeBlend));\n      finalCol += transmittance * (skyFor(skyDir) + evalLensRim(bImpact));\n    }\n  }\n\n  if (uJetIntensity > 0.01) {\n    float jetMaxD = captured ? max(0.0, camDist - R_S * 0.5) : 1e5;\n    finalCol += evalQuasarJet(x0, rayDir, jetMaxD);\n  }\n\n  vec3 _h2 = max(finalCol, vec3(0.0)) * uExposure;\n  vec3 _m2 = clamp((_h2 * (2.51 * _h2 + 0.03)) / (_h2 * (2.43 * _h2 + 0.59) + 0.14), 0.0, 1.0);\n  fragColor = vec4(pow(_m2, vec3(1.0 / 2.2)), 1.0);\n}\n";
+    const fsSrc = "#version 300 es\nprecision highp float;\n// Shared noise, blackbody, and procedural sky functions for Vault Galaxy\n\nfloat hash12(vec2 p) {\n  vec3 p3 = fract(vec3(p.xyx) * 0.1031);\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nfloat hash13(vec3 p3) {\n  p3 = fract(p3 * 0.1031);\n  p3 += dot(p3, p3.zyx + 31.32);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nvec3 hash33(vec3 p3) {\n  p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973));\n  p3 += dot(p3, p3.yxz + 33.33);\n  return fract((p3.xxy + p3.yxx) * p3.zyx);\n}\n\n// Interleaved gradient noise for per-frame jitter\nfloat ign(vec2 fragCoord) {\n  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);\n  return fract(magic.z * fract(dot(fragCoord, magic.xy)));\n}\n\nfloat noise3(vec3 x) {\n  vec3 i = floor(x);\n  vec3 f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n\n  return mix(\n    mix(\n      mix(hash13(i + vec3(0, 0, 0)), hash13(i + vec3(1, 0, 0)), f.x),\n      mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), f.x),\n      f.y\n    ),\n    mix(\n      mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), f.x),\n      mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), f.x),\n      f.y\n    ),\n    f.z\n  );\n}\n\nfloat fbm2(vec3 p) {\n  return 0.65 * noise3(p) + 0.35 * noise3(p * 2.07 + vec3(13.1, 27.3, 9.7));\n}\n\nfloat ridged2(vec3 p) {\n  float n0 = 1.0 - abs(noise3(p) * 2.0 - 1.0);\n  float n1 = 1.0 - abs(noise3(p * 2.13 + vec3(7.3, 19.9, 23.1)) * 2.0 - 1.0);\n  return 0.65 * n0 * n0 + 0.35 * n1 * n1;\n}\n\nfloat fbm5(vec3 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  for (int i = 0; i < 5; i++) {\n    sum += amp * noise3(p);\n    p = p * 2.03 + vec3(17.1, 31.7, 11.3);\n    amp *= 0.5;\n  }\n  return sum;\n}\n\nfloat ridgedFbm(vec3 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  float weight = 1.0;\n  for (int i = 0; i < 4; i++) {\n    float n = 1.0 - abs(noise3(p) * 2.0 - 1.0);\n    n = n * n * weight;\n    weight = clamp(n * 1.6, 0.0, 1.0);\n    sum += n * amp;\n    p = p * 2.11 + vec3(7.3, 19.9, 23.1);\n    amp *= 0.5;\n  }\n  return sum;\n}\n\n// Approximate Planckian blackbody RGB (1000K .. 12000K)\nvec3 blackbodyColor(float kelvin) {\n  float t = clamp(kelvin, 1000.0, 12000.0) / 100.0;\n  vec3 col;\n\n  if (t <= 66.0) {\n    col.r = 1.0;\n    col.g = clamp(0.390081578769 * log(t) - 0.631841443788, 0.0, 1.0);\n  } else {\n    float x = t - 60.0;\n    col.r = clamp(1.29293618606 * pow(x, -0.1332047592), 0.0, 1.0);\n    col.g = clamp(1.1298908609 * pow(x, -0.0755148492), 0.0, 1.0);\n  }\n\n  if (t >= 66.0) {\n    col.b = 1.0;\n  } else if (t <= 19.0) {\n    col.b = 0.0;\n  } else {\n    col.b = clamp(0.54320678911 * log(t - 10.0) - 1.19625408914, 0.0, 1.0);\n  }\n\n  // Convert sRGB-ish curve to linear\n  return pow(col, vec3(2.2));\n}\n\n// Procedural starfield + faint gray nebula + optional lensing checkerboard\nvec3 sampleSky(vec3 dir, float starDensity, float time, float debugChecker) {\n  vec3 d = normalize(dir);\n\n  if (debugChecker > 0.5) {\n    float lon = atan(d.z, d.x);\n    float lat = asin(clamp(d.y, -1.0, 1.0));\n    float gridLon = floor(lon / 0.261799); // 15 deg\n    float gridLat = floor(lat / 0.261799);\n    float check = mod(gridLon + gridLat, 2.0);\n    vec3 checkerCol = mix(vec3(0.06), vec3(0.32), check);\n    // Subtle equator & meridian highlight\n    if (abs(lat) < 0.02 || abs(lon) < 0.02) {\n      checkerCol = vec3(0.6, 0.75, 0.9);\n    }\n    return checkerCol;\n  }\n\n  vec3 skyCol = vec3(0.0);\n\n  // Multi-layer procedural stars\n  if (starDensity <= 0.005) return skyCol;\n  float densityScale = clamp(starDensity, 0.1, 3.0);\n  float threshold = mix(0.93, 0.72, clamp((densityScale - 0.1) / 2.9, 0.0, 1.0));\n\n  for (int layer = 0; layer < 2; layer++) {\n    float cellFreq = layer == 0 ? 85.0 : 155.0;\n    vec3 p = d * cellFreq;\n    vec3 cell = floor(p);\n    vec3 f = fract(p);\n\n    vec3 rnd = hash33(cell + float(layer) * 41.7);\n    if (rnd.x > threshold) {\n      vec3 starPos = vec3(0.22) + 0.56 * fract(rnd * 13.37);\n      float dist = length(f - starPos);\n      float size = mix(0.07, 0.14, rnd.y);\n      float star = smoothstep(size, 0.0, dist);\n      star = pow(star, 2.0);\n\n      // Subtle twinkle\n      float twinkle = 0.80 + 0.20 * sin(time * (1.2 + rnd.z * 2.5) + rnd.y * 62.8);\n      float bright = mix(0.55, 2.4, rnd.z * rnd.z) * twinkle;\n\n      // Realistic stellar spectral colours (O/B blue-white, A white, G warm gold, K/M amber)\n      vec3 starTint = rnd.y < 0.28 ? vec3(0.72, 0.85, 1.0) : rnd.y < 0.68 ? vec3(0.96, 0.97, 1.0) : rnd.y < 0.88 ? vec3(1.0, 0.93, 0.78) : vec3(1.0, 0.76, 0.56);\n      skyCol += starTint * star * bright * (layer == 0 ? 1.15 : 0.80);\n    }\n  }\n\n  return skyCol;\n}\n\nin vec2 vUv;\nout vec4 fragColor;\n\nuniform vec3 uCamPos;\nuniform vec3 uCamRight;\nuniform vec3 uCamUp;\nuniform vec3 uCamForward;\nuniform vec2 uScreenSize;\nuniform vec2 uCenterPx;\nuniform float uFocalLen;\nuniform float uTime;\nuniform float uFrameIndex;\nuniform int uMaxSteps;\nuniform int uPreset; // 0 = Cinematic (nebula key), 1 = Golden, 2 = Physical\n\nuniform vec3 uDiskNormal;\nuniform vec3 uDiskRight;\nuniform vec3 uDiskForward;\n\nuniform float uBeaming;\nuniform float uStarDensity;\nuniform float uBlackHoleScale;\nuniform float uEnabled;\nuniform float uDebugChecker;\nuniform float uExposure;\nuniform float uDiskSpeed;\nuniform float uTwinkleSpeed;\nuniform vec3 uBgTint;\nuniform vec3 uBhTint;\nuniform float uJetIntensity;\nuniform vec3 uJetColor;\nuniform vec4 uJetParams;\nuniform int uJetShape;\nuniform int uSkyStyle;\nuniform vec4 uLensParams;\nuniform vec3 uLensColor;\nuniform float uNebulaIntensity;\nuniform float uDiskThickness;\nuniform float uDiskOpacity;\n\n\n\nconst float R_S = 2.0;\nconst float R_IN = 6.0;\nconst float B_CRIT = 5.196152; // 3*sqrt(3) M : shadow edge (photon sphere impact parameter)\n\n// Disk extent depends on preset (cinematic disk is wider, like the reference)\nfloat gROut = 20.0;\nfloat gRB = 24.0;\n\nvec3 toLinear(vec3 srgb) {\n  return pow(max(srgb, vec3(0.0)), vec3(2.2));\n}\n\n// Inverse of the ACES curve used by the tone-map pass (exposure ~1.05).\n// Lets us author colors directly as the sRGB values seen in the reference video.\nvec3 dispToHdr(vec3 srgb) {\n  vec3 y = clamp(pow(max(srgb, vec3(0.0)), vec3(2.2)), 0.0, 0.965);\n  vec3 A = 2.51 - 2.43 * y;\n  vec3 B = 0.03 - 0.59 * y;\n  vec3 C = -0.14 * y;\n  return ((-B + sqrt(B * B - 4.0 * A * C)) / (2.0 * A)) / 1.05;\n}\n\nvec3 applyBhTint(vec3 col) {\n  if (uBhTint.x < 0.0) return col;\n  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));\n  vec3 tLin = toLinear(clamp(uBhTint, vec3(0.02), vec3(1.0)));\n  vec3 tinted = mix(tLin * lum * 1.45, vec3(lum * 1.15), smoothstep(0.65, 2.4, lum));\n  return mix(col, tinted, 0.88);\n}\n\nvec3 geoAccel(vec3 x, float h2) {\n  float r2 = dot(x, x);\n  float r5 = r2 * r2 * sqrt(r2);\n  return -3.0 * h2 * x / max(r5, 1e-6);\n}\n\n// renorm = true keeps the legacy (stylised) integrator used by Golden/Physical;\n// the cinematic preset integrates the exact photon orbit (shadow at b = 3*sqrt(3) M).\nvoid rk4Step(inout vec3 x, inout vec3 v, float h2, float dl, bool renorm) {\n  vec3 k1x = v;\n  vec3 k1v = geoAccel(x, h2);\n\n  vec3 x2 = x + 0.5 * dl * k1x;\n  vec3 v2 = v + 0.5 * dl * k1v;\n  vec3 k2x = v2;\n  vec3 k2v = geoAccel(x2, h2);\n\n  vec3 x3 = x + 0.5 * dl * k2x;\n  vec3 v3 = v + 0.5 * dl * k2v;\n  vec3 k3x = v3;\n  vec3 k3v = geoAccel(x3, h2);\n\n  vec3 x4 = x + dl * k3x;\n  vec3 v4 = v + dl * k3v;\n  vec3 k4x = v4;\n  vec3 k4v = geoAccel(x4, h2);\n\n  x += (dl / 6.0) * (k1x + 2.0 * k2x + 2.0 * k3x + k4x);\n  v += (dl / 6.0) * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);\n  if (renorm) {\n    v = normalize(v);\n  }\n}\n\n// ---------------------------------------------------------------------------\n// Cinematic palettes (sRGB values sampled from the reference footage)\n// ---------------------------------------------------------------------------\n\n// Accretion disk: dusk slate -> mauve -> dusty rose -> peach -> cream -> icy white\nvec3 cinematicDiskPalette(float t) {\n  vec3 c0 = vec3(0.150, 0.160, 0.230);\n  vec3 c1 = vec3(0.290, 0.265, 0.345);\n  vec3 c2 = vec3(0.520, 0.420, 0.490);\n  vec3 c3 = vec3(0.735, 0.580, 0.660);\n  vec3 c4 = vec3(0.940, 0.780, 0.800);\n  vec3 c5 = vec3(0.990, 0.890, 0.870);\n  vec3 c6 = vec3(0.960, 0.930, 0.940);\n  t = clamp(t, 0.0, 1.2);\n  if (t < 0.18) return mix(c0, c1, t / 0.18);\n  if (t < 0.36) return mix(c1, c2, (t - 0.18) / 0.18);\n  if (t < 0.55) return mix(c2, c3, (t - 0.36) / 0.19);\n  if (t < 0.75) return mix(c3, c4, (t - 0.55) / 0.20);\n  if (t < 0.93) return mix(c4, c5, (t - 0.75) / 0.18);\n  return mix(c5, c6, (t - 0.93) / 0.27);\n}\n\n// Inside the shadow: steel-blue core brightening to an icy rim\nvec3 cinematicShadowPalette(float q) {\n  vec3 c0 = vec3(0.470, 0.620, 0.730);\n  vec3 c1 = vec3(0.530, 0.680, 0.780);\n  vec3 c2 = vec3(0.640, 0.770, 0.850);\n  vec3 c3 = vec3(0.720, 0.830, 0.900);\n  vec3 c4 = vec3(0.930, 0.980, 1.000);\n  q = clamp(q, 0.0, 1.0);\n  if (q < 0.55) return mix(c0, c1, q / 0.55);\n  if (q < 0.82) return mix(c1, c2, (q - 0.55) / 0.27);\n  if (q < 0.94) return mix(c2, c3, (q - 0.82) / 0.12);\n  return mix(c3, c4, (q - 0.94) / 0.06);\n}\n\n// Halo around the shadow, d = b / b_crit - 1\nvec3 cinematicHaloPalette(float d) {\n  vec3 c0 = vec3(0.955, 0.990, 1.000); // photon-ring rim\n  vec3 c1 = vec3(1.000, 0.980, 0.965); // cream\n  vec3 c2 = vec3(1.000, 0.930, 0.920); // pale peach\n  vec3 c3 = vec3(0.955, 0.830, 0.850); // pink\n  vec3 c4 = vec3(0.800, 0.680, 0.735); // dusty rose\n  vec3 c5 = vec3(0.360, 0.310, 0.370); // muted mauve\n  vec3 c6 = vec3(0.120, 0.115, 0.145); // dark slate\n  vec3 c7 = vec3(0.040, 0.042, 0.055); // deep dusk\n  vec3 cA = vec3(0.008, 0.010, 0.015); // dark void\n  if (d < 0.12) return mix(c0, c1, d / 0.12);\n  if (d < 0.30) return mix(c1, c2, (d - 0.12) / 0.18);\n  if (d < 0.50) return mix(c2, c3, (d - 0.30) / 0.20);\n  if (d < 0.75) return mix(c3, c4, (d - 0.50) / 0.25);\n  if (d < 1.05) return mix(c4, c5, (d - 0.75) / 0.30);\n  if (d < 1.45) return mix(c5, c6, (d - 1.05) / 0.40);\n  if (d < 2.00) return mix(c6, c7, (d - 1.45) / 0.55);\n  return mix(c7, cA, smoothstep(2.0, 3.0, d));\n}\n\nvec3 cinematicSkyBase() {\n  return dispToHdr(vec3(0.004, 0.005, 0.009));\n}\n\n// Signed \"screen up\" of the disk for a ray: +1 above the hole, -1 below\nfloat diskSideOnScreen(vec3 camX, vec3 dir) {\n  vec3 perp = camX - dir * dot(camX, dir);\n  vec3 nProj = uDiskNormal - dir * dot(uDiskNormal, dir);\n  float lp = length(perp);\n  float ln = length(nProj);\n  if (lp < 1e-4 || ln < 1e-3) return 0.0;\n  // perp is the closest-approach point measured from the hole\n  return dot(perp / lp, nProj / ln);\n}\n\n// Glow halo + photon ring + crimson crescent for an escaping ray (HDR)\nvec3 cinematicHalo(float b, float side) {\n  float d = max(b / B_CRIT - 1.0, 0.0);\n  vec3 disp = cinematicHaloPalette(d);\n\n  // faint concentric ripples in the outer halo\n  float ripple = 1.0 + 0.02 * sin(d * 15.0 - 0.6) * smoothstep(0.6, 1.6, d) * (1.0 - smoothstep(3.5, 6.0, d));\n  disp *= ripple;\n\n  vec3 hdr = max(dispToHdr(disp) - cinematicSkyBase(), vec3(0.0));\n\n  hdr *= mix(0.22, 0.55, smoothstep(0.06, 0.8, d)) * (1.0 - smoothstep(1.2, 2.8, d));\n  hdr *= mix(0.45, 1.0, min(1.0, smoothstep(-0.85, 0.25, side) + (1.0 - smoothstep(0.0, 0.35, d))));\n\n  // crisp Einstein / photon ring for clear gravitational lensing\n  float ring = exp(-pow(d / 0.025, 2.0));\n  vec3 pRingCol = uBhTint.x < 0.0 ? vec3(0.96, 0.99, 1.0) : mix(vec3(1.0), clamp(uBhTint, vec3(0.05), vec3(1.0)), 0.55);\n  hdr = applyBhTint(hdr) + dispToHdr(pRingCol) * ring * 1.45;\n  return hdr;\n}\n\n// Crimson crescent hugging the lower edge of the shadow (drawn over the disk)\nfloat cinematicCrescent(float b, float side) {\n  float d = b / B_CRIT - 1.0;\n  return exp(-pow((d - 0.14) / 0.055, 2.0)) * smoothstep(-0.5, -0.93, side) * 0.9;\n}\n\n// ---------------------------------------------------------------------------\n\nvec3 nebulaPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.243, 0.051, 0.098)); // #3E0D19\n  vec3 c1 = toLinear(vec3(0.659, 0.137, 0.235)); // #A8233C\n  vec3 c2 = toLinear(vec3(0.722, 0.282, 0.604)); // #B8489A\n  vec3 c3 = toLinear(vec3(0.898, 0.545, 0.851)); // #E58BD9\n  vec3 c4 = toLinear(vec3(0.624, 0.847, 1.000)); // #9FD8FF\n  vec3 c5 = toLinear(vec3(0.918, 0.965, 1.000)); // #EAF6FF\n\n  if (t < 0.2) return mix(c0, c1, t / 0.2);\n  if (t < 0.42) return mix(c1, c2, (t - 0.2) / 0.22);\n  if (t < 0.64) return mix(c2, c3, (t - 0.42) / 0.22);\n  if (t < 0.84) return mix(c3, c4, (t - 0.64) / 0.2);\n  return mix(c4, c5, clamp((t - 0.84) / 0.26, 0.0, 1.0));\n}\n\nvec3 goldenPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.45, 0.16, 0.04));\n  vec3 c1 = toLinear(vec3(0.910, 0.537, 0.227)); // #E8893A\n  vec3 c2 = toLinear(vec3(1.000, 0.784, 0.439)); // #FFC870\n  vec3 c3 = toLinear(vec3(1.000, 0.957, 0.878)); // #FFF4E0\n\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 auroraPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.03, 0.24, 0.28));\n  vec3 c1 = toLinear(vec3(0.14, 0.68, 0.64));\n  vec3 c2 = toLinear(vec3(0.48, 0.96, 0.82));\n  vec3 c3 = toLinear(vec3(0.88, 1.00, 0.96));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 crimsonPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.28, 0.03, 0.08));\n  vec3 c1 = toLinear(vec3(0.78, 0.14, 0.24));\n  vec3 c2 = toLinear(vec3(1.00, 0.46, 0.52));\n  vec3 c3 = toLinear(vec3(1.00, 0.88, 0.90));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 amethystPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.18, 0.05, 0.32));\n  vec3 c1 = toLinear(vec3(0.56, 0.24, 0.86));\n  vec3 c2 = toLinear(vec3(0.82, 0.56, 1.00));\n  vec3 c3 = toLinear(vec3(0.96, 0.90, 1.00));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\nvec3 abyssalPalette(float t) {\n  vec3 c0 = toLinear(vec3(0.04, 0.10, 0.34));\n  vec3 c1 = toLinear(vec3(0.18, 0.46, 0.92));\n  vec3 c2 = toLinear(vec3(0.56, 0.84, 1.00));\n  vec3 c3 = toLinear(vec3(0.92, 0.97, 1.00));\n  if (t < 0.35) return mix(c0, c1, t / 0.35);\n  if (t < 0.72) return mix(c1, c2, (t - 0.35) / 0.37);\n  return mix(c2, c3, clamp((t - 0.72) / 0.35, 0.0, 1.0));\n}\n\n// Sample 3D disk noise with differential Keplerian rotation and flow-map crossfade\nvec2 sampleDiskTurbulence(float r, float phi, float y, float H) {\n  float omega = sqrt(1.0 / (r * r * r));\n  float cycle = 397.0; // ~2 orbits at r = 10M\n  float phase0 = fract((uTime * 12.0 * uDiskSpeed) / cycle);\n  float phase1 = fract(phase0 + 0.5);\n  float blend = abs(phase0 * 2.0 - 1.0);\n\n  float t0 = phase0 * cycle;\n  float t1 = phase1 * cycle;\n\n  float phi0 = phi - omega * t0;\n  float phi1 = phi - omega * t1;\n\n  // Logarithmic spiral twist without seam at phi = +-pi\n  float spiral = 2.6 * log(max(r, 1.0));\n  vec3 p0 = vec3(r * cos(phi0 + spiral) * 0.22, r * sin(phi0 + spiral) * 0.22, y / max(H, 0.05) * 0.35);\n  vec3 p1 = vec3(r * cos(phi1 + spiral) * 0.22, r * sin(phi1 + spiral) * 0.22, y / max(H, 0.05) * 0.35);\n\n  // Domain warp\n  vec3 warp0 = vec3(fbm5(p0 + vec3(3.1, 7.4, 1.2)), fbm5(p0 + vec3(9.2, 2.8, 5.1)), 0.0);\n  vec3 warp1 = vec3(fbm5(p1 + vec3(3.1, 7.4, 1.2)), fbm5(p1 + vec3(9.2, 2.8, 5.1)), 0.0);\n\n  float f0 = fbm5(p0 + warp0 * 1.15);\n  float f1 = fbm5(p1 + warp1 * 1.15);\n  float fbmVal = mix(f0, f1, blend);\n\n  float r0 = ridgedFbm(p0 * 1.45 + warp0 * 0.8);\n  float r1 = ridgedFbm(p1 * 1.45 + warp1 * 0.8);\n  float ridgeVal = mix(r0, r1, blend);\n\n  return vec2(fbmVal, ridgeVal);\n}\n\n// Cinematic disk noise: long azimuthal streaks + fine filaments + dust warp.\n// Angle is embedded as (cos, sin) so there is no seam at phi = +-pi.\nvec3 sampleDiskStreaks(float r, float phi, float y, float H) {\n  float omega = sqrt(1.0 / (r * r * r));\n  float cycle = 397.0;\n  float phase0 = fract((uTime * 12.0 * uDiskSpeed) / cycle);\n  float phase1 = fract(phase0 + 0.5);\n  float blend = abs(phase0 * 2.0 - 1.0);\n\n  float spiral = 1.6 * log(max(r, 1.0));\n  float a0 = phi - omega * phase0 * cycle + spiral;\n  float a1 = phi - omega * phase1 * cycle + spiral;\n  float yz = y / max(H, 0.05) * 0.25;\n\n  vec3 p0 = vec3(cos(a0) * 2.3, sin(a0) * 2.3, r * 2.8 + yz);\n  vec3 p1 = vec3(cos(a1) * 2.3, sin(a1) * 2.3, r * 2.8 + yz);\n\n  float w0 = fbm5(p0 * 0.6 + vec3(3.1, 7.4, 1.2));\n  float w1 = fbm5(p1 * 0.6 + vec3(3.1, 7.4, 1.2));\n\n  float f0 = fbm5(p0 + vec3(w0 * 1.4, -w0, w0 * 0.9));\n  float f1 = fbm5(p1 + vec3(w1 * 1.4, -w1, w1 * 0.9));\n\n  vec3 q0 = vec3(cos(a0) * 3.4, sin(a0) * 3.4, r * 5.2) + w0 * 1.1;\n  vec3 q1 = vec3(cos(a1) * 3.4, sin(a1) * 3.4, r * 5.2) + w1 * 1.1;\n  float r0 = ridgedFbm(q0);\n  float r1 = ridgedFbm(q1);\n\n  return vec3(mix(f0, f1, blend), mix(r0, r1, blend), mix(w0, w1, blend));\n}\n\nfloat dopplerFactor(vec3 x, vec3 v, float rDisk, float yDisk) {\n  vec3 radialDir = normalize(x - uDiskNormal * yDisk);\n  vec3 velDir = normalize(cross(uDiskNormal, radialDir));\n  float beta = sqrt(1.0 / max(rDisk - 2.0, 0.08));\n  beta = min(beta, 0.92);\n  float gamma = inversesqrt(max(1.0 - beta * beta, 0.04));\n  float cosTheta = dot(velDir, -normalize(v));\n  float g = sqrt(max(1.0 - 2.0 / rDisk, 0.001)) / (gamma * (1.0 - beta * cosTheta));\n  return clamp(g, 0.2, 2.6);\n}\n\nvoid evaluateDiskCinematic(\n  vec3 x,\n  vec3 v,\n  float rDisk,\n  float yDisk,\n  float phiDisk,\n  float H,\n  float ds,\n  inout vec3 accumColor,\n  inout float transmittance\n) {\n  float vert = exp(-(yDisk * yDisk) / (2.0 * H * H));\n  float innerFade = smoothstep(R_IN - 0.3, R_IN + 1.2, rDisk);\n  float outerFade = 1.0 - smoothstep(gROut - 18.0, gROut, rDisk);\n  float env = vert * innerFade * outerFade;\n  if (env < 0.002) return;\n\n  vec3 turb = sampleDiskStreaks(rDisk, phiDisk, yDisk, H);\n  float u = clamp((rDisk - R_IN) / (gROut - R_IN), 0.0, 1.0);\n\n  float strands = clamp(1.08 * turb.x + 0.85 * turb.y - 0.36, 0.0, 2.2);\n  float density = env * pow(strands, 1.75) * 2.35;\n  density *= mix(1.0, 0.55, u);\n\n  // sharper dark dust lanes in the streaks\n  float dust = smoothstep(0.48, 0.72, turb.z) * smoothstep(0.08, 0.50, u);\n\n  float g = dopplerFactor(x, v, rDisk, yDisk);\n  float beam = pow(g, 3.2 * uBeaming);\n\n  float heat = pow(1.0 - u, 1.7) * mix(1.0, g, 0.65 * clamp(uBeaming, 0.0, 1.5)) + (turb.x - 0.5) * 0.22 + turb.y * 0.08;\n  vec3 disp = cinematicDiskPalette(heat);\n  // cool slate wisps in the outskirts\n  disp = mix(disp, vec3(0.300, 0.380, 0.500), smoothstep(0.25, 0.85, u) * smoothstep(0.3, 0.65, turb.y) * 0.7);\n  vec3 col = applyBhTint(dispToHdr(disp));\n\n  float sigma = mix(1.6, 0.45, u);\n  float stepTau = sigma * density * ds;\n  float emitK = 0.62 * beam * (1.0 - dust * 0.8) * mix(0.85, 0.75, u);\n  vec3 emission = col * sigma * density * emitK;\n\n  accumColor += transmittance * emission * ds * clamp(uDiskOpacity, 0.1, 2.0);\n  transmittance *= exp(-stepTau);\n}\n\nvoid evaluateDiskStep(\n  vec3 x,\n  vec3 v,\n  float rDisk,\n  float yDisk,\n  float phiDisk,\n  float H,\n  float ds,\n  inout vec3 accumColor,\n  inout float transmittance\n) {\n  // Vertical Gaussian & radial soft bounds\n  float vert = exp(-(yDisk * yDisk) / (2.0 * H * H));\n  float innerFade = smoothstep(R_IN, R_IN + 1.0, rDisk);\n  float outerFade = 1.0 - smoothstep(gROut - 4.5, gROut, rDisk);\n  float baseEnvelope = vert * innerFade * outerFade;\n  if (baseEnvelope < 0.002) return;\n\n  vec2 turb = sampleDiskTurbulence(rDisk, phiDisk, yDisk, H);\n  float density = baseEnvelope * (0.45 + 0.75 * turb.x + 0.55 * turb.y);\n\n  // Optical depth: opaque inner core, wispy outer edge\n  float sigma = mix(1.35, 0.35, smoothstep(R_IN, gROut, rDisk));\n  float stepTau = sigma * density * ds;\n\n  // Novikov-Thorne temperature profile normalized to peak = 1.0\n  float xRatio = R_IN / rDisk;\n  float tempNorm = 3.345 * pow(xRatio, 0.75) * pow(max(0.0, 1.0 - sqrt(xRatio)), 0.25);\n\n  float g = dopplerFactor(x, v, rDisk, yDisk);\n\n  float T_obs = tempNorm * g;\n  float beamFactor = pow(g, 4.0 * uBeaming);\n\n  vec3 emitCol;\n  if (uPreset == 1) {\n    emitCol = goldenPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 3) {\n    emitCol = auroraPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 4) {\n    emitCol = crimsonPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 5) {\n    emitCol = amethystPalette(clamp(T_obs, 0.0, 1.1));\n  } else if (uPreset == 6) {\n    emitCol = abyssalPalette(clamp(T_obs, 0.0, 1.1));\n  } else {\n    emitCol = blackbodyColor(clamp(T_obs, 0.05, 1.5) * 7000.0);\n  }\n\n  float emitStrength = (1.65 + 1.8 * turb.y) * density * beamFactor * (0.4 + 0.9 * tempNorm);\n  vec3 emission = applyBhTint(emitCol) * emitStrength;\n\n  accumColor += transmittance * emission * ds * clamp(uDiskOpacity, 0.1, 2.0);\n  transmittance *= exp(-stepTau);\n}\n\nvec3 skyFor(vec3 dir) {\n  vec3 s = sampleSky(dir, uStarDensity, uTime * uTwinkleSpeed, uDebugChecker);\n  if (uDebugChecker < 0.5) {\n    vec3 baseCol = (uBgTint.x < -1.5 || (uSkyStyle == 7 && uBgTint.x < 0.0)) ? vec3(0.0) : (uBgTint.x < 0.0 ? (uPreset == 0 ? cinematicSkyBase() : vec3(0.0)) : dispToHdr(uBgTint));\n    vec3 nebCol = vec3(0.0);\n    if (uSkyStyle == 7) {\n      // Real Space: pure pitch-black void + dense ultra-crisp pinpoint micro-stars & rare red/blue giants\n      if (uStarDensity > 0.005) {\n      vec3 d = normalize(dir);\n      float ds = clamp(uStarDensity, 0.2, 3.0);\n      // Dense pinpoint micro-star field\n      vec3 p1 = d * 175.0;\n      vec3 r1 = hash33(floor(p1));\n      float thr1 = mix(0.86, 0.56, clamp((ds - 0.2) / 2.8, 0.0, 1.0));\n      if (r1.x > thr1) {\n        vec3 sp = vec3(0.24) + 0.52 * fract(r1 * 13.7);\n        float dist = length(fract(p1) - sp);\n        float st = pow(smoothstep(0.14, 0.0, dist), 2.3);\n        float tw = 0.82 + 0.18 * sin(uTime * uTwinkleSpeed * (1.0 + r1.z * 2.2) + r1.y * 50.0);\n        vec3 col = r1.y < 0.25 ? vec3(0.76, 0.88, 1.0) : r1.y < 0.78 ? vec3(0.98, 0.98, 1.0) : vec3(1.0, 0.86, 0.68);\n        nebCol += col * st * (0.45 + 1.15 * r1.z * r1.z) * tw;\n      }\n      // Rare bright pinpoint anchor stars (vivid red-orange & blue-white giants like real night sky)\n      vec3 p2 = d * 75.0;\n      vec3 r2 = hash33(floor(p2) + vec3(71.3));\n      if (r2.x > 0.955) {\n        vec3 sp2 = vec3(0.24) + 0.52 * fract(r2 * 19.3);\n        float dist2 = length(fract(p2) - sp2);\n        float st2 = pow(smoothstep(0.10, 0.0, dist2), 2.2);\n        vec3 col2 = r2.y < 0.24 ? vec3(1.0, 0.36, 0.20) : r2.y < 0.56 ? vec3(0.72, 0.88, 1.0) : vec3(1.0, 0.97, 0.92);\n        nebCol += col2 * st2 * (1.4 + 1.8 * r2.z);\n      }\n      nebCol *= clamp(uNebulaIntensity, 0.0, 2.0);\n      }\n    } else if (uNebulaIntensity > 0.01 && uSkyStyle != 6) {\n      vec3 d = normalize(dir);\n      // Realistic tilted galactic plane coordinates\n      float gy = d.y * 0.84 + d.x * 0.44 - d.z * 0.32;\n      float band = exp(-pow(gy * 3.1, 2.0));\n      float wideBand = exp(-pow(gy * 1.45, 2.0));\n      if (uSkyStyle == 0) {\n        // Realistic Milky Way astrophotography: luminous core, Great Rift dark dust lanes, H-II knots, dense star dust\n        float n1 = fbm2(d * 3.6 + vec3(1.8, -0.9, 2.1));\n        float nFine = noise3(d * 11.5 + vec3(n1 * 1.4, -n1, 0.6));\n        float riftMask = exp(-pow((gy + 0.06 * (n1 - 0.5)) * 7.5, 2.0));\n        float rift = smoothstep(0.32, 0.72, ridged2(d * 5.8 + vec3(0.5, 2.2, -1.1))) * (0.45 + 0.55 * riftMask);\n        float bulge = exp(-pow(length(d - normalize(vec3(0.46, -0.24, 0.85))) * 2.3, 2.0));\n        float hii = pow(clamp(noise3(d * 9.5 + vec3(4.1, -2.2, 1.7)), 0.0, 1.0), 4.5) * band;\n        // Shimmering unresolved Milky Way micro-stars along the galactic plane\n        float starDust = 0.0;\n        if (band > 0.08) {\n          vec3 sp = d * 280.0;\n          vec3 sr = hash33(floor(sp));\n          if (sr.x > 0.86) {\n            float sd = length(fract(sp) - (vec3(0.18) + 0.64 * fract(sr * 11.3)));\n            starDust = pow(smoothstep(0.22, 0.0, sd), 2.0) * (0.4 + 0.9 * sr.z) * band * (1.0 - 0.75 * rift);\n          }\n        }\n        vec3 outerArm = mix(toLinear(vec3(0.16, 0.24, 0.42)), toLinear(vec3(0.48, 0.44, 0.54)), nFine);\n        vec3 coreGold = toLinear(vec3(0.95, 0.76, 0.50));\n        vec3 hiiRose = toLinear(vec3(0.88, 0.30, 0.46));\n        float glow = (band * (0.34 + 0.78 * n1) + bulge * 0.62) * (1.0 - 0.76 * rift);\n        nebCol = mix(outerArm, coreGold, clamp(bulge * 1.35 + n1 * 0.25, 0.0, 1.0)) * glow * 0.145 + hiiRose * hii * 0.14 + toLinear(vec3(0.92, 0.90, 0.86)) * starDust * 0.35;\n      } else if (uSkyStyle == 1) {\n        // Realistic Emission Nebula (Carina / Orion style): velvet black space + backlit dust & H-alpha/O-III clouds\n        float n1 = fbm2(d * 3.1 + vec3(1.1, 2.3, 0.4));\n        float n2 = ridged2(d * 5.2 + vec3(n1 * 1.3, -n1, 0.8));\n        float darkDust = smoothstep(0.50, 0.82, fbm2(d * 6.4 - vec3(1.8, 0.9, 2.2)));\n        float m = smoothstep(0.30, 0.82, n1) * (0.35 + 0.65 * wideBand) * (1.0 - 0.62 * darkDust);\n        vec3 cHa = toLinear(vec3(0.76, 0.22, 0.46));\n        vec3 cO3 = toLinear(vec3(0.14, 0.54, 0.72));\n        vec3 cVio = toLinear(vec3(0.36, 0.18, 0.58));\n        vec3 col = mix(mix(cVio, cHa, smoothstep(0.34, 0.76, n2)), cO3, smoothstep(0.56, 0.86, n1));\n        nebCol = col * m * (0.55 + 0.75 * n2) * 0.15;\n      } else if (uSkyStyle == 2) {\n        // Veil / Aurora Filament Nebula: delicate luminous emerald & sapphire ribbons on pitch-black space\n        float n1 = fbm2(d * 3.0 + vec3(0.0, 1.5, 2.2));\n        float rib = pow(clamp(ridged2(vec3(d.x * 4.8, d.y * 2.0, d.z * 4.8) + vec3(n1 * 1.4)), 0.0, 1.0), 1.65);\n        float m = rib * (0.35 + 0.65 * wideBand);\n        vec3 col = mix(toLinear(vec3(0.06, 0.32, 0.64)), toLinear(vec3(0.14, 0.82, 0.64)), smoothstep(0.34, 0.76, n1));\n        nebCol = col * m * 0.17;\n      } else if (uSkyStyle == 3) {\n        // Hubble Deep Field: crisp obsidian space + tiny distant spiral & elliptical galaxy glows\n        vec3 gp = d * 72.0;\n        vec3 gr = hash33(floor(gp));\n        float gal = 0.0;\n        vec3 gCol = vec3(0.0);\n        if (gr.x > 0.82) {\n          vec3 df = fract(gp) - (vec3(0.2) + 0.6 * fract(gr * 9.7));\n          float ell = length(vec3(df.x * 1.6, df.y * 0.9, df.z * 1.2));\n          gal = pow(smoothstep(0.28, 0.0, ell), 2.4) * (0.35 + 0.9 * gr.z);\n          gCol = gr.y < 0.35 ? toLinear(vec3(0.45, 0.66, 1.0)) : gr.y < 0.7 ? toLinear(vec3(1.0, 0.82, 0.56)) : toLinear(vec3(0.95, 0.55, 0.45));\n        }\n        float gCloud = pow(clamp(fbm2(d * 6.0 + vec3(3.2, -1.7, 0.9)), 0.0, 1.0), 3.4);\n        nebCol = gCol * gal * 0.45 + toLinear(vec3(0.20, 0.32, 0.62)) * gCloud * 0.09;\n      } else if (uSkyStyle == 4) {\n        // Supernova Remnant (Crab / Rosette): sharp crimson-amber shock filaments & dark dust knots\n        float n1 = fbm2(d * 3.1 + vec3(-1.4, 0.8, 2.5));\n        float fil = pow(clamp(ridged2(d * 5.8 + vec3(n1 * 1.35)), 0.0, 1.0), 1.9);\n        vec3 cRed = toLinear(vec3(0.84, 0.16, 0.24));\n        vec3 cOrg = toLinear(vec3(1.0, 0.56, 0.20));\n        vec3 cBlu = toLinear(vec3(0.24, 0.58, 1.0));\n        vec3 col = mix(mix(cRed, cOrg, smoothstep(0.40, 0.80, fil)), cBlu, smoothstep(0.60, 0.86, n1));\n        nebCol = col * (0.18 * smoothstep(0.38, 0.78, n1) + 0.95 * fil) * (0.35 + 0.65 * wideBand) * 0.16;\n      } else {\n        // Golden Pillars (Eagle Nebula): warm backlit amber-gold dust & deep teal cavity\n        float n1 = fbm2(d * 3.2 + vec3(2.1, -1.3, 0.6));\n        float rim = pow(clamp(ridged2(d * 5.2 + vec3(n1 * 1.15)), 0.0, 1.0), 1.75);\n        float dark = smoothstep(0.52, 0.84, fbm2(d * 6.0 - vec3(0.8, 2.1, 1.4)));\n        vec3 cTeal = toLinear(vec3(0.06, 0.28, 0.40));\n        vec3 cGold = toLinear(vec3(0.98, 0.70, 0.28));\n        vec3 col = mix(cTeal, cGold, smoothstep(0.34, 0.74, rim));\n        nebCol = col * (0.28 * smoothstep(0.34, 0.78, n1) + 0.85 * rim) * (1.0 - 0.55 * dark) * (0.40 + 0.60 * wideBand) * 0.16;\n      }\n      nebCol *= uNebulaIntensity;\n    }\n    s = (uPreset == 0 ? s * vec3(0.84, 0.80, 0.76) : s) + baseCol + nebCol;\n  }\n  return s;\n}\n\nvec3 evalQuasarJet(vec3 ro, vec3 rd, float maxDist) {\n  float jLen = clamp(uJetParams.x, 0.3, 3.0);\n  float jWid = clamp(uJetParams.y, 0.3, 2.5);\n  float jSpd = max(uJetParams.z, 0.0);\n  float jSpr = clamp(uJetParams.w, 0.2, 2.5);\n  float jetReach = max(gRB * 3.2, 160.0) * jLen;\n  float tClose = -dot(ro, rd);\n  vec3 cl = ro + rd * tClose;\n  float jDisc = jetReach * jetReach - dot(cl, cl);\n  if (jDisc <= 0.0) return vec3(0.0);\n  float jSqrt = sqrt(jDisc);\n  float t0 = max(0.0, tClose - jSqrt);\n  float t1 = min(maxDist, tClose + jSqrt);\n  if (t1 <= t0) return vec3(0.0);\n  // Tighten march interval to where ray actually crosses the polar jet cone\n  vec2 roH = vec2(dot(ro, uDiskRight), dot(ro, uDiskForward));\n  vec2 rdH = vec2(dot(rd, uDiskRight), dot(rd, uDiskForward));\n  float rdH2 = dot(rdH, rdH);\n  if (rdH2 > 1e-4) {\n    float tAxis = clamp(-dot(roH, rdH) / rdH2, t0, t1);\n    float ay0 = abs(dot(ro + rd * tAxis, uDiskNormal));\n    float cR0 = (1.1 * jWid + 0.18 * jSpr * ay0) * 2.6;\n    float span = cR0 / max(sqrt(rdH2), 0.15);\n    t0 = max(t0, tAxis - span);\n    t1 = min(t1, tAxis + span);\n    if (t1 <= t0) return vec3(0.0);\n  }\n  const int JSTEPS = 18;\n  float dt = (t1 - t0) / float(JSTEPS);\n  float jOff = ign(gl_FragCoord.xy + vec2(mod(uFrameIndex, 64.0) * 11.7));\n  float spd = max(uDiskSpeed, 0.1) * jSpd;\n  vec3 jCol = toLinear(clamp(uJetColor, vec3(0.02), vec3(1.0)));\n  vec3 jDeep = jCol * jCol * 0.75;\n  vec3 jHot = mix(jCol, vec3(1.0, 0.97, 1.0), 0.78);\n  vec3 accum = vec3(0.0);\n  for (int i = 0; i < JSTEPS; i++) {\n    float t = t0 + (float(i) + jOff) * dt;\n    vec3 p = ro + rd * t;\n    float yD = dot(p, uDiskNormal);\n    float ay = abs(yD);\n    if (ay < R_S * 0.75) continue;\n    float xD = dot(p, uDiskRight);\n    float zD = dot(p, uDiskForward);\n    float rD = length(vec2(xD, zD));\n    float maxR = (1.0 * jWid + 0.17 * jSpr * ay) * 2.8;\n    if (rD > maxR) continue;\n    float phi = atan(zD, xD);\n    float cPhi = cos(phi), sPhi = sin(phi);\n    float rLen = length(p);\n    float fadeIn = smoothstep(R_S * 0.75, R_S * 2.4, ay);\n    float fadeOut = (1.0 - smoothstep(jetReach * 0.14, jetReach * 0.80, rLen)) / (1.0 + (0.024 / jLen) * ay);\n    float env = fadeIn * fadeOut;\n    float bulb = exp(-pow((ay - 2.3) / 1.9, 2.0)) * exp(-pow(rD / (1.6 * jWid), 2.0));\n    vec3 emit = vec3(0.0);\n    if (uJetShape == 0) {\n      float tubeR = (0.48 * jWid + 0.105 * jSpr * ay);\n      float shellW = max(0.24 * jWid, tubeR * 0.28);\n      float shell = exp(-pow((rD - tubeR) / shellW, 2.0));\n      float mist = exp(-pow(rD / max(tubeR * 1.15, 0.2), 2.0)) * 0.14;\n      float warp = 0.7 * noise3(vec3(cPhi * 1.5, sPhi * 1.5, ay * 0.05 - uTime * 1.8 * spd));\n      float s1 = pow(0.5 + 0.5 * cos(phi * 3.0 - ay * 0.24 + uTime * 3.2 * spd + warp * 2.2), 6.0);\n      float s2 = pow(0.5 + 0.5 * cos(phi * 2.0 + ay * 0.19 - uTime * 2.5 * spd - warp * 1.8), 7.0);\n      float s3 = pow(0.5 + 0.5 * cos(phi * 4.0 - ay * 0.31 + uTime * 4.1 * spd + 1.4), 8.0);\n      float fil = shell * (0.14 + 1.25 * s1 + 1.0 * s2 + 0.8 * s3);\n      vec3 cFil = mix(jCol, jHot, clamp((s1 + s2) * 0.5, 0.0, 1.0));\n      emit = cFil * (fil * 0.045 + mist * 0.014) + jHot * bulb * 0.15;\n    } else if (uJetShape == 2) {\n      float beamR = (0.24 + 0.02 * jSpr * ay) * jWid;\n      float core = exp(-pow(rD / beamR, 1.85));\n      float aura = exp(-pow(rD / (beamR * 3.4), 1.5)) * 0.24;\n      float streak = 0.75 + 0.45 * noise3(vec3(cPhi * 2.5, sPhi * 2.5, ay * 0.055 - uTime * 4.2 * spd));\n      emit = jCol * aura * streak * 0.048 + jHot * (core * streak * 0.11 + bulb * 0.12);\n    } else {\n      float coneR = (0.65 * jWid + 0.135 * jSpr * ay);\n      float spineR = (0.22 + 0.02 * ay) * jWid;\n      float rays = pow(clamp(ridged2(vec3(cPhi * 4.5, sPhi * 4.5, ay * 0.038 - uTime * 2.6 * spd)), 0.0, 1.0), 2.3);\n      float wisps = pow(clamp(noise3(vec3(cPhi * 1.8, sPhi * 1.8, ay * 0.025 - uTime * 1.5 * spd)), 0.0, 1.0), 1.7);\n      float radNorm = rD / coneR;\n      float plume = exp(-radNorm * radNorm * 1.6) * (0.08 * wisps + 0.95 * rays * (0.3 + 0.7 * wisps));\n      float spine = exp(-pow(rD / spineR, 1.9)) * exp(-ay * (0.018 / jLen)) * (0.65 + 0.45 * rays);\n      vec3 cOuter = mix(jDeep, jCol, clamp(rays * 1.5, 0.0, 1.0));\n      emit = cOuter * plume * 0.034 + jHot * (spine * 0.08 + bulb * 0.10);\n    }\n    accum += emit * env * dt;\n  }\n  return accum * uJetIntensity;\n}\n\nvec3 evalLensRim(float bImpact) {\n  if (uLensParams.y <= 0.005) return vec3(0.0);\n  float rimR = B_CRIT * 2.85 * clamp(uLensParams.z, 0.5, 2.0);\n  float dRim = (bImpact - rimR) / max(rimR * 0.24, 0.5);\n  float glow = exp(-dRim * dRim) * 0.22 + exp(-pow(dRim * 3.0, 2.0)) * 0.18;\n  vec3 lCol = toLinear(clamp(uLensColor, vec3(0.02), vec3(1.0)));\n  return lCol * glow * uLensParams.y;\n}\n\nvoid main() {\n  vec2 px = vec2(vUv.x * uScreenSize.x, (1.0 - vUv.y) * uScreenSize.y);\n  vec2 uv = (px - uCenterPx) / max(uFocalLen, 1.0);\n  vec3 rayDir = normalize(uCamRight * uv.x + uCamUp * uv.y + uCamForward);\n  vec2 skyUv = (px - uCenterPx) / max(min(uScreenSize.x, uScreenSize.y) * 0.85, 1.0);\n  vec3 skyBaseDir = normalize(uCamRight * skyUv.x + uCamUp * skyUv.y + uCamForward);\n\n  bool cinematic = uPreset == 0;\n  if (cinematic) {\n    gROut = 48.0;\n    gRB = 52.0;\n  }\n\n  if (uEnabled < 0.5) {\n    vec3 _s0 = max(skyFor(skyBaseDir), vec3(0.0)) * uExposure;\n    vec3 _m0 = clamp((_s0 * (2.51 * _s0 + 0.03)) / (_s0 * (2.43 * _s0 + 0.59) + 0.14), 0.0, 1.0);\n    fragColor = vec4(pow(_m0, vec3(1.0 / 2.2)), 1.0);\n    return;\n  }\n\n  vec3 x = uCamPos / max(uBlackHoleScale, 0.1);\n  vec3 x0 = x;\n  vec3 v = rayDir;\n  float camDist = length(x);\n  float rEscape = gRB + 4.0;\n\n  float side = cinematic ? diskSideOnScreen(x, v) : 0.0;\n\n  // Numerically stable bounding sphere intersection (no float32 cancellation at huge camDist)\n  float tClose = -dot(x, v);\n  vec3 clPos = x + v * tClose;\n  float d2 = dot(clPos, clPos);\n  float disc = gRB * gRB - d2;\n  bool behindCam = tClose < 0.0 && dot(x, x) > gRB * gRB;\n\n  bool tooTiny = (gRB * uFocalLen) / max(camDist, 1.0) < 0.8;\n  if (disc < 0.0 || behindCam || tooTiny) {\n    // Ray misses bounding sphere -> weak-field deflection alpha ~ 4M / b_impact\n    float bImpact = sqrt(max(d2, 0.0));\n    float lensK = clamp(uLensParams.x, 0.0, 2.5);\n    float alpha = (4.0 * lensK * clamp(uLensParams.z, 0.5, 2.0)) / max(bImpact, 0.5);\n    vec3 perp = clPos;\n    float perpLen = length(perp);\n    vec3 bentDir = v;\n    if (perpLen > 1e-4 && !tooTiny && lensK > 0.005) {\n      bentDir = normalize(v - (perp / perpLen) * min(alpha, 1.2));\n    }\n    vec3 skyCol = skyFor(normalize(skyBaseDir + (bentDir - v)));\n    if (cinematic && !tooTiny) {\n      skyCol += cinematicHalo(bImpact, side);\n    }\n    if (!tooTiny) {\n      skyCol += evalLensRim(bImpact);\n    }\n    if (uJetIntensity > 0.01 && !tooTiny) {\n      skyCol += evalQuasarJet(x0, rayDir, 1e5);\n    }\n    vec3 _h1 = max(skyCol, vec3(0.0)) * uExposure;\n    vec3 _m1 = clamp((_h1 * (2.51 * _h1 + 0.03)) / (_h1 * (2.43 * _h1 + 0.59) + 0.14), 0.0, 1.0);\n    fragColor = vec4(pow(_m1, vec3(1.0 / 2.2)), 1.0);\n    return;\n  }\n\n  // Advance ray straight to bounding sphere entry if camera is outside\n  float jitter = ign(gl_FragCoord.xy + vec2(mod(uFrameIndex, 64.0) * 17.3));\n  if (dot(x, x) > gRB * gRB) {\n    float tEntry = tClose - sqrt(disc);\n    x += v * max(0.0, tEntry + jitter * 0.15);\n  } else {\n    x += v * (jitter * 0.05);\n  }\n\n  vec3 crossXV = cross(x, v);\n  float h2 = dot(crossXV, crossXV);\n  float bImpact = sqrt(h2);\n\n  vec3 accumColor = vec3(0.0);\n  float transmittance = 1.0;\n  bool captured = false;\n  bool exhausted = false;\n  float minR = 1e6;\n\n  for (int step = 0; step < 600; step++) {\n    if (step >= uMaxSteps) {\n      exhausted = true;\n      break;\n    }\n\n    float r = length(x);\n    minR = min(minR, r);\n\n    if (r < R_S * 1.01) {\n      captured = true;\n      break;\n    }\n\n    if (r > rEscape && dot(x, v) > 0.0) {\n      break;\n    }\n\n    float dl = clamp(0.06 * r, 0.02, 2.0);\n\n    // Check proximity to volumetric accretion disk\n    float yDisk = dot(x, uDiskNormal);\n    float xD = dot(x, uDiskRight);\n    float zD = dot(x, uDiskForward);\n    float rDisk = length(vec2(xD, zD));\n    float H = (cinematic ? 0.016 : 0.026) * max(rDisk, R_IN) * clamp(uDiskThickness, 0.3, 2.5);\n\n    if (abs(yDisk) < 4.0 * H && rDisk >= R_IN - 0.6 && rDisk <= gROut + 0.6) {\n      dl = min(dl, max(0.016, 0.25 * H));\n      float phiDisk = atan(zD, xD);\n      if (cinematic) {\n        evaluateDiskCinematic(x, v, rDisk, yDisk, phiDisk, H, dl, accumColor, transmittance);\n      } else {\n        evaluateDiskStep(x, v, rDisk, yDisk, phiDisk, H, dl, accumColor, transmittance);\n      }\n      if (transmittance < 0.01) {\n        transmittance = 0.0;\n        break;\n      }\n    }\n\n    rk4Step(x, v, h2, dl, !cinematic);\n  }\n\n  vec3 finalCol = accumColor;\n\n  if (exhausted && !cinematic && length(x) < R_S * 1.6) {\n    captured = true;\n  }\n\n  if (captured) {\n    if (cinematic) {\n      // Steel-blue shadow interior brightening towards the icy rim\n      float q = bImpact / B_CRIT;\n      vec3 shadowCol = dispToHdr(cinematicShadowPalette(q));\n      finalCol += transmittance * shadowCol;\n    }\n  } else {\n    if (cinematic) {\n      finalCol += transmittance * cinematicHalo(bImpact, side);\n      vec3 crescCol = uBhTint.x < 0.0 ? vec3(0.910, 0.280, 0.240) : clamp(uBhTint * 1.05, vec3(0.05), vec3(1.0));\n      finalCol = mix(finalCol, dispToHdr(crescCol), cinematicCrescent(bImpact, side));\n    } else {\n      // Subtle photon-ring scatter near r ~ 3M\n      float photonGlow = exp(-pow((minR - 2.95) / 0.28, 2.0)) * 0.25;\n      vec3 baseRing = uPreset == 3 ? vec3(0.68, 1.0, 0.92) : uPreset == 4 ? vec3(1.0, 0.68, 0.74) : uPreset == 5 ? vec3(0.88, 0.72, 1.0) : uPreset == 6 ? vec3(0.72, 0.88, 1.0) : vec3(1.0, 0.95, 0.86);\n      vec3 ringTint = toLinear(uBhTint.x < 0.0 ? baseRing : mix(vec3(1.0), clamp(uBhTint, vec3(0.05), vec3(1.0)), 0.75));\n      finalCol += transmittance * ringTint * photonGlow;\n    }\n\n    if (transmittance > 0.005) {\n      float lensK = clamp(uLensParams.x, 0.0, 2.5);\n      float alphaOut = (4.0 * lensK * clamp(uLensParams.z, 0.5, 2.0)) / max(bImpact, 0.5);\n      float pLen = length(clPos);\n      vec3 weakDir = (pLen > 1e-4 && lensK > 0.005) ? normalize(rayDir - (clPos / pLen) * min(alphaOut, 1.2)) : rayDir;\n      vec3 rkDir = normalize(mix(rayDir, v, clamp(lensK, 0.0, 1.6)));\n      float edgeBlend = smoothstep(gRB * 0.58, gRB * 0.99, bImpact);\n      vec3 skyDir = normalize(mix(rkDir, weakDir, edgeBlend));\n      finalCol += transmittance * (skyFor(normalize(skyBaseDir + (skyDir - rayDir))) + evalLensRim(bImpact));\n    }\n  }\n\n  if (uJetIntensity > 0.01) {\n    float jetMaxD = captured ? max(0.0, camDist - R_S * 0.5) : 1e5;\n    finalCol += evalQuasarJet(x0, rayDir, jetMaxD);\n  }\n\n  vec3 _h2 = max(finalCol, vec3(0.0)) * uExposure;\n  vec3 _m2 = clamp((_h2 * (2.51 * _h2 + 0.03)) / (_h2 * (2.43 * _h2 + 0.59) + 0.14), 0.0, 1.0);\n  fragColor = vec4(pow(_m2, vec3(1.0 / 2.2)), 1.0);\n}\n";
     const comp = (tp, src) => {
       const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error('GalaxyBg shader error:', gl.getShaderInfoLog(s)); return null; }
@@ -6395,12 +8530,12 @@ class NetworkView extends ItemView {
       charcoal: [0.086, 0.076, 0.068],
       custom: hexRgb01(settingOf(ps, 'bgTintCustom')),
     };
-    const rawBg = bgMap[bgT] || bgMap.auto;
+    const rawBg = settingOf(ps, 'showBgColor') ? (bgMap[bgT] || bgMap.auto) : [-2, -2, -2];
     const dkK = bgT === 'custom' ? 1 : 1.35 - 0.7 * (settingOf(ps, 'darkness') / 100);
     const bgV = rawBg[0] < 0 ? rawBg : [rawBg[0] * dkK, rawBg[1] * dkK, rawBg[2] * dkK];
     const G = this.initGalaxyBgGL();
     if (!G) {
-      ctx.fillStyle = bgV[0] < 0 ? (TH.bg || '#0a0c11') : `rgb(${Math.round(Math.min(1, bgV[0]) * 255)},${Math.round(Math.min(1, bgV[1]) * 255)},${Math.round(Math.min(1, bgV[2]) * 255)})`;
+      ctx.fillStyle = bgV[0] < -1.5 ? '#000000' : bgV[0] < 0 ? (TH.bg || '#0a0c11') : `rgb(${Math.round(Math.min(1, bgV[0]) * 255)},${Math.round(Math.min(1, bgV[1]) * 255)},${Math.round(Math.min(1, bgV[2]) * 255)})`;
       ctx.fillRect(0, 0, W, H);
       return;
     }
@@ -6437,7 +8572,7 @@ class NetworkView extends ItemView {
     gl.uniform3f(G.uDiskRight, 1, 0, 0);
     gl.uniform3f(G.uDiskForward, 0, 0, -1);
     gl.uniform1f(G.uBeaming, settingOf(ps, 'beaming') / 100);
-    gl.uniform1f(G.uStarDensity, settingOf(ps, 'stars') / 100);
+    gl.uniform1f(G.uStarDensity, settingOf(ps, 'showBgStars') ? settingOf(ps, 'stars') / 100 : 0.0);
     gl.uniform1f(G.uBlackHoleScale, settingOf(ps, 'blackHoleScale') / 100);
     gl.uniform1f(G.uEnabled, settingOf(ps, 'blackHoleEnabled') ? 1.0 : 0.0);
     gl.uniform1f(G.uDebugChecker, 0.0);
@@ -6477,8 +8612,8 @@ class NetworkView extends ItemView {
       gl.uniform1i(G.uJetShape, jsMap[settingOf(ps, 'bhJetShape')] ?? 0);
     }
     if (G.uSkyStyle) {
-      const skMap = { milkyway: 0, nebula: 1, aurora: 2, deepfield: 3, supernova: 4, pillars: 5, minimal: 6 };
-      gl.uniform1i(G.uSkyStyle, skMap[settingOf(ps, 'skyStyle')] ?? 0);
+      const skMap = { milkyway: 0, nebula: 1, aurora: 2, deepfield: 3, supernova: 4, pillars: 5, minimal: 6, starfield: 7 };
+      gl.uniform1i(G.uSkyStyle, skMap[settingOf(ps, 'skyStyle')] ?? 7);
     }
     if (G.uLensParams) gl.uniform4f(G.uLensParams, settingOf(ps, 'lensStrength') / 100, settingOf(ps, 'lensRim') / 100, settingOf(ps, 'lensRadius') / 100, 0.0);
     if (G.uLensColor) {
@@ -6487,7 +8622,7 @@ class NetworkView extends ItemView {
       const lv = lk === 'auto' ? (bhTint[0] >= 0 ? bhTint : [0.85, 0.92, 1.0]) : (lMap[lk] || [0.85, 0.92, 1.0]);
       gl.uniform3f(G.uLensColor, lv[0], lv[1], lv[2]);
     }
-    if (G.uNebulaIntensity) gl.uniform1f(G.uNebulaIntensity, settingOf(ps, 'nebulaIntensity') / 100);
+    if (G.uNebulaIntensity) gl.uniform1f(G.uNebulaIntensity, (settingOf(ps, 'skyOpacity') / 100) * (settingOf(ps, 'nebulaIntensity') / 100));
     if (G.uDiskThickness) gl.uniform1f(G.uDiskThickness, settingOf(ps, 'diskThickness') / 100);
     if (G.uDiskOpacity) gl.uniform1f(G.uDiskOpacity, settingOf(ps, 'diskOpacity') / 100);
 
@@ -8380,6 +10515,33 @@ class RhoNetwork extends Plugin {
     this.hub = new Hub(this); this.hub.loadGraves();
     this.api = this.hub.api;
     this.diag(`plugin loaded, version ${this.manifest.version}`);
+        if (!document.getElementById('vg-rn-vm-styles')) {
+          const vms = document.createElement('style'); vms.id = 'vg-rn-vm-styles';
+          vms.textContent = [
+            '.rho-network-view .rn-box-body img, .rho-network-view .rn-box-body video { max-width: 100%; max-height: 52vh; width: auto; height: auto; object-fit: contain; display: block; margin: 6px auto; border-radius: 3px; }',
+            '.rho-network-view .rn-vm { width: 296px; }',
+            '.rho-network-view .rn-vm-sec { margin: 12px 0 6px; font-size: 9px; letter-spacing: 0.2em; color: #7a7d84; text-transform: uppercase; }',
+            '.rho-network-view .rn-vm-chips { display: flex; flex-wrap: wrap; gap: 5px; }',
+            '.rho-network-view .rn-vm-chip { padding: 3px 7px; border: 1px solid rgba(232,230,225,0.14); border-radius: 2px; font-size: 9.5px; color: #b9b6ae; cursor: pointer; transition: all 0.15s; }',
+            '.rho-network-view .rn-vm-chip:hover { border-color: rgba(239,224,176,0.45); color: #fff; }',
+            '.rho-network-view .rn-vm-chip.on { background: rgba(239,224,176,0.16); border-color: rgba(239,224,176,0.65); color: #efe0b0; }',
+            '.rho-network-view .rn-vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }',
+            '.rho-network-view .rn-vm-stat { padding: 7px 8px; border: 1px solid rgba(232,230,225,0.12); border-radius: 2px; background: rgba(255,255,255,0.025); display: flex; flex-direction: column; gap: 2px; }',
+            '.rho-network-view .rn-vm-stat b { font-size: 14px; color: #efe0b0; font-weight: 500; }',
+            '.rho-network-view .rn-vm-stat.warn b { color: #ff7b8a; }',
+            '.rho-network-view .rn-vm-stat span { font-size: 8.5px; letter-spacing: 0.14em; color: #7a7d84; }',
+            '.rho-network-view .rn-vm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 2px; border-bottom: 1px solid rgba(232,230,225,0.06); }',
+            '.rho-network-view .rn-vm-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #d8d5ce; cursor: pointer; }',
+            '.rho-network-view .rn-vm-name:hover { color: #efe0b0; }',
+            '.rho-network-view .rn-vm-meta { font-size: 9px; color: #7a7d84; font-weight: normal; white-space: nowrap; }',
+            '.rho-network-view .rn-vm-meta.warn { color: #ff7b8a; }',
+            '.rho-network-view .rn-vm-x { cursor: pointer; color: #6b6e74; font-size: 10px; padding: 0 3px; }',
+            '.rho-network-view .rn-vm-x:hover { color: #ff7b8a; }',
+            '.rho-network-view .rn-vm-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(232,230,225,0.1); font-size: 9.5px; color: #efe0b0; }',
+            '.rho-network-view .rn-vm-empty { padding: 14px 4px; font-size: 11px; line-height: 1.5; color: #7a7d84; }',
+          ].join('\n');
+          document.head.appendChild(vms);
+        }
         if (!document.getElementById('vg-rn-styles')) { const st = document.createElement('style'); st.id = 'vg-rn-styles'; st.textContent = "/* Rho Network */\r\n.rho-network-view {\r\n  position: relative;\r\n  overflow: hidden;\r\n  background: #040405;\r\n  color: #e9e6df;\r\n  font-family: var(--font-monospace);\r\n  outline: none;\r\n}\r\n.workspace-leaf-content .view-content.rho-network-view { padding: 0; }\r\n.rho-network-view > canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }\r\n.rho-network-view > canvas.dragging { cursor: grabbing; }\r\n.rho-network-view > canvas.rn-xf { pointer-events: none; cursor: default; }\r\n.rho-network-view > canvas.rn-xf.rn-xf-off { display: none; }\r\n.rho-network-view .rn-top {\r\n  position: absolute; top: 12px; left: 16px; right: 16px;\r\n  display: grid; grid-template-columns: 1fr minmax(160px, 320px) 1fr; align-items: center; gap: 14px; pointer-events: none;\r\n}\r\n.rho-network-view .rn-top-l, .rho-network-view .rn-top-r { display: flex; align-items: center; gap: 14px; }\r\n.rho-network-view .rn-top-r { justify-content: flex-end; }\r\n.rho-network-view .rn-title { font-size: 12px; letter-spacing: 0.22em; color: #e9e6df; white-space: nowrap; }\r\n.rho-network-view .rn-pver { margin-left: 10px; font-size: 9px; letter-spacing: 0.12em; color: #6b6e74; }\r\n.rho-network-view .rn-crumbs {\r\n  pointer-events: auto; display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 320px; overflow: hidden;\r\n  font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9b6ae; white-space: nowrap;\r\n}\r\n.rho-network-view .rn-crumbs span { overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-crumbs .up { color: #6b6e74; cursor: pointer; transition: color 0.2s; }\r\n.rho-network-view .rn-crumbs .up:hover { color: #efe0b0; }\r\n.rho-network-view .rn-crumbs i { font-style: normal; color: #3f4247; }\r\n.rho-network-view .rn-tog {\r\n  pointer-events: auto; cursor: pointer; user-select: none; white-space: nowrap;\r\n  font-size: 9px; letter-spacing: 0.16em; color: #55585e; transition: color 0.2s;\r\n}\r\n.rho-network-view .rn-tog:hover { color: #b9b6ae; }\r\n.rho-network-view .rn-tog.on { color: #efe0b0; }\r\n.rho-network-view .rn-query {\r\n  pointer-events: auto; margin: 0; width: 100%; min-width: 0; height: 28px; box-sizing: border-box;\r\n  background-color: var(--rn-t-box); border: 1px solid var(--rn-t-bedge); border-radius: 2px;\r\n  color: #e9e6df; caret-color: var(--rn-t-acc); font-family: var(--font-interface); font-size: 12px; letter-spacing: 0.01em; padding: 0 10px;\r\n  box-shadow: inset 0 1px 0 var(--rn-t-line); transition: border-color 0.6s, background-color 0.6s, box-shadow 0.6s;\r\n  outline: none;\r\n}\r\n.rho-network-view .rn-query:focus { border-color: rgba(var(--rn-t-acc-r), 0.35); box-shadow: inset 0 1px 0 var(--rn-t-line), 0 0 0 3px rgba(var(--rn-t-acc-r), 0.08); transition: border-color 0.2s, background-color 0.6s, box-shadow 0.2s; }\r\n.rho-network-view .rn-query::placeholder { color: #5f6268; letter-spacing: 0.01em; }\r\n.rho-network-view .rn-top-m { position: relative; }\r\n.rho-network-view .rn-query { padding-right: 26px; }\r\n.rho-network-view .rn-qx {\r\n  position: absolute; right: 3px; top: 50%; transform: translateY(-50%); pointer-events: auto; cursor: pointer; user-select: none;\r\n  padding: 4px 7px; font-size: 10px; line-height: 1; color: #85878b; transition: color 0.2s;\r\n}\r\n.rho-network-view .rn-qx:hover { color: var(--rn-t-acc); }\r\n.rho-network-view .rn-live { font-size: 10.5px; letter-spacing: 0.14em; color: #8fd9b6; white-space: nowrap; }\r\n.rho-network-view .rn-cards {\r\n  position: absolute; top: 54px; left: 16px; width: var(--rn-cards-w, 220px); max-height: calc(100% - 118px);\r\n  display: flex; flex-direction: column; gap: 10px; overflow-y: hidden;\r\n  transition: width 0.25s ease;\r\n}\r\n.rho-network-view .rn-cgrip {\r\n  position: absolute; top: 54px; left: calc(var(--rn-cards-w, 220px) + 19px); width: 10px; height: 0; z-index: 3;\r\n  cursor: ew-resize; transition: left 0.25s ease;\r\n}\r\n.rho-network-view .rn-cgrip::after {\r\n  content: ''; position: absolute; top: 6px; bottom: 6px; left: 4.5px; width: 1px; border-radius: 1px;\r\n  background: linear-gradient(180deg, rgba(239, 224, 176, 0), rgba(239, 224, 176, 0.55) 20%, rgba(239, 224, 176, 0.55) 80%, rgba(239, 224, 176, 0));\r\n  opacity: 0; transition: opacity 0.2s ease;\r\n}\r\n.rho-network-view .rn-cgrip:hover::after, .rho-network-view.rn-psizing .rn-cgrip::after { opacity: 1; }\r\n.rho-network-view.narrow .rn-cgrip, .rho-network-view.no-panel .rn-cgrip, .rho-network-view.rn-tucked .rn-cgrip { display: none; }\r\n.rho-network-view.rn-psizing { cursor: ew-resize; user-select: none; }\r\n.rho-network-view.rn-psizing * { pointer-events: none; user-select: none; }\r\n.rho-network-view.rn-psizing.rn-psizing .rn-cards, .rho-network-view.rn-psizing.rn-psizing .rn-cgrip, .rho-network-view.rn-psizing.rn-psizing .rn-box,\r\n.rho-network-view.rn-psizing.rn-psizing .rn-boxload { transition: none; }\r\n.rho-network-view .rn-loops {\r\n  position: absolute; top: 50px; left: 50%; transform: translate(-50%, -6px); z-index: 2;\r\n  display: flex; align-items: center; gap: 1px; padding: 2px 2px 2px 3px; box-sizing: border-box;\r\n  max-width: calc(100% - 2 * var(--rn-cards-w, 220px) - 80px);\r\n  border: 1px solid rgba(232, 230, 225, 0.1); border-radius: 2px; background: rgba(10, 11, 13, 0.8);\r\n  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;\r\n  opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.35s ease;\r\n}\r\n.rho-network-view .rn-loops.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }\r\n.rho-network-view.narrow .rn-loops { max-width: calc(100% - 32px); }\r\n.rho-network-view .rn-loop {\r\n  display: flex; align-items: center; gap: 6px; min-width: 0; padding: 3px 1px 3px 7px; border-radius: 2px; cursor: pointer;\r\n  color: #b9b6ae; transition: background 0.2s ease, color 0.2s ease;\r\n}\r\n.rho-network-view .rn-loop::before {\r\n  content: ''; flex: none; width: 4px; height: 4px; border-radius: 50%; background: #efe0b0;\r\n  box-shadow: 0 0 5px rgba(239, 224, 176, 0.7); animation: rn-loop-breathe 2.6s ease-in-out infinite alternate;\r\n}\r\n.rho-network-view .rn-loop:nth-child(3)::before { animation-delay: -0.9s; }\r\n.rho-network-view .rn-loop:nth-child(4)::before { animation-delay: -1.7s; }\r\n.rho-network-view .rn-loops-head {\r\n  flex: none; padding: 3px 8px 3px 5px; margin-right: 1px; border-right: 1px solid rgba(232, 230, 225, 0.1);\r\n  color: rgba(239, 224, 176, 0.62); letter-spacing: 0.2em; cursor: default;\r\n}\r\n@keyframes rn-loop-breathe { from { opacity: 0.45; } to { opacity: 1; } }\r\n.rho-network-view .rn-loop:hover { background: rgba(239, 224, 176, 0.07); color: #f4f1ea; }\r\n.rho-network-view .rn-loop-name { overflow: hidden; text-overflow: ellipsis; max-width: 130px; transition: opacity 0.2s; }\r\n.rho-network-view .rn-loop-n { flex: none; color: #55585e; }\r\n.rho-network-view .rn-loop-x {\r\n  position: relative; flex: none; padding: 1px 4px; font-size: 8px; color: #55585e; opacity: 0; transition: opacity 0.2s ease, color 0.2s ease;\r\n}\r\n.rho-network-view .rn-loop:hover .rn-loop-x, .rho-network-view .rn-loop-x.holding { opacity: 1; }\r\n.rho-network-view .rn-loop-x:hover, .rho-network-view .rn-loop-x.holding { color: #efe0b0; }\r\n.rho-network-view .rn-loop-x::after {\r\n  content: ''; position: absolute; left: 2px; right: 2px; bottom: -1px; height: 1px; background: #efe0b0;\r\n  transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;\r\n}\r\n.rho-network-view .rn-loop-x.holding::after { transform: scaleX(1); transition: transform 0.9s linear; }\r\n.rho-network-view .rn-loop.going .rn-loop-name { opacity: 0.4; transition: opacity 0.9s linear; }\r\n.rho-network-view.rn-paper .rn-loops { background: rgba(19, 15, 6, 0.82); }\r\n.rho-network-view .rn-box li.rn-loopflash { animation: rn-loopflash 2.2s ease-out; border-radius: 2px; }\r\n@keyframes rn-loopflash { 0%, 25% { background: rgba(239, 224, 176, 0.16); } 100% { background: rgba(239, 224, 176, 0); } }\r\n.rho-network-view .rn-card {\r\n  flex: none; padding: 10px 14px 6px; box-sizing: border-box;\r\n  border: 1px solid rgba(232, 230, 225, 0.14); border-radius: 2px;\r\n  background: rgba(10, 11, 13, 0.88);\r\n  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #85878b;\r\n}\r\n.rho-network-view.narrow .rn-cards { display: none; }\r\n.rho-network-view.no-panel .rn-cards { width: 26px; }\r\n.rho-network-view .rn-card {\r\n  transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1), border-color 0.2s, opacity 1.2s ease var(--rn-d, 0s), translate 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) var(--rn-d, 0s);\r\n  user-select: none;\r\n}\r\n.rho-network-view.rn-dawn .rn-card, .rho-network-view .rn-card.rn-new { opacity: 0; translate: -12px 0; }\r\n.rho-network-view .rn-card.rn-new { transition: none; }\r\n.rho-network-view .rn-card.lifted {\r\n  transition: none; position: relative; z-index: 2; cursor: grabbing;\r\n  border-color: rgba(239, 224, 176, 0.35); background: rgba(14, 15, 18, 0.92);\r\n}\r\n.rho-network-view .rn-cards.sorting .rn-card { cursor: grabbing; }\r\n.rho-network-view .rn-add {\r\n  flex: none; height: 22px; display: flex; align-items: center; justify-content: center; box-sizing: border-box;\r\n  border: 1px solid rgba(232, 230, 225, 0.07); border-radius: 2px; background: rgba(10, 11, 13, 0.5);\r\n  color: #55585e; font-size: 13px; line-height: 1; cursor: pointer; transition: color 0.2s, border-color 0.2s;\r\n}\r\n.rho-network-view .rn-add:hover { color: #efe0b0; border-color: rgba(239, 224, 176, 0.3); }\r\n.rho-network-view .rn-cfoot { flex: none; display: flex; gap: 4px; }\r\n.rho-network-view .rn-cfoot .rn-add { flex: 1 1 auto; }\r\n.rho-network-view .rn-cfoot .rn-tuckbtn { flex: 0 0 22px; font-size: 12px; }\r\n.rho-network-view.no-panel .rn-tuckbtn { display: none; }\r\n.rho-network-view.rn-tucked .rn-cards { width: 26px; }\r\n.rho-network-view.rn-tucked .rn-cards > .rn-card, .rho-network-view.rn-tucked .rn-cfoot .rn-add:not(.rn-tuckbtn) { display: none; }\r\n.rho-network-view.rn-tucked .rn-cfoot .rn-tuckbtn { flex: 1 1 auto; }\r\n.rho-network-view .rn-head .rn-hname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; margin-right: 8px; }\r\n.rho-network-view .rn-head .rn-hname.go { cursor: pointer; transition: color 0.2s; }\r\n.rho-network-view .rn-head .rn-hname.go:hover { color: #efe0b0; }\r\n.rho-network-view .rn-head > span:last-child:not(.rn-hname) { flex: none; }\r\n.rho-network-view .rn-head > span:not(.rn-hname) { flex: none; }\r\n.rho-network-view .rn-head .rn-hname { order: -2; }\r\n.rn-wglide { scroll-behavior: auto; }\r\n.rho-network-view .rn-base.rn-base-off { display: none; }\r\n.rho-network-view.rn-chrome-off .rn-live, .rho-network-view.rn-chrome-off .rn-helpbtn, .rho-network-view.rn-chrome-off .rn-pver { display: none; }\r\n.rho-network-view .rn-qtogs { display: flex; align-items: center; gap: 14px; }\r\n.rho-network-view.rn-chrome-off .rn-qtogs { display: none; }\r\n.rho-network-view .rn-top, .rho-network-view .rn-base, .rho-network-view .rn-cfoot { transition: opacity 1.2s ease var(--rn-d, 0s); }\r\n.rho-network-view.rn-dawn .rn-top, .rho-network-view.rn-dawn .rn-base, .rho-network-view.rn-dawn .rn-cfoot,\r\n.rho-network-view.rn-dawn .rn-loops.on, .rho-network-view.rn-dawn .rn-cgrip { opacity: 0; }\r\n.rho-network-view .rn-kv span { min-width: 0; }\r\n.rho-network-view .rn-wnote {\r\n  max-height: 168px; overflow: hidden; margin: 2px 0 6px; padding-top: 6px; border-top: 1px solid rgba(232, 230, 225, 0.075);\r\n  font-family: var(--font-text); font-size: 11.5px; line-height: 1.5; letter-spacing: normal; text-transform: none; color: #b9b6ae;\r\n  --text-normal: #b9b6ae; --text-muted: #85878b; --text-faint: #6b6e74; --text-accent: #9cc8f0;\r\n  --link-color: #9cc8f0; --link-color-hover: #c4ddf5; --link-external-color: #9cc8f0; --link-unresolved-color: #85878b; --link-unresolved-opacity: 1;\r\n  --background-primary: transparent; --code-background: rgba(255, 255, 255, 0.06); --code-normal: #b9b6ae;\r\n  --h1-color: #e9e6df; --h2-color: #e9e6df; --h3-color: #e9e6df; --h4-color: #e9e6df; --h5-color: #e9e6df; --h6-color: #e9e6df;\r\n  --bold-color: #e9e6df; --list-marker-color: #6b6e74; --checkbox-border-color: #6b6e74; --hr-color: rgba(232, 230, 225, 0.1);\r\n}\r\n.rho-network-view .rn-wnote { position: relative; }\r\n.rho-network-view .rn-wnote.long::after {\r\n  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; pointer-events: none;\r\n  background: linear-gradient(rgba(10, 11, 13, 0), rgba(10, 11, 13, 0.94));\r\n}\r\n.rho-network-view .rn-wnote > :first-child { margin-top: 0; }\r\n.rho-network-view .rn-wnote h1, .rho-network-view .rn-wnote h2, .rho-network-view .rn-wnote h3,\r\n.rho-network-view .rn-wnote h4, .rho-network-view .rn-wnote h5, .rho-network-view .rn-wnote h6 { font-size: 12px; margin: 8px 0 3px; letter-spacing: 0.02em; }\r\n.rho-network-view .rn-wnote p, .rho-network-view .rn-wnote ul, .rho-network-view .rn-wnote ol { margin: 0 0 5px; }\r\n.rho-network-view .rn-wnote ul, .rho-network-view .rn-wnote ol { padding-left: 16px; }\r\n.rho-network-view .rn-wnote a { color: #9cc8f0; text-decoration: none; }\r\n.rho-network-view .rn-wnote img { max-width: 100%; }\r\n.rho-network-view .rn-head { display: flex; justify-content: space-between; margin-bottom: 6px; color: #b9b6ae; letter-spacing: 0.16em; }\r\n.rho-network-view .rn-head .ok { color: #8fd9b6; }\r\n.rho-network-view .rn-head .warm { color: #efe0b0; }\r\n.rho-network-view .rn-head .hot { color: #e88b7a; }\r\n.rho-network-view .rn-head .calm { color: #b9b6ae; }\r\n.rho-network-view .rn-head .num { color: #efe0b0; letter-spacing: 0.04em; }\r\n.rho-network-view .rn-head .rn-ver { margin-left: 6px; color: #6b6e74; font-size: 8.5px; letter-spacing: 0.06em; cursor: default; }\r\n.rho-network-view .rn-foot { padding: 6px 0 3px; border-top: 1px solid rgba(232, 230, 225, 0.075); color: #55585e; font-size: 8.5px; letter-spacing: 0.1em; }\r\n.rho-network-view .rn-spark { display: block; margin: 6px 0 4px; }\r\n.rho-network-view .rn-kv.click { cursor: pointer; }\r\n.rho-network-view .rn-kv.click span { text-transform: none; letter-spacing: 0.04em; }\r\n.rho-network-view .rn-kv.click:hover b, .rho-network-view .rn-kv.click:hover span { color: #f4efe2; }\r\n.rho-network-view .rn-kv b { transition: color 0.28s ease; }\r\n.rho-network-view .rn-kv span { transition: color 0.28s ease; }\r\n.rho-network-view .rn-kv { transition: background-color 0.7s ease; }\r\n.rho-network-view .rn-kv.flash { background: rgba(239, 224, 176, 0.1); transition: background-color 0.12s ease; }\r\n.rho-network-view .rn-kv span { overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-kv b.salmon { color: #e88b7a; }\r\n.rho-network-view > canvas.pointing { cursor: pointer; }\r\n.rho-network-view .rn-toast {\r\n  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); padding: 6px 12px; pointer-events: none;\r\n  border: 1px solid rgba(239, 224, 176, 0.35); border-radius: 2px; background: rgba(10, 11, 13, 0.9);\r\n  color: #efe0b0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;\r\n  opacity: 0; transition: opacity 0.35s ease, margin-bottom 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);\r\n  margin-bottom: -4px;\r\n}\r\n.rho-network-view .rn-toast.show { opacity: 1; margin-bottom: 0; }\r\n.rho-network-view .rn-kv {\r\n  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0;\r\n  border-top: 1px solid rgba(232, 230, 225, 0.075);\r\n}\r\n.rho-network-view .rn-kv span { white-space: nowrap; }\r\n.rho-network-view .rn-kv b {\r\n  font-weight: 500; font-size: 12.5px; letter-spacing: 0.02em; color: #e9e6df; text-transform: none; text-align: right;\r\n}\r\n.rho-network-view .rn-kv b.sand { color: #efe0b0; }\r\n.rho-network-view .rn-kv b.mint { color: #8fd9b6; }\r\n.rho-network-view .rn-card.down .rn-kv b { color: #55585e; }\r\n.rho-network-view .rn-box {\r\n  position: absolute; top: 54px; left: calc(var(--rn-cards-w, 220px) + 32px); display: none; flex-direction: column; box-sizing: border-box;\r\n  border: 1px solid rgba(232, 230, 225, 0.16); border-radius: 2px;\r\n  background: rgba(10, 11, 13, 0.86);\r\n  --text-normal: #e9e6df; --text-muted: #b9b6ae; --text-faint: #85878b; --text-accent: #9cc8f0; --text-accent-hover: #c4ddf5;\r\n  --link-color: #9cc8f0; --link-color-hover: #c4ddf5; --link-external-color: #9cc8f0; --link-external-color-hover: #c4ddf5;\r\n  --link-unresolved-color: #85878b; --link-unresolved-opacity: 1;\r\n  --background-primary: transparent; --background-primary-alt: rgba(255, 255, 255, 0.04);\r\n  --background-secondary: rgba(255, 255, 255, 0.05); --background-modifier-border: rgba(232, 230, 225, 0.14);\r\n  --code-background: rgba(255, 255, 255, 0.06); --code-normal: #e9e6df;\r\n  --blockquote-border-color: rgba(232, 230, 225, 0.28); --hr-color: rgba(232, 230, 225, 0.12);\r\n  --table-border-color: rgba(232, 230, 225, 0.14); --table-header-background: rgba(255, 255, 255, 0.04);\r\n  --h1-color: #e9e6df; --h2-color: #e9e6df; --h3-color: #e9e6df; --h4-color: #e9e6df; --h5-color: #e9e6df; --h6-color: #e9e6df;\r\n  --bold-color: #ffffff; --italic-color: #e9e6df; --list-marker-color: #85878b; --checkbox-border-color: #85878b;\r\n  --tag-color: #d9c99a; --text-highlight-bg: rgba(239, 224, 176, 0.18);\r\n  color: var(--text-normal);\r\n}\r\n.rho-network-view.no-panel .rn-box, .rho-network-view.rn-tucked .rn-box { left: 54px; }\r\n.rho-network-view .rn-box { transition: left 0.25s ease; }\r\n.rho-network-view.narrow .rn-box { left: 16px; }\r\n.rho-network-view .rn-box.open { display: flex; }\r\n.rho-network-view .rn-box.rn-pin { display: flex; animation: none; transition: left 0.25s ease, opacity 0.22s ease, transform 0.22s ease; }\r\n.rho-network-view .rn-box.rn-pin.rn-pin-out { opacity: 0; transform: translateY(8px); pointer-events: none; }\r\n.rho-network-view .rn-box.rn-warm { display: flex; transform: translateX(-300vw); }\r\n.rho-network-view .rn-box.resizing { user-select: none; }\r\n.rho-network-view .rn-box.open { animation: rn-box-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); }\r\n@keyframes rn-box-in { from { opacity: 0; transform: translateY(8px); } }\r\n.rho-network-view .rn-box.rn-glide { transition: left 0.25s ease, width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }\r\n.rho-network-view .rn-box-body { transition: opacity 0.22s ease; }\r\n.rho-network-view .rn-box-body.rn-fresh { opacity: 0; transition: none; }\r\n.rho-network-view .rn-box.rn-loading .rn-box-body { opacity: 0.3; transition: opacity 0.22s ease; }\r\n.rho-network-view .rn-box-bar { position: relative; overflow: hidden; }\r\n.rho-network-view .rn-box.rn-loading .rn-box-bar::after {\r\n  content: ''; position: absolute; left: 0; bottom: 0; width: 34%; height: 1px;\r\n  background: linear-gradient(90deg, rgba(239, 224, 176, 0), rgba(239, 224, 176, 0.8), rgba(239, 224, 176, 0));\r\n  animation: rn-box-sweep 1.05s ease-in-out 0.09s infinite backwards;\r\n}\r\n@keyframes rn-box-sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }\r\n.rho-network-view .rn-boxload {\r\n  position: absolute; top: 54px; left: calc(var(--rn-cards-w, 220px) + 32px); box-sizing: border-box; min-width: 220px; max-width: 420px; padding: 9px 14px;\r\n  border: 1px solid rgba(232, 230, 225, 0.14); border-radius: 2px; background: rgba(10, 11, 13, 0.88);\r\n  overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.18s ease;\r\n}\r\n.rho-network-view .rn-boxload.on { opacity: 1; transition: opacity 0.18s ease; }\r\n.rho-network-view .rn-boxload-name { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #e9e6df; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-boxload::after {\r\n  content: ''; position: absolute; left: 0; bottom: 0; width: 34%; height: 1px;\r\n  background: linear-gradient(90deg, rgba(239, 224, 176, 0), rgba(239, 224, 176, 0.8), rgba(239, 224, 176, 0));\r\n  animation: rn-box-sweep 1.05s ease-in-out 0.09s infinite backwards;\r\n}\r\n.rho-network-view.rn-paper .rn-boxload { background: rgba(19, 15, 6, 0.82); }\r\n.rho-network-view .rn-stage { position: absolute; left: -10000px; top: 0; width: 700px; visibility: hidden; pointer-events: none; }\r\n.rho-network-view .rn-chart { margin: 0.6em 0; }\r\n.rho-network-view .rn-chart svg, .rho-network-view .rn-measure { font-family: var(--font-mermaid, var(--font-text)); }\r\n.rho-network-view .rn-measure { width: 10px; height: 10px; }\r\n.rho-network-view .rn-chart-wait {\r\n  min-height: 190px; display: flex; align-items: center; justify-content: center; box-sizing: border-box;\r\n  border: 1px solid rgba(239, 224, 176, 0.1); border-radius: 3px; background: rgba(239, 224, 176, 0.03);\r\n  animation: rn-chart-breathe 1.7s ease-in-out infinite;\r\n}\r\n.rho-network-view .rn-chart-cap { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(233, 230, 223, 0.5); }\r\n@keyframes rn-chart-breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }\r\n.rho-network-view .rn-box-body pre.rn-chart-code { display: none; }\r\n.rho-network-view .rn-boot {\r\n  position: absolute; inset: 0; z-index: 60; background: var(--rn-boot-bg, #040405); pointer-events: none; overflow: hidden;\r\n  display: flex; align-items: center; justify-content: center; transition: opacity 0.9s ease 0.15s;\r\n}\r\n.rho-network-view .rn-boot-sky { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: rn-boot-fade 1.6s ease-out both; }\r\n.rho-network-view .rn-boot-stars { position: absolute; width: 1px; height: 1px; border-radius: 50%; animation: rn-boot-twinkle 3.6s ease-in-out infinite alternate; }\r\n.rho-network-view .rn-boot-stars.s1 { animation-duration: 4.8s; animation-delay: -1.7s; }\r\n.rho-network-view .rn-boot-stars.s2 { animation-duration: 6s; animation-delay: -3.1s; }\r\n@keyframes rn-boot-twinkle { from { opacity: 0.3; } to { opacity: 1; } }\r\n@keyframes rn-boot-fade { from { opacity: 0; } }\r\n.rho-network-view .rn-boot-scene {\r\n  position: relative; width: 340px; height: 340px; perspective: 900px;\r\n  animation: rn-boot-fade 1.1s ease-out both; transition: transform 1.05s cubic-bezier(0.55, 0, 0.8, 0.2);\r\n}\r\n.rho-network-view .rn-boot-plane { position: absolute; inset: 0; transform: rotateX(72deg); transform-style: preserve-3d; }\r\n.rho-network-view .rn-boot-path, .rho-network-view .rn-boot-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; }\r\n.rho-network-view .rn-boot-path { border: 1px solid rgba(232, 230, 225, 0.1); transform: translate(-50%, -50%); }\r\n.rho-network-view .rn-boot-ring {\r\n  box-sizing: border-box; border: 1.8px solid transparent;\r\n  border-top-color: rgba(239, 224, 176, 0.8); border-left-color: rgba(239, 224, 176, 0.22);\r\n  animation: rn-boot-spin 3s linear infinite;\r\n}\r\n.rho-network-view .rn-boot-ring::after {\r\n  content: \"\"; position: absolute; left: 85.36%; top: 14.64%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%;\r\n  background: #fff4d6; box-shadow: 0 0 6px 2px rgba(239, 224, 176, 0.55), 0 0 16px 5px rgba(239, 224, 176, 0.14);\r\n}\r\n@keyframes rn-boot-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }\r\n.rho-network-view .rn-boot-path.p1, .rho-network-view .rn-boot-ring.r1 { width: 110px; height: 110px; }\r\n.rho-network-view .rn-boot-path.p2, .rho-network-view .rn-boot-ring.r2 { width: 200px; height: 200px; }\r\n.rho-network-view .rn-boot-path.p3, .rho-network-view .rn-boot-ring.r3 { width: 320px; height: 320px; }\r\n.rho-network-view .rn-boot-ring.r1 { animation-duration: 2.6s; }\r\n.rho-network-view .rn-boot-ring.r2 { animation-duration: 4.4s; animation-delay: -1.3s; }\r\n.rho-network-view .rn-boot-ring.r3 { animation-duration: 7.2s; animation-delay: -4s; }\r\n.rho-network-view .rn-boot-core {\r\n  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;\r\n  background: radial-gradient(circle, #fff8e6 0 35%, rgba(239, 224, 176, 0.55) 60%, rgba(239, 224, 176, 0) 100%);\r\n  box-shadow: 0 0 18px 6px rgba(239, 224, 176, 0.16), 0 0 60px 22px rgba(239, 224, 176, 0.06);\r\n  animation: rn-boot-breathe 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes rn-boot-breathe { from { transform: scale(0.85); opacity: 0.75; } to { transform: scale(1.15); opacity: 1; } }\r\n.rho-network-view .rn-boot-name {\r\n  position: absolute; left: 0; right: 0; top: calc(50% + 120px); text-align: center;\r\n  font-family: var(--font-monospace); font-size: 9.5px; letter-spacing: 0.32em; text-transform: uppercase; color: #6b6e74;\r\n  animation: rn-boot-fade 1.4s ease-out 0.3s both;\r\n}\r\n.rho-network-view .rn-boot.out { opacity: 0; }\r\n.rho-network-view .rn-boot.out .rn-boot-scene { transform: scale(3.2); }\r\n.rho-network-view .rn-box-bar {\r\n  display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px;\r\n  border-bottom: 1px solid rgba(232, 230, 225, 0.075);\r\n}\r\n.rho-network-view .rn-box-title { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #e9e6df; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }\r\n.rho-network-view .rn-box-path { flex: 1; font-size: 8.5px; letter-spacing: 0.14em; color: #6b6e74; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-btn {\r\n  height: auto; padding: 3px 8px; margin: 0; border-radius: 2px; cursor: pointer;\r\n  background: transparent; border: 1px solid rgba(232, 230, 225, 0.18); box-shadow: none;\r\n  color: #b9b6ae; font-family: var(--font-monospace); font-size: 9.5px; letter-spacing: 0.14em;\r\n}\r\n.rho-network-view .rn-btn:hover { color: #ffffff; border-color: rgba(232, 230, 225, 0.4); background: rgba(255, 255, 255, 0.05); }\r\n.rho-network-view .rn-btn.on { color: #efe0b0; border-color: rgba(239, 224, 176, 0.6); background: rgba(239, 224, 176, 0.13); }\r\n.rho-network-view .rn-btn.on:hover { color: #fff4d6; border-color: rgba(239, 224, 176, 0.85); background: rgba(239, 224, 176, 0.2); }\r\n.rho-network-view .rn-editwrap { position: relative; margin-top: 10px; min-height: calc(100% - 10px); }\r\n.rho-network-view .rn-editpaint, .rho-network-view textarea.rn-edit {\r\n  display: block; box-sizing: border-box; margin: 0; padding: 0; border: none;\r\n  font-family: var(--font-text); font-size: 13.5px; font-weight: 400; line-height: 1.6; letter-spacing: normal; tab-size: 4;\r\n  font-kerning: none; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal;\r\n}\r\n.rho-network-view .rn-editpaint { color: #e9e6df; pointer-events: none; }\r\n.rho-network-view textarea.rn-edit {\r\n  position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;\r\n  background: transparent; outline: none; box-shadow: none; resize: none; color: transparent; caret-color: #efe0b0;\r\n}\r\n.rho-network-view textarea.rn-edit:focus { border: none; outline: none; box-shadow: none; background: transparent; }\r\n.rho-network-view textarea.rn-edit::selection { color: transparent; background: rgba(239, 224, 176, 0.24); }\r\n.rho-network-view .rn-editpaint .m { color: rgba(232, 230, 225, 0.3); }\r\n.rho-network-view .rn-editpaint .h1 { color: var(--h1-color); }\r\n.rho-network-view .rn-editpaint .h2 { color: var(--h2-color); }\r\n.rho-network-view .rn-editpaint .h3 { color: var(--h3-color); }\r\n.rho-network-view .rn-editpaint .ln { color: var(--link-color); }\r\n.rho-network-view .rn-editpaint .b { color: var(--bold-color); }\r\n.rho-network-view .rn-editpaint .tg { color: var(--tag-color); }\r\n.rho-network-view .rn-editpaint .hl { background: var(--text-highlight-bg); }\r\n.rho-network-view .rn-editpaint .q { color: var(--text-muted); }\r\n.rho-network-view .rn-editpaint .li { color: var(--list-marker-color); }\r\n.rho-network-view .rn-editpaint .cd { color: #c9bf9f; }\r\n.rho-network-view .rn-editpaint .fm { color: #6b6e74; }\r\n.rho-network-view .rn-box-body {\r\n  flex: 1; min-height: 0; overflow: auto; padding: 2px 20px 18px;\r\n  font-family: var(--font-text); font-size: 14px; line-height: 1.55; letter-spacing: normal; user-select: text;\r\n}\r\n.rho-network-view .rn-box-body > :first-child { margin-top: 10px; }\r\n.rho-network-view .rn-grave { display: flex; flex-direction: column; }\r\n.rho-network-view .rn-grave-row { display: flex; gap: 12px; align-items: baseline; padding: 7px 2px; border-bottom: 1px solid rgba(232, 230, 225, 0.07); cursor: pointer; }\r\n.rho-network-view .rn-grave-row b { color: #e9e6df; font-weight: 600; min-width: 110px; }\r\n.rho-network-view .rn-grave-row span { color: #85878b; font-family: var(--font-monospace); font-size: 11.5px; }\r\n.rho-network-view .rn-grave-row:hover b { color: #efe0b0; }\r\n.rho-network-view .rn-grave-row:hover span { color: #b9b6ae; }\r\n.rho-network-view .rn-grip { position: absolute; z-index: 2; }\r\n.rho-network-view .rn-grip-x { top: 0; bottom: 10px; right: -5px; width: 10px; cursor: ew-resize; }\r\n.rho-network-view .rn-grip-y { left: 0; right: 10px; bottom: -5px; height: 10px; cursor: ns-resize; }\r\n.rho-network-view .rn-grip-xy { right: -5px; bottom: -5px; width: 14px; height: 14px; cursor: nwse-resize; }\r\n.rho-network-view .rn-grip-l { top: 0; bottom: 10px; left: -5px; width: 10px; cursor: ew-resize; }\r\n.rho-network-view .rn-box.resizing { transition: none; }\r\n.rho-network-view .rn-box.rn-measure-w .rn-box-body { width: max-content; }\r\n.rho-network-view .rn-box.rn-measure-h { height: 0; transition: none; }\r\n.rho-network-view .rn-grip-x::after, .rho-network-view .rn-grip-l::after {\r\n  content: ''; position: absolute; left: 4px; top: 50%; width: 2px; height: 28px; margin-top: -14px;\r\n  border-radius: 1px; background: rgba(232, 230, 225, 0.2);\r\n}\r\n.rho-network-view .rn-grip-xy::after {\r\n  content: ''; position: absolute; left: 1px; top: 1px; width: 7px; height: 7px;\r\n  border-right: 1px solid rgba(232, 230, 225, 0.3); border-bottom: 1px solid rgba(232, 230, 225, 0.3);\r\n}\r\n.rho-network-view .rn-box:hover .rn-grip-x::after, .rho-network-view .rn-box.resizing .rn-grip-x::after,\r\n.rho-network-view .rn-box:hover .rn-grip-l::after, .rho-network-view .rn-box.resizing .rn-grip-l::after { background: rgba(232, 230, 225, 0.45); }\r\n.rho-network-view .rn-base {\r\n  position: absolute; left: 0; right: 0; bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; pointer-events: none;\r\n}\r\n.rho-network-view .rn-motto { color: #85878b; font-size: 11px; letter-spacing: 0.04em; line-height: 1.2; text-align: center; font-family: var(--font-interface); }\r\n.rho-network-view .rn-hint {\r\n  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; max-width: 1600px; padding: 0 24px; box-sizing: border-box;\r\n  color: #4f5258; font-size: 9.5px; letter-spacing: 0.16em; line-height: 1.3;\r\n}\r\n.rho-network-view .rn-hint > span { white-space: nowrap; }\r\n.rho-network-view .rn-hint .rn-k { color: #7c7f85; }\r\n.rho-network-view .rn-hint .rn-hint-tog { pointer-events: auto; cursor: pointer; color: #3e4146; transition: color 0.2s ease; }\r\n.rho-network-view .rn-hint .rn-hint-tog:hover { color: #efe0b0; }\r\n.rho-network-view .rn-hint.rn-hint-off .rn-hint-tog { color: #34373b; }\r\n.rn-exp { display: inline-block; margin-left: 8px; padding: 1px 5px; border: 1px solid rgba(232, 230, 225, 0.14); border-radius: 3px; color: #55585e; font-style: normal; font-size: 8.5px; letter-spacing: 0.14em; line-height: 1.3; vertical-align: 1px; font-weight: 500; }\r\n.rho-network-view.rn-paper .rn-hint .rn-hint-tog { color: #a8abb1; }\r\n.rho-network-view .rn-tip {\r\n  position: absolute; display: none; pointer-events: none; max-width: 250px; padding: 8px 10px;\r\n  border: 1px solid rgba(232, 230, 225, 0.18); border-radius: 2px; background: rgba(10, 11, 13, 0.92);\r\n  font-size: 9.5px; letter-spacing: 0.1em; color: #85878b;\r\n}\r\n.rho-network-view .rn-tip b { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #e9e6df; }\r\n.rho-network-view .rn-tip .rn-tip-text {\r\n  margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(232, 230, 225, 0.075);\r\n  font-family: var(--font-text); font-size: 11.5px; line-height: 1.45; letter-spacing: normal; text-transform: none; color: #b9b6ae;\r\n  animation: rn-tip-in 0.3s ease-out;\r\n}\r\n@keyframes rn-tip-in { from { opacity: 0; } to { opacity: 1; } }\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-top, .workspace-leaf-content .rho-network-view.rn-look .rn-cards,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-box, .workspace-leaf-content .rho-network-view.rn-look .rn-boxload, .workspace-leaf-content .rho-network-view.rn-look .rn-base,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-tip,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-toast, .workspace-leaf-content .rho-network-view.rn-look .rn-gear,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-legend, .workspace-leaf-content .rho-network-view.rn-look .rn-cgrip,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-loops,\r\n.workspace-leaf-content .rho-network-view.rn-look .rn-welcome, .workspace-leaf-content .rho-network-view.rn-look .rn-help { display: none; }\r\n.rho-network-view .rn-lookout { display: none; }\r\n.rho-network-view.rn-look .rn-lookout {\r\n  display: block; position: absolute; top: 14px; right: 16px; z-index: 6; padding: 4px 9px; cursor: pointer; user-select: none;\r\n  font-size: 9px; letter-spacing: 0.16em; color: #85878b; border: 1px solid rgba(232, 230, 225, 0.14); border-radius: 2px;\r\n  background: rgba(10, 11, 13, 0.5); opacity: 0; transition: opacity 0.8s, color 0.2s, border-color 0.2s;\r\n}\r\n.rho-network-view.rn-look.rn-stir .rn-lookout, .rho-network-view.rn-look .rn-lookout:hover { opacity: 1; transition: opacity 0.25s, color 0.2s, border-color 0.2s; }\r\n.rho-network-view.rn-look .rn-lookout:hover { color: #efe0b0; border-color: rgba(239, 224, 176, 0.4); }\r\n.rho-network-view.rn-look:not(.rn-stir) > canvas { cursor: none; }\r\n.rho-network-view.rn-look.rn-tour > canvas { cursor: default; }\r\n.rho-network-view.rn-look.rn-tour.rn-tour-still > canvas { cursor: none; }\r\n.rho-network-view.rn-look.rn-tour .rn-lookout { display: none; }\r\n.rho-network-view .rn-gearbtn { pointer-events: auto; cursor: pointer; font-size: 13px; line-height: 1; padding: 2px; color: #55585e; transition: color 0.2s; }\r\n.rho-network-view .rn-gearbtn:hover, .rho-network-view .rn-gearbtn.on { color: #efe0b0; }\r\n.rho-network-view .rn-gear {\r\n  position: absolute; top: 48px; right: 16px; z-index: 5; width: 264px; max-height: calc(100% - 118px); box-sizing: border-box;\r\n  display: flex; flex-direction: column; overflow: hidden; padding: 10px 14px 12px;\r\n  border: 1px solid rgba(232, 230, 225, 0.14); border-radius: 2px; background: rgba(10, 11, 13, 0.9);\r\n  font-size: 10px; letter-spacing: 0.1em; color: #85878b; animation: rn-tip-in 0.25s ease-out;\r\n}\r\n.rho-network-view .rn-gear-head { display: flex; justify-content: space-between; align-items: center; color: #b9b6ae; letter-spacing: 0.2em; }\r\n.rho-network-view .rn-gear-x { cursor: pointer; color: #55585e; transition: color 0.2s; }\r\n.rho-network-view .rn-gear-x:hover { color: #efe0b0; }\r\n.rho-network-view .rn-gsec { margin: 14px 0 2px; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #55585e; }\r\n.rho-network-view .rn-gtabs { flex: none; display: flex; gap: 16px; margin: 10px 0 0; }\r\n.rho-network-view .rn-gbody { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: hidden; }\r\n.rho-network-view .rn-gdiv { display: flex; align-items: center; gap: 10px; margin: 22px 0 6px; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239, 224, 176, 0.62); }\r\n.rho-network-view .rn-gdiv::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(239, 224, 176, 0.3), rgba(239, 224, 176, 0)); }\r\n.rho-network-view .rn-gtab {\r\n  padding-bottom: 3px; border-bottom: 1px solid transparent; cursor: pointer; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #55585e;\r\n  transition: color 0.2s, border-color 0.2s;\r\n}\r\n.rho-network-view .rn-gtab:hover { color: #e9e6df; }\r\n.rho-network-view .rn-gtab.on { color: #efe0b0; border-bottom-color: rgba(239, 224, 176, 0.4); }\r\n.rn-stabs { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; margin: 0 0 18px; background: var(--background-primary); border-bottom: 1px solid var(--background-modifier-border); }\r\n.rho-network-view .rn-gfind {\r\n  flex: none; margin: 10px 0 2px; padding: 5px 9px; width: 100%; box-sizing: border-box; height: auto; border: 1px solid rgba(232, 230, 225, 0.1); border-radius: 4px;\r\n  background: rgba(255, 255, 255, 0.025); color: #e9e6df; font-size: 11.5px; letter-spacing: 0.02em; box-shadow: none; outline: none; transition: border-color 0.2s;\r\n}\r\n.rho-network-view .rn-gfind::placeholder { color: #55585e; }\r\n.rho-network-view .rn-gfind:focus { border-color: rgba(239, 224, 176, 0.32); }\r\n.rho-network-view .rn-gnone, .rn-snone { margin: 18px 0; font-size: 11px; color: #55585e; }\r\n.rn-sfind { align-self: center; margin: 0 0 0 auto; width: 220px; max-width: 45%; }\r\n.vertical-tab-content .setting-item.rn-hidden, .rn-snone.rn-hidden { display: none; }\r\n.rn-stab { margin-bottom: -1px; padding: 6px 14px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--text-muted); }\r\n.rn-stab:hover { color: var(--text-normal); }\r\n.rn-stab.on { color: var(--text-normal); border-bottom-color: var(--interactive-accent); }\r\n.rho-network-view .rn-grow { padding: 5px 0; }\r\n.rho-network-view .rn-glabel { display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }\r\n.rho-network-view .rn-glabel b { font-weight: normal; color: #b9b6ae; }\r\n.rho-network-view .rn-glabel .rn-greset { margin: 0 8px 0 auto; cursor: pointer; color: #55585e; font-size: 9px; line-height: 1; opacity: 0; transition: opacity 0.25s, color 0.2s; }\r\n.rho-network-view .rn-grow:hover .rn-greset { opacity: 0.4; }\r\n.rho-network-view .rn-glabel .rn-greset:hover { opacity: 1; color: #efe0b0; }\r\n.rn-quiet-reset { opacity: 0.28; transition: opacity 0.2s; }\r\n.rn-quiet-reset:hover { opacity: 0.9; }\r\n.rho-network-view .rn-glabel b.rn-gval { cursor: text; }\r\n.rho-network-view .rn-glabel b.rn-gval:hover { color: #efe0b0; }\r\n.rho-network-view .rn-glabel .rn-gnum {\r\n  width: 46px; height: auto; min-height: 0; margin: 0; padding: 0 2px; box-sizing: border-box; border: none; border-bottom: 1px solid rgba(239, 224, 176, 0.45); border-radius: 0;\r\n  background: transparent; box-shadow: none; outline: none; font: inherit; letter-spacing: inherit; text-align: right; color: #efe0b0;\r\n}\r\n.rho-network-view .rn-grange { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 14px; margin: 3px 0 0; background: transparent; cursor: pointer; }\r\n.rho-network-view .rn-grange::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: rgba(232, 230, 225, 0.12); }\r\n.rho-network-view .rn-grange::-webkit-slider-thumb {\r\n  -webkit-appearance: none; width: 9px; height: 9px; margin-top: -3.5px; border: none; border-radius: 50%;\r\n  background: #efe0b0; box-shadow: 0 0 6px rgba(239, 224, 176, 0.35);\r\n}\r\n.rho-network-view .rn-grange:focus { outline: none; box-shadow: none; }\r\n.rho-network-view .rn-gchoice { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }\r\n.rho-network-view .rn-gchoice span {\r\n  padding: 3px 7px; border: 1px solid rgba(232, 230, 225, 0.08); border-radius: 2px; cursor: pointer;\r\n  font-size: 9px; text-transform: uppercase; color: #6b6e74; transition: color 0.2s, border-color 0.2s;\r\n}\r\n.rho-network-view .rn-gchoice span:hover { color: #e9e6df; }\r\n.rho-network-view .rn-gchoice span.on { color: #efe0b0; border-color: rgba(239, 224, 176, 0.4); }\r\n.rho-network-view .rn-gtoggle { position: relative; flex: none; width: 22px; height: 11px; border-radius: 6px; background: rgba(232, 230, 225, 0.1); cursor: pointer; transition: background 0.2s; }\r\n.rho-network-view .rn-gtoggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: #6b6e74; transition: left 0.2s, background 0.2s; }\r\n.rho-network-view .rn-gtoggle.on { background: rgba(239, 224, 176, 0.22); }\r\n.rho-network-view .rn-gtoggle.on::after { left: 13px; background: #efe0b0; }\r\n.rho-network-view .rn-gbtn { flex: none; margin-left: auto; padding: 2px 8px; border-radius: 6px; font-size: 9.5px; letter-spacing: 0.06em; background: rgba(232, 230, 225, 0.08); color: #b9b2a0; cursor: pointer; transition: background 0.2s, color 0.2s; }\r\n.rho-network-view .rn-gbtn:hover { background: rgba(239, 224, 176, 0.18); color: #efe0b0; }\r\n.rn-chips { display: flex; flex-wrap: wrap; gap: 4px; }\r\n.rn-chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 7px; border-radius: 2px; white-space: nowrap; user-select: none; }\r\n.rn-chip i { font-style: normal; font-size: 0.85em; cursor: pointer; opacity: 0.55; transition: opacity 0.2s, color 0.2s; }\r\n.rn-chip i:hover { opacity: 1; }\r\n.rn-chip-add { cursor: pointer; transition: color 0.2s, border-color 0.2s; }\r\n.rho-network-view .rn-chips { margin-top: 5px; }\r\n.rho-network-view .rn-chip { border: 1px solid rgba(232, 230, 225, 0.14); font-size: 9.5px; letter-spacing: 0.06em; color: #b9b6ae; }\r\n.rho-network-view .rn-chip i:hover { color: #efe0b0; }\r\n.rho-network-view .rn-chip-add { color: #6b6e74; border-color: rgba(232, 230, 225, 0.08); text-transform: uppercase; letter-spacing: 0.12em; }\r\n.rho-network-view .rn-chip-add:hover { color: #efe0b0; border-color: rgba(239, 224, 176, 0.4); }\r\n.rn-chips-tab { justify-content: flex-end; max-width: 420px; }\r\n.rn-chips-tab .rn-chip { border: 1px solid var(--background-modifier-border); font-size: var(--font-ui-smaller); color: var(--text-normal); background: var(--background-secondary); }\r\n.rn-chips-tab .rn-chip i:hover { color: var(--text-accent); }\r\n.rn-chips-tab .rn-chip-add { color: var(--text-muted); background: transparent; }\r\n.rn-chips-tab .rn-chip-add:hover { color: var(--text-accent); border-color: var(--text-accent); }\r\n.rho-network-view.rn-paper { filter: invert(1) hue-rotate(180deg); }\r\n.rho-network-view.rn-paper canvas { filter: grayscale(1) invert(1) brightness(var(--rn-paper-lum, 0.9)) sepia(0.2) hue-rotate(180deg) invert(1); }\r\n.rho-network-view.rn-paper img, .rho-network-view.rn-paper video { filter: invert(1) hue-rotate(180deg); }\r\n.rho-network-view.rn-paper .rn-tog:not(.on):not(:hover), .rho-network-view.rn-paper .rn-gearbtn:not(.on):not(:hover) { color: #8a8d93; }\r\n.rho-network-view.rn-paper .rn-pver { color: #8f9298; }\r\n.rho-network-view.rn-paper .rn-query { border-color: rgba(232, 230, 225, 0.26); }\r\n.rho-network-view.rn-paper .rn-query:focus { border-color: rgba(var(--rn-t-acc-r), 0.35); }\r\n.rho-network-view.rn-paper .rn-query::placeholder { color: #85888e; }\r\n.rho-network-view.rn-paper .rn-motto { color: #9a9ca0; }\r\n.rho-network-view.rn-paper .rn-hint { color: #7d8086; }\r\n.rho-network-view.rn-paper .rn-hint .rn-k { color: #a8abb1; }\r\n.rho-network-view.rn-paper .rn-add:not(:hover) { color: #7d8086; border-color: rgba(232, 230, 225, 0.14); }\r\n.rho-network-view.rn-paper .rn-card, .rho-network-view.rn-paper .rn-box { background: rgba(19, 15, 6, 0.82); }\r\n.rho-network-view.rn-paper .rn-card.lifted { background: rgba(21, 17, 8, 0.92); }\r\n.rho-network-view.rn-paper .rn-gear { background: rgba(19, 15, 6, 0.86); }\r\n.rho-network-view.rn-paper .rn-query { background-color: rgba(19, 15, 6, 0.85); }\r\n.rho-network-view.rn-paper .rn-add { background: rgba(19, 15, 6, 0.5); }\r\n.rho-network-view .rn-cue {\r\n  position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0;\r\n  color: #85878b; font-size: 9.5px; letter-spacing: 0.2em;\r\n}\r\n.rho-network-view .rn-cue.show { animation: rn-cue 3.4s ease-out forwards; }\r\n@keyframes rn-cue { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }\r\n.rho-network-view .rn-shot {\r\n  position: absolute; bottom: 38px; left: 40px; z-index: 5; pointer-events: none; opacity: 0; padding-top: 11px;\r\n  color: #efe0b0; font-size: 10px; letter-spacing: 0.34em; text-shadow: 0 0 14px rgba(0, 0, 0, 0.8);\r\n}\r\n.rho-network-view .rn-shot::before { content: ''; position: absolute; top: 0; left: 0; width: 34px; height: 1px; background: rgba(239, 224, 176, 0.55); }\r\n.rho-network-view .rn-shot.show { animation: rn-shot 6.5s ease-in-out forwards; }\r\n@keyframes rn-shot { 0% { opacity: 0; transform: translateY(5px); } 14% { opacity: 0.85; transform: none; } 72% { opacity: 0.85; } 100% { opacity: 0; } }\r\n.rho-network-view .rn-legend {\r\n  position: absolute; left: 16px; bottom: 44px; min-width: 150px; max-width: 220px; padding: 9px 12px 7px; pointer-events: none;\r\n  border: 1px solid rgba(232, 230, 225, 0.1); border-radius: 2px; background: rgba(10, 11, 13, 0.8);\r\n  font-size: 9.5px; letter-spacing: 0.14em; color: #85878b; opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0s 0.45s;\r\n}\r\n.rho-network-view .rn-legend.show { opacity: 1; visibility: visible; transition: opacity 0.35s; }\r\n.rho-network-view .rn-lg-head { margin-bottom: 6px; color: #efe0b0; letter-spacing: 0.22em; }\r\n.rho-network-view .rn-lg-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }\r\n.rho-network-view .rn-lg-row i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--sw, #888); box-shadow: 0 0 6px var(--sw, #888); }\r\n.rho-network-view .rn-lg-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\r\n.rho-network-view .rn-lg-row b { font-weight: normal; color: #55585e; }\r\n.rho-network-view.narrow .rn-legend { display: none; }\r\n.rho-network-view .rn-legend:not(.rn-dues) { left: calc(var(--rn-cards-w, 220px) + 32px); transition: opacity 0.45s, visibility 0s 0.45s, left 0.3s ease; }\r\n.rho-network-view .rn-legend.show:not(.rn-dues) { transition: opacity 0.35s, left 0.3s ease; }\r\n.rho-network-view.rn-tucked .rn-legend:not(.rn-dues) { left: 54px; }\r\n.rho-network-view.no-panel .rn-legend:not(.rn-dues) { left: 16px; }\r\n.rho-network-view .rn-legend.rn-dues { left: auto; right: 16px; transition: opacity 0.45s, visibility 0s 0.45s, right 0.3s ease; }\r\n.rho-network-view .rn-legend.rn-dues.show { transition: opacity 0.35s, right 0.3s ease; }\r\n.rho-network-view.rn-gear-on .rn-legend.rn-dues { right: 292px; }\r\n.rho-network-view .rn-dues .rn-lg-row { pointer-events: auto; cursor: pointer; }\r\n.rho-network-view .rn-dues .rn-lg-row span { color: #a3a19b; transition: color 0.2s; }\r\n.rho-network-view .rn-dues .rn-lg-row:hover span { color: #f4f1ea; }\r\n.rho-network-view .rn-dues .rn-due-late b { color: var(--sw); }\r\n.rho-network-view .rn-due-more { padding-top: 3px; color: #55585e; }\r\n.workspace-leaf-content .view-content.rho-network-view .rn-hidden { display: none; }\r\n.rho-network-view .rn-off { visibility: hidden; }\r\n.workspace-leaf-content .rho-network-view .rn-cards .rn-snap { transition: none; }\r\n.rho-network-view .rn-tip.show { display: block; }\r\n.rn-quiet-reset.rn-off { visibility: hidden; }\r\n.setting-item-control input.rn-setting-num { width: 64px; text-align: right; }\r\n.rho-network-view .rn-error {\r\n  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 520px; padding: 14px 16px;\r\n  border: 1px solid rgba(232, 139, 122, 0.5); background: rgba(10, 11, 13, 0.95); color: #e88b7a;\r\n  font-size: 12px; letter-spacing: 0.02em; line-height: 1.5; text-align: center;\r\n}\r\n.rho-network-view .rn-sugg {\r\n  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; width: min(380px, 92vw); box-sizing: border-box;\r\n  padding: 11px 6px 6px; pointer-events: auto; border: 1px solid var(--rn-t-bedge); border-radius: 2px; background-color: var(--rn-t-box);\r\n  box-shadow: inset 0 1px 0 var(--rn-t-line); animation: rn-sugg-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); transition: border-color 0.6s, background-color 0.6s, box-shadow 0.6s;\r\n  font-family: var(--font-interface);\r\n}\r\n@keyframes rn-sugg-in { from { opacity: 0; transform: translate(-50%, -3px); } to { opacity: 1; transform: translate(-50%, 0); } }\r\n.rho-network-view .rn-sugg-h { padding: 0 11px 7px; font-size: 10.5px; letter-spacing: 0.01em; color: rgba(var(--rn-t-acc-r), 0.62); white-space: nowrap; }\r\n.rho-network-view .rn-sugg-r { margin-top: 1px; padding: 7px 10px 8px; border: 1px solid transparent; border-radius: 2px; cursor: pointer; transition: background 0.18s, border-color 0.18s; }\r\n.rho-network-view .rn-sugg-r:hover, .rho-network-view .rn-sugg-r.on { background: var(--sg-w, rgba(239, 224, 176, 0.14)); border-color: transparent; }\r\n.rho-network-view .rn-sugg-n { font-size: 12.5px; letter-spacing: 0; color: var(--sg, #efe0b0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-sugg-n::before {\r\n  content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 1px; border-radius: 50%; vertical-align: middle; background: var(--sg, #efe0b0); opacity: 0.85;\r\n}\r\n.rho-network-view .rn-sugg-s {\r\n  margin-top: 2px; padding-left: 16px; font-size: 11.5px; line-height: 1.5; letter-spacing: 0; color: #9d9b95; overflow: hidden;\r\n  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word;\r\n}\r\n.rho-network-view .rn-sugg-s b {\r\n  font-weight: normal; color: var(--sg, #efe0b0); background: var(--sg-w, rgba(239, 224, 176, 0.14)); border-radius: 2px; padding: 0 2px; margin: 0 -1px;\r\n}\r\n.rho-network-view .rn-sugg-pv b { font-weight: normal; color: var(--sg, #efe0b0); background: var(--sg-w, rgba(239, 224, 176, 0.14)); border-radius: 2px; padding: 0 2px; margin: 0 -1px; }\r\n.rho-network-view .rn-sugg-pv {\r\n  position: absolute; top: calc(100% + 8px); left: calc(50% + min(190px, 46vw) + 10px); z-index: 5; width: 300px; max-height: 340px; box-sizing: border-box;\r\n  padding: 12px 16px 14px; pointer-events: none; overflow: hidden; border: 1px solid var(--rn-t-bedge); border-radius: 2px; background-color: var(--rn-t-box);\r\n  box-shadow: inset 0 1px 0 var(--rn-t-line); animation: rn-pv-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); font-family: var(--font-text);\r\n  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent);\r\n}\r\n@keyframes rn-pv-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }\r\n.rho-network-view .rn-sugg-pv-n { font-family: var(--font-interface); font-size: 12.5px; color: var(--sg, #efe0b0); margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--rn-t-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.rho-network-view .rn-sugg-pv-l { font-size: 12px; line-height: 1.55; color: #b4b1aa; word-break: break-word; }\r\n.rho-network-view .rn-sugg-pv-l + .rn-sugg-pv-l { margin-top: 2px; }\r\n.rho-network-view .rn-sugg-pv-l.rn-sugg-pv-gap { margin-top: 8px; }\r\n.rho-network-view .rn-sugg-pv-hd { color: #dedbd3; font-weight: 600; }\r\n.rho-network-view .rn-sugg-pv-e { color: #6c6a65; font-style: italic; }\r\n.rho-network-view.rn-paper .rn-sugg { background-color: rgba(19, 15, 6, 0.86); }\r\n.rho-network-view.rn-paper .rn-sugg-pv { background-color: rgba(19, 15, 6, 0.86); }\r\n.rho-network-view {\r\n  --rn-t-acc: #efe0b0; --rn-t-acc-r: 239, 224, 176; --rn-t-line: rgba(239, 224, 176, 0.13);\r\n  --rn-t-edge: rgba(232, 230, 225, 0.14); --rn-t-glass: rgba(10, 11, 13, 0.88); --rn-t-glass2: rgba(10, 11, 13, 0.9); --rn-t-box: rgba(10, 11, 13, 0.86); --rn-t-bedge: rgba(232, 230, 225, 0.16);\r\n}\r\n.rho-network-view.rn-dusk {\r\n  --rn-t-acc: #cbbcf6; --rn-t-acc-r: 203, 188, 246; --rn-t-line: rgba(184, 168, 240, 0.26);\r\n  --rn-t-edge: rgba(184, 168, 240, 0.17); --rn-t-glass: rgba(13, 10, 19, 0.88); --rn-t-glass2: rgba(13, 10, 19, 0.9); --rn-t-box: rgba(13, 10, 19, 0.86); --rn-t-bedge: rgba(184, 168, 240, 0.19);\r\n}\r\n.rho-network-view.rn-ember {\r\n  --rn-t-acc: #f2c29a; --rn-t-acc-r: 242, 194, 154; --rn-t-line: rgba(240, 168, 120, 0.26);\r\n  --rn-t-edge: rgba(240, 168, 120, 0.17); --rn-t-glass: rgba(17, 10, 8, 0.88); --rn-t-glass2: rgba(17, 10, 8, 0.9); --rn-t-box: rgba(17, 10, 8, 0.86); --rn-t-bedge: rgba(240, 168, 120, 0.19);\r\n}\r\n.rho-network-view .rn-card:not(.lifted) { border-color: var(--rn-t-edge); background-color: var(--rn-t-glass); box-shadow: inset 0 1px 0 var(--rn-t-line); }\r\n.rho-network-view .rn-card {\r\n  transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1), border-color 0.2s, background-color 0.6s, box-shadow 0.6s, opacity 1.2s ease var(--rn-d, 0s), translate 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) var(--rn-d, 0s);\r\n}\r\n.rho-network-view .rn-gear { border-color: var(--rn-t-edge); background-color: var(--rn-t-glass2); box-shadow: inset 0 1px 0 var(--rn-t-line); transition: border-color 0.6s, background-color 0.6s, box-shadow 0.6s; }\r\n.rho-network-view .rn-box { border-color: var(--rn-t-bedge); background-color: var(--rn-t-box); box-shadow: inset 0 1px 0 var(--rn-t-line); transition: left 0.25s ease, border-color 0.6s, background-color 0.6s, box-shadow 0.6s; }\r\n.rho-network-view.rn-paper .rn-card:not(.lifted), .rho-network-view.rn-paper .rn-box { background-color: rgba(19, 15, 6, 0.82); }\r\n.rho-network-view.rn-paper .rn-gear { background-color: rgba(19, 15, 6, 0.86); }\r\n.rho-network-view .rn-tog.on, .rho-network-view .rn-gearbtn:hover, .rho-network-view .rn-gearbtn.on, .rho-network-view .rn-gear-x:hover,\r\n.rho-network-view .rn-gtab.on, .rho-network-view .rn-gchoice span.on { color: var(--rn-t-acc); }\r\n.rho-network-view .rn-gtab.on, .rho-network-view .rn-gchoice span.on { border-color: rgba(var(--rn-t-acc-r), 0.4); }\r\n.rho-network-view .rn-gdiv { color: rgba(var(--rn-t-acc-r), 0.62); }\r\n.rho-network-view .rn-gdiv::after { background: linear-gradient(90deg, rgba(var(--rn-t-acc-r), 0.3), rgba(var(--rn-t-acc-r), 0)); }\r\n.rho-network-view .rn-grange::-webkit-slider-thumb { background: var(--rn-t-acc); box-shadow: 0 0 6px rgba(var(--rn-t-acc-r), 0.35); }\r\n.rho-network-view .rn-gtoggle.on { background: rgba(var(--rn-t-acc-r), 0.22); }\r\n.rho-network-view .rn-gtoggle.on::after { background: var(--rn-t-acc); }\r\n.rho-network-view .rn-add:hover { color: var(--rn-t-acc); border-color: rgba(var(--rn-t-acc-r), 0.3); }\r\n.rho-network-view .rn-helpbtn { font-size: 11px; letter-spacing: 0; line-height: 1; padding: 0 2px; }\r\n.rho-network-view .rn-welcome {\r\n  position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 7; width: 400px; max-width: calc(100% - 48px); box-sizing: border-box;\r\n  padding: 14px 18px 12px; border: 1px solid var(--rn-t-bedge); border-radius: 2px; background-color: var(--rn-t-box); box-shadow: inset 0 1px 0 var(--rn-t-line);\r\n  animation: rn-tip-in 0.35s ease-out; transition: border-color 0.6s, background-color 0.6s, box-shadow 0.6s;\r\n}\r\n.rho-network-view .rn-wel-kick { font-size: 9px; letter-spacing: 0.22em; color: rgba(var(--rn-t-acc-r), 0.62); }\r\n.rho-network-view .rn-wel-title { margin: 8px 0 7px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #e9e6df; }\r\n.rho-network-view .rn-wel-text { font-family: var(--font-text); font-size: 13px; line-height: 1.55; color: #b9b6ae; user-select: text; }\r\n.rho-network-view .rn-wel-text b { font-weight: 500; color: #e9e6df; }\r\n.rho-network-view .rn-wel-foot { display: flex; align-items: center; gap: 14px; margin-top: 13px; }\r\n.rho-network-view .rn-wel-btn { cursor: pointer; user-select: none; white-space: nowrap; font-size: 9px; letter-spacing: 0.16em; color: #55585e; transition: color 0.2s, border-color 0.2s; }\r\n.rho-network-view .rn-wel-btn:hover { color: #b9b6ae; }\r\n.rho-network-view .rn-wel-dots { display: flex; gap: 6px; margin-left: auto; }\r\n.rho-network-view .rn-wel-dots i { width: 5px; height: 5px; border-radius: 50%; cursor: pointer; background: rgba(232, 230, 225, 0.16); transition: background 0.2s; }\r\n.rho-network-view .rn-wel-dots i.on { background: rgba(var(--rn-t-acc-r), 0.75); }\r\n.rho-network-view .rn-wel-next { padding: 4px 9px; border: 1px solid rgba(var(--rn-t-acc-r), 0.35); border-radius: 2px; color: var(--rn-t-acc); }\r\n.rho-network-view .rn-wel-next:hover { color: var(--rn-t-acc); border-color: rgba(var(--rn-t-acc-r), 0.6); }\r\n.rho-network-view .rn-help {\r\n  position: absolute; top: 54px; left: 50%; transform: translateX(-50%); z-index: 6; width: min(540px, calc(100% - 48px)); max-height: calc(100% - 118px); box-sizing: border-box;\r\n  display: flex; flex-direction: column; overflow: hidden; padding: 13px 20px 12px;\r\n  border: 1px solid var(--rn-t-edge); border-radius: 2px; background-color: var(--rn-t-glass2); box-shadow: inset 0 1px 0 var(--rn-t-line), 0 18px 40px -22px rgba(0, 0, 0, 0.8);\r\n  font-family: var(--font-interface); font-size: 12px; letter-spacing: 0.01em; color: #85878b;\r\n  animation: rn-help-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); transition: opacity 0.17s ease-in, border-color 0.6s, background-color 0.6s, box-shadow 0.6s;\r\n}\r\n@keyframes rn-help-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }\r\n.rho-network-view .rn-help.rn-out { opacity: 0; pointer-events: none; }\r\n.rho-network-view .rn-help-head { flex: none; display: flex; justify-content: space-between; align-items: center; }\r\n.rho-network-view .rn-help-title { font-size: 13px; color: #dedbd3; }\r\n.rho-network-view .rn-help-x { cursor: pointer; color: #55585e; font-size: 11px; transition: color 0.2s; }\r\n.rho-network-view .rn-help-quick { flex: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 9px; }\r\n.rho-network-view .rn-help-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; border-bottom: 1px solid rgba(232, 230, 225, 0.06); }\r\n.rho-network-view .rn-help-tab { cursor: pointer; padding: 0 0 7px; margin-bottom: -1px; border-bottom: 1px solid transparent; font-size: 11.5px; color: #75777b; transition: color 0.25s, border-color 0.25s; }\r\n.rho-network-view .rn-help-tab:hover { color: #b9b6ae; }\r\n.rho-network-view .rn-help-tab.on { color: var(--rn-t-acc); border-bottom-color: rgba(var(--rn-t-acc-r), 0.55); }\r\n.rho-network-view .rn-help-body { overflow-y: hidden; min-height: min(250px, 30vh); padding-top: 8px; }\r\n.rho-network-view .rn-help-sec { animation: rn-sugg-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); }\r\n.rho-network-view .rn-help-r { display: grid; grid-template-columns: 132px 1fr; gap: 14px; padding: 5px 0; align-items: baseline; }\r\n.rho-network-view .rn-help-r b { font-weight: 500; font-size: 12px; color: #e9e6df; }\r\n.rho-network-view .rn-help-r span { font-family: var(--font-text); font-size: 12px; line-height: 1.45; color: #a3a19b; }\r\n.rho-network-view .rn-help-foot { flex: none; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(232, 230, 225, 0.06); font-size: 11px; color: #55585e; }\r\n.rho-network-view .rn-help-again { cursor: pointer; color: #85878b; transition: color 0.2s; }\r\n.rho-network-view .rn-help-x:hover, .rho-network-view .rn-help-again:hover { color: var(--rn-t-acc); }\r\n.rho-network-view.rn-paper .rn-welcome, .rho-network-view.rn-paper .rn-help { background-color: rgba(19, 15, 6, 0.86); }\r\n.rn-sabout { margin: 0 0 18px; padding: 12px 16px 14px; border: 1px solid var(--background-modifier-border); border-radius: 6px; background: var(--background-secondary); }\r\n.rn-sabout-h { font-weight: var(--font-semibold, 600); color: var(--text-normal); }\r\n.rn-sabout ul { margin: 8px 0 12px; padding-left: 18px; color: var(--text-muted); line-height: 1.5; }\r\n.rn-sabout li { margin: 2px 0; }\r\n"; document.head.appendChild(st); }
     this.registerView(VIEW, (leaf) => { this.diag('view created'); return new NetworkView(leaf, this); });
     this.addRibbonIcon('orbit', 'Open Galaxy Vault', () => this.activate());
@@ -8434,7 +10596,7 @@ class RhoNetwork extends Plugin {
   }
   resetColors() {
     const S = this.settings;
-    const keys = ['galaxyPreset', ...GALAXY_PRESET_KEYS, 'skyStyle', 'lensStrength', 'lensRim', 'lensRadius', 'lensColor', 'lensColorCustom', 'ringRandomColor', 'diskRandomColor', 'bhJetColor', 'bhJetColorCustom', 'darkness', 'ambient', 'blackHoleColorCustom', 'bgTintCustom', 'orbitColorCustom', 'beltColorCustom', 'linkColorCustom'];
+    const keys = ['galaxyPreset', ...GALAXY_PRESET_KEYS, 'showBgColor', 'skyStyle', 'skyOpacity', 'lensStrength', 'lensRim', 'lensRadius', 'lensColor', 'lensColorCustom', 'ringRandomColor', 'diskRandomColor', 'bhJetColor', 'bhJetColorCustom', 'darkness', 'ambient', 'blackHoleColorCustom', 'bgTintCustom', 'orbitColorCustom', 'beltColorCustom', 'linkColorCustom'];
     for (const k of keys) S[k] = DEFAULTS[k];
     this.manualColors = null;
     this.saveSettings();
